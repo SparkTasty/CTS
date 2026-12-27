@@ -51,7 +51,7 @@ main{margin-left:190px;max-width:1100px}
 <div id="tasksSec" style="display:none"><section class="card"><h2>✅ Tasks & Deadlines</h2><div class="pad">
 <label>New task</label><input id="taskText" placeholder="e.g. File annual return for ABC">
 <label>Due date</label><input type="date" id="taskDate"><p><button class="btn" onclick="addTask()">Add task</button></p>
-<div id="taskList"></div></div></section></div>
+<h3>📅 Calendar</h3><div id="calBox"></div><div id="taskList"></div></div></section></div>
 <div id="reportsSec" style="display:none"><section class="card"><h2>📈 Reports</h2><div class="pad" id="reportBox"></div></section></div>
 <div id="renewSec" style="display:none"><section class="card"><h2>🔁 Monthly dashboard & renewals</h2><div class="pad" id="renewBox"></div></section></div>
 <p class="note">Demo admin: data saves in this browser. Real version connects database so client uploads appear here automatically.</p>
@@ -191,4 +191,20 @@ $('renewBox').innerHTML=`<h3>${mName}</h3><div class="stats">
 <h3>📅 Yearly renewals (compliance)</h3>${list(rows.filter(x=>x[1].type=='Yearly'))}
 <p class="note">Set each client's start date in Clients CRM. Monthly = accounting packages, Yearly = Compliance Plus.</p>`;};
 renderERP();
+// Calendar in Tasks & Deadlines
+let calOffset=0;
+function renderCal(){const now=new Date();const base=new Date(now.getFullYear(),now.getMonth()+calOffset,1);
+const y=base.getFullYear(),m=base.getMonth();const firstDay=(base.getDay()+6)%7;const days=new Date(y,m+1,0).getDate();
+const events={};const add=(date,label)=>{if(!date)return;const d=new Date(date+'T00:00');if(d.getFullYear()==y&&d.getMonth()==m){(events[d.getDate()]=events[d.getDate()]||[]).push(label);}};
+(db.tasks||[]).forEach(x=>add(x.date,(x.done?'✅ ':'📌 ')+x.text));
+db.clients.forEach(c=>{add(c.fye,'🏁 FYE '+c.company);add(c.agm,'👥 AGM '+c.company);add(c.ar,'📄 Annual Return '+c.company);
+const r=renewInfo(c);if(r)add(r.next.toISOString().slice(0,10),'🔁 Renewal '+c.company);});
+let cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div style="text-align:center;font-weight:800;color:#2563eb;padding:6px">${d}</div>`).join('');
+for(let i=0;i<firstDay;i++)cells+='<div></div>';
+for(let d=1;d<=days;d++){const today=d==now.getDate()&&m==now.getMonth()&&y==now.getFullYear();
+cells+=`<div style="min-height:74px;border:1px solid #dbeafe;border-radius:10px;padding:6px;${today?'background:#dbeafe;border:2px solid #2563eb':''}"><b>${d}</b>${(events[d]||[]).map(e=>`<div style="font-size:11px;background:#eff6ff;border-radius:6px;padding:3px;margin-top:3px">${e}</div>`).join('')}</div>`;}
+$('calBox').innerHTML=`<div class="row"><button class="btn light" onclick="calOffset--;renderCal()">‹ Prev</button><b>${base.toLocaleString('en-GB',{month:'long',year:'numeric'})}</b><button class="btn light" onclick="calOffset++;renderCal()">Next ›</button></div>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;overflow-x:auto">${cells}</div>
+<p class="note">📌 Tasks · 🔁 Renewals · 👥 AGM · 📄 Annual Return · 🏁 FYE</p>`;}
+const _erp2=renderERP;renderERP=function(){_erp2();renderCal();};renderCal();
 </script></body></html>
