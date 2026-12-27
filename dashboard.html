@@ -27,6 +27,8 @@ label{color:#0284c7;font-size:13px;font-weight:600}
 </style></head><body>
 <header><div class="logo">CTS</div><div><b>User Dashboard</b><small id="emailLabel">client@email.com</small></div><div class="sp"></div><button class="icon">🔔</button><button class="icon">☰</button></header>
 <main>
+<div style="display:flex;gap:10px;margin-bottom:16px"><select id="companySwitch" style="flex:1;margin:0" onchange="switchCompany(this.value)"></select>
+<button class="btn" onclick="addCompany()">＋ Add company</button></div>
 <div class="hero"><div class="avatar">🏠</div><h1 id="companyTitle">Your Company Pte. Ltd.</h1></div>
 <button class="bigbtn" onclick="go('members')">👥 View Members</button>
 <button class="bigbtn" onclick="go('contact')">👤 Update Contact</button>
@@ -93,7 +95,7 @@ function load(){fields.forEach(([k])=>$('f_'+k).value=store[k]||'');
 $('companyTitle').textContent=store.company||'Your Company Pte. Ltd.';$('emailLabel').textContent=store.cemail||'client@email.com';
 ['fye','agm','ar'].forEach(k=>{$(k).value=store[k]||'';$(k+'Label').textContent=store[k]?new Date(store[k]+'T00:00').toLocaleDateString('en-GB'):'To be confirmed'});$('updated').textContent=store.updated?'Last updated: '+store.updated:'';renderDocs();}
 function saveAll(){fields.forEach(([k])=>store[k]=$('f_'+k).value);
-store.updated=new Date().toLocaleDateString('en-GB');localStorage.setItem('ctsDashboard',JSON.stringify(store));load();if((store.address||'').startsWith('Need an address')){$('addrChoice').value='need';addrToggle();}alert('Saved ✓');}
+saveSnapshot();renderCompanySwitch();store.updated=new Date().toLocaleDateString('en-GB');localStorage.setItem('ctsDashboard',JSON.stringify(store));load();if((store.address||'').startsWith('Need an address')){$('addrChoice').value='need';addrToggle();}alert('Saved ✓');}
 function renderDocs(){const q=($('search').value||'').toLowerCase();store.docs=store.docs||{};
 $('docList').innerHTML=docTypes.filter(([d])=>d.toLowerCase().includes(q)).map(([d,who])=>{const f=store.docs[d];return `<div class="doc"><b>📄 ${d}</b><small style="color:${who=='us'?'#0284c7':'#0284c7'};font-weight:700">${who=='us'?'Updated by us':'Please upload'}</small><br><small>${f?('<span class="ok">Uploaded ✓</span> '+f.name+' · '+f.date):'<span class="missing">Not uploaded yet</span>'}</small>
 <div class="actions">${f?`<button class="btn ghost" onclick="previewDoc('${d}')">Preview</button><button class="btn ghost" onclick="downloadDoc('${d}')">Download</button>`:''}
@@ -144,4 +146,18 @@ store.people=people;store.cname=people.directors[0]?.name||'';store.cemail=peopl
 localStorage.setItem('ctsDashboard',JSON.stringify(store));loadPeople();alert(missing.length?'Saved, but some people still missing name / contact / email. Please fill everyone up.':'Saved ✓ Everyone filled in.');}
 function loadPeople(){const cur=store.people||{directors:[{}],shareholders:[{}]};countOptions($('dirCount'),cur.directors.length||1);countOptions($('shrCount'),cur.shareholders.length||1);renderPeople();}
 loadPeople();
+// Multiple companies
+function companies(){store._companies=store._companies||[{id:'c1',name:store.company||'Your Company Pte. Ltd.'}];store._current=store._current||'c1';return store._companies;}
+function snapshot(){const {_companies,_current,_data,...rest}=store;return rest;}
+function saveSnapshot(){store._data=store._data||{};store._data[store._current]=snapshot();
+const c=companies().find(x=>x.id==store._current);if(c)c.name=store.company||c.name||'Your Company Pte. Ltd.';}
+function renderCompanySwitch(){$('companySwitch').innerHTML=companies().map(c=>`<option value="${c.id}" ${c.id==store._current?'selected':''}>🏠 ${c.name||'Your Company Pte. Ltd.'}</option>`).join('');}
+function switchCompany(id){saveSnapshot();const keep={_companies:store._companies,_current:id,_data:store._data};
+store=Object.assign({},store._data[id]||{},keep);localStorage.setItem('ctsDashboard',JSON.stringify(store));location.reload();}
+function addCompany(){const name=prompt('New company name?');if(name===null)return;saveSnapshot();
+const id='c'+Date.now();store._companies.push({id,name:name.trim()||'New Company Pte. Ltd.'});store._data[id]={company:name.trim()};
+const keep={_companies:store._companies,_current:id,_data:store._data};store=Object.assign({},store._data[id],keep);
+localStorage.setItem('ctsDashboard',JSON.stringify(store));location.reload();}
+companies();renderCompanySwitch();
+const _origSet=localStorage.setItem.bind(localStorage);
 </script></body></html>
