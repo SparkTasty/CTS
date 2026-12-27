@@ -77,10 +77,16 @@ const $=id=>document.getElementById(id);
 const fields=[['company','Company Name'],['uen','UEN'],['ssic1','Primary SSIC'],['ssic2','Secondary SSIC'],['address','Registered Office Address'],['currency','Share Currency'],['capital','Share Capital'],['shares','Number of Shares']];
 $('companyFields').innerHTML=fields.map(([k,l])=>k=='address'
 ?`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>${l}</label>
-<select id="addrChoice" onchange="addrToggle()"><option value="own">I have my own address</option><option value="need">I need an address — please provide</option></select>
+<select id="addrChoice" onchange="addrToggle()"><option value="own">I have my own address</option><option value="need">I need an address — S$80</option></select>
 <input id="f_address" placeholder="Enter your registered office address">
-<div id="addrNote" style="display:none;background:#e0f2fe;border-radius:12px;padding:14px;color:#1e4a63">📍 No address? No problem. Use our registered address service.<br><b>Extra fee applies</b> — cheaper than renting an office. We will quote you first, no surprise charges.<br><a href="https://wa.me/6591263923?text=Hello%20CTS%2C%20I%20need%20a%20registered%20address.%20Please%20quote%20me." target="_blank" style="color:#0284c7;font-weight:700">Ask us for price →</a></div></div>`
+<div id="addrNote" style="display:none;background:#e0f2fe;border-radius:12px;padding:14px;color:#1e4a63">📍 No address? No problem. Use our registered address service.<br><b>S$80</b> — cheaper than renting an office.<br><button class="btn" style="margin-top:12px;width:100%" onclick="confirmAddress()">Confirm — S$80</button>
+<div id="addrPay" style="display:none;margin-top:14px;background:#fff;border:1px solid #bae6fd;border-radius:12px;padding:16px">
+<b>Payment</b><div class="row" style="padding:12px 0">Registered address service <span><b>S$80.00</b></span></div>
+<button class="btn" style="width:100%" onclick="payAddress()">Pay S$80</button>
+<p class="note" id="payStatus">After payment, we will set up your registered address and update it here.</p></div></div></div>`
 :`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>${l}</label><input id="f_${k}" ${k.startsWith('ssic')?'list="ssicList" placeholder="Type keyword or code, then pick from dropdown"':'placeholder="Not added yet — tap to fill in"'}></div>`).join('');
+function confirmAddress(){$('addrPay').style.display='block';$('addrPay').scrollIntoView({behavior:'smooth'});}
+function payAddress(){store.address='Need an address — S$80, payment pending';localStorage.setItem('ctsDashboard',JSON.stringify(store));$('payStatus').innerHTML='<b style="color:#d97706">Payment pending.</b> We will send you the payment link on WhatsApp. Once paid, your address will be updated here.';window.open('https://wa.me/6591263923?text='+encodeURIComponent('Hello CTS, I confirm I need a registered address (S$80). Please send me the payment link.'),'_blank');}
 function addrToggle(){const need=$('addrChoice').value=='need';$('f_address').style.display=need?'none':'block';$('addrNote').style.display=need?'block':'none';if(need)$('f_address').value='Need an address — CTS to provide';}
 const docTypes=[['Company Constitution','us'],['Business Profile','us'],['ACRA Filing Receipt','us'],['Notice of RORC','us'],['Annual Return','us'],['Financial Statements & Tax','us'],['Director NRIC / Passport','client'],['Proof of Address','client'],['Bank Statement','client'],['Receipts & Invoices','client'],['Contracts & Agreements','client'],['Payroll / CPF Records','client']];
 let store=JSON.parse(localStorage.getItem('ctsDashboard')||'{}');
