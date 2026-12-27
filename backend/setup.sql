@@ -37,3 +37,8 @@ insert into products(name,description,price,billing,category,sort) select * from
 create table if not exists product_offers(id uuid primary key default gen_random_uuid(),product_id uuid references products(id) on delete cascade,email text not null,custom_price numeric,message text,status text default 'sent',created_at timestamptz default now());
 alter table product_offers enable row level security;
 drop policy if exists p_offers on product_offers;create policy p_offers on product_offers for all using(is_staff() or email=(auth.jwt()->>'email')) with check(is_master());
+create table if not exists admin_activity(id uuid primary key default gen_random_uuid(),user_id uuid,email text,role text,action text,detail text,created_at timestamptz default now());
+create table if not exists admin_presence(user_id uuid primary key,email text,role text,last_seen timestamptz default now(),page text);
+alter table admin_activity enable row level security;alter table admin_presence enable row level security;
+drop policy if exists p_activity on admin_activity;create policy p_activity on admin_activity for all using(is_master() or user_id=auth.uid()) with check(auth.role()='authenticated');
+drop policy if exists p_presence on admin_presence;create policy p_presence on admin_presence for all using(is_master() or user_id=auth.uid()) with check(user_id=auth.uid());

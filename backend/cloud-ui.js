@@ -8,3 +8,4 @@ if(isAdmin){box.querySelector('#cloudSync').onclick=async()=>{const list=box.que
 else{const ci=box.querySelector('#cloudCompany');ci.value=localStorage.ctsCompanyId||'';ci.onchange=()=>localStorage.ctsCompanyId=ci.value.trim();
 box.querySelector('#cloudFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;const cid=ci.value.trim();if(!cid){alert('Enter Company ID from admin first');return}st.textContent='Uploading to admin…';try{await CTS_API.uploadDocument(cid,'Client Upload',f);st.textContent='✅ Uploaded. Admin can see it now.'}catch(err){st.textContent='Upload failed: '+err.message}};}
 refresh();})();
+setInterval(()=>CTS_API.heartbeat(),30000);CTS_API.heartbeat();CTS_API.logActivity('online',location.pathname);
