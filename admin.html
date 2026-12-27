@@ -1,210 +1,254 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CTS Admin</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,#eef6ff,#fff);color:#1e3a5f}
-header{position:sticky;top:0;background:rgba(255,255,255,.96);display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #dbeafe;z-index:5}
-.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;display:grid;place-items:center;font-weight:800}
-main{max-width:900px;margin:auto;padding:20px 16px 60px}
-.card{background:#fff;border:1px solid #dbeafe;border-radius:18px;margin:16px 0;overflow:hidden;box-shadow:0 10px 24px rgba(37,99,235,.07)}
-.card h2{margin:0;padding:18px 22px;font-size:20px}.pad{padding:0 22px 20px}
-.btn{background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff;border:0;border-radius:12px;padding:14px 20px;font-size:15px;font-weight:700;cursor:pointer}
-.btn.light{background:#dbeafe;color:#1d4ed8;box-shadow:none}
-label{display:block;font-size:13px;font-weight:700;color:#2563eb;margin:14px 0 6px}
-input,select{width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px;font-size:16px;background:#fff}
-.row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eef6ff;align-items:center}
-.badge{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
-.paid{background:#dcfce7;color:#15803d}.unpaid{background:#fee2e2;color:#b91c1c}.pending{background:#fef3c7;color:#b45309}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:18px}.stat b{font-size:28px;color:#2563eb}
-.note{color:#64748b;font-size:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:560px){.grid2{grid-template-columns:1fr}}
-</style><style id="erp">
-body{display:block}header{padding-left:20px}
-#sidebar{position:fixed;left:0;top:76px;bottom:0;width:190px;background:#0f2a4a;color:#dbeafe;padding:18px 12px;z-index:4}
-#sidebar button{display:block;width:100%;text-align:left;background:none;border:0;color:#dbeafe;padding:13px 14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
-#sidebar button.on,#sidebar button:hover{background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff}
-main{margin-left:190px;max-width:1100px}
-@media(max-width:700px){#sidebar{top:auto;bottom:0;left:0;right:0;width:auto;display:flex;overflow-x:auto;padding:8px}#sidebar button{white-space:nowrap;width:auto}main{margin-left:0;padding-bottom:90px}}
-.bar{height:12px;background:#dbeafe;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb)}
+<title>CTS Seller Centre — Admin</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f1f5f9;color:#0f172a;font-size:14px}
+.top{position:fixed;inset:0 0 auto 0;height:56px;background:#0f2a4a;color:#fff;display:flex;align-items:center;gap:16px;padding:0 18px;z-index:20}
+.logo{font-weight:800;font-size:18px}.logo span{color:#38bdf8}.top .search{flex:1;max-width:520px}
+.top input{width:100%;padding:9px 12px;border:0;border-radius:6px}
+.top select{padding:8px;border-radius:6px;border:0}.bell{position:relative;font-size:18px}.bell i{position:absolute;top:-6px;right:-8px;background:#ef4444;color:#fff;font-style:normal;font-size:10px;border-radius:99px;padding:1px 5px}
+.side{position:fixed;left:0;top:56px;bottom:0;width:220px;background:#fff;border-right:1px solid #e2e8f0;padding:14px 10px;overflow:auto;z-index:10}
+.side h4{margin:16px 10px 6px;color:#94a3b8;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.side button{display:flex;justify-content:space-between;width:100%;background:none;border:0;padding:10px;border-radius:8px;font-size:14px;cursor:pointer;text-align:left;color:#334155}
+.side button:hover{background:#eff6ff}.side button.on{background:#dbeafe;color:#1d4ed8;font-weight:700}
+main{margin:56px 0 0 220px;padding:20px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#64748b;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;cursor:pointer}.kpi:hover{border-color:#2563eb}
+.kpi small{color:#64748b}.kpi b{display:block;font-size:24px;margin-top:4px}.kpi .delta{color:#16a34a;font-size:12px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;margin-bottom:16px}
+.card>h3{margin:0;padding:14px 18px;border-bottom:1px solid #e2e8f0;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.pad{padding:16px 18px}table{width:100%;border-collapse:collapse}th{text-align:left;color:#64748b;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 12px;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+td{padding:11px 12px;border-bottom:1px solid #f1f5f9;vertical-align:top}tr:hover td{background:#f8fafc}
+.badge{padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.green{background:#dcfce7;color:#15803d}.red{background:#fee2e2;color:#b91c1c}.amber{background:#fef3c7;color:#b45309}.blue{background:#dbeafe;color:#1d4ed8}.grey{background:#e2e8f0;color:#475569}
+.btn{background:#2563eb;color:#fff;border:0;border-radius:7px;padding:9px 16px;font-weight:600;cursor:pointer;font-size:14px}
+.btn.light{background:#fff;color:#2563eb;border:1px solid #bfdbfe}.btn.danger{background:#fff;color:#b91c1c;border:1px solid #fecaca}.btn.sm{padding:6px 10px;font-size:13px}
+label{display:block;font-size:12px;font-weight:700;color:#475569;margin:12px 0 5px;text-transform:uppercase;letter-spacing:.03em}
+input,select,textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:7px;font-size:14px;background:#fff;font-family:inherit}
+input:disabled,select:disabled,textarea:disabled{background:#f1f5f9;color:#94a3b8}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #e2e8f0}
+.tabs button{border:1px solid #e2e8f0;background:#fff;border-radius:99px;padding:7px 14px;cursor:pointer}.tabs button.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #f1f5f9;align-items:center}
+.note{color:#64748b}.scrollx{overflow-x:auto}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(92px,1fr));gap:6px;overflow-x:auto}
+.cal .dow{text-align:center;font-weight:700;color:#2563eb;padding:6px}
+.cal .day{min-height:78px;border:1px solid #e2e8f0;border-radius:8px;padding:6px;background:#fff}.cal .today{background:#dbeafe;border:2px solid #2563eb}
+.cal .ev{font-size:11px;background:#eff6ff;border-radius:5px;padding:2px 4px;margin-top:3px}
+@media(max-width:760px){.side{top:auto;bottom:0;left:0;right:0;width:auto;display:flex;overflow-x:auto;padding:8px}.side h4{display:none}.side button{white-space:nowrap;width:auto}main{margin-left:0;padding:14px 12px 90px}.top .search{display:none}}
 </style></head><body>
-<header><div class="logo">CTS</div><div><b>Admin</b><div class="note">Owner side only</div></div>
-<select id="role" style="margin-left:auto;width:auto" onchange="setRole(this.value)"><option>Master</option><option>Staff</option><option>Partner</option></select></header>
-<div style="max-width:900px;margin:auto;padding:14px 16px 0"><p class="note" id="roleNote"></p></div>
-<nav id="sidebar">
-<button class="on" onclick="showSec('dash',this)">📊 Dashboard</button>
-<button onclick="showSec('clientsSec',this)">👥 Clients CRM</button>
-<button onclick="showSec('invoicesSec',this)">🧾 Invoices</button>
-<button onclick="showSec('tasksSec',this)">✅ Tasks & Deadlines</button>
-<button onclick="showSec('reportsSec',this)">📈 Reports</button>
-<button onclick="showSec('renewSec',this)">🔁 Renewals</button></nav>
-<main><div id="dash"><section class="card"><h2>📊 Business overview</h2><div class="pad" id="overview"></div></section></div>
-<div id="clientsSec">
-<div class="stats" id="stats"></div>
-<section class="card"><h2>➕ Add client</h2><div class="pad">
-<label>Company name</label><input id="newCompany" placeholder="ABC Pte. Ltd.">
-<label>Client name</label><input id="newName"><label>Email</label><input id="newEmail" type="email">
-<label>Package</label><select id="newPackage"><option>Registration S$600</option><option>Incorporation Essentials S$990</option><option>Compliance Plus S$1,990/year</option><option>Global Founder S$2,990</option><option>Accounting Starter S$129/mo</option><option>Accounting Growth S$249/mo</option><option>Accounting Pro S$449/mo</option></select>
-<label>Start date</label><input type="date" id="newStart"><label>Payment</label><select id="newPaid"><option>Not paid</option><option>Paid</option><option>Pending</option></select>
-<p><button class="btn" onclick="addClient()">Add client</button></p></div></section>
-<section class="card"><h2>👥 Clients — paid / not paid / missing</h2><div class="pad" id="clients"></div></section>
-<section class="card" id="detailCard" style="display:none"><h2 id="detailTitle">Client</h2><div class="pad" id="detail"></div></section>
-</div>
-<div id="invoicesSec" style="display:none"><section class="card"><h2>🧾 Invoices</h2><div class="pad" id="invoiceList"></div></section></div>
-<div id="tasksSec" style="display:none"><section class="card"><h2>✅ Tasks & Deadlines</h2><div class="pad">
-<label>New task</label><input id="taskText" placeholder="e.g. File annual return for ABC">
-<label>Due date</label><input type="date" id="taskDate"><p><button class="btn" onclick="addTask()">Add task</button></p>
-<h3>📅 Calendar</h3><div id="calBox"></div><div id="taskList"></div></div></section></div>
-<div id="reportsSec" style="display:none"><section class="card"><h2>📈 Reports</h2><div class="pad" id="reportBox"></div></section></div>
-<div id="renewSec" style="display:none"><section class="card"><h2>🔁 Monthly dashboard & renewals</h2><div class="pad" id="renewBox"></div></section></div>
-<p class="note">Demo admin: data saves in this browser. Real version connects database so client uploads appear here automatically.</p>
-</main><script>
-const $=id=>document.getElementById(id);
-let db=JSON.parse(localStorage.getItem('ctsAdmin')||'{"clients":[]}');
-let current=null;let clientFilter='all';function setFilter(f){clientFilter=f;showSec('clientsSec',document.querySelectorAll('#sidebar button')[1]);render();}
-const clientDocs=['Director NRIC / Passport','Proof of Address','Bank Statement','Receipts & Invoices','Contracts & Agreements'];
-const ourDocs=['Company Constitution','Business Profile','ACRA Filing Receipt','Notice of RORC','Annual Return','Financial Statements & Tax'];
-function save(){localStorage.setItem('ctsAdmin',JSON.stringify(db));render();}
-function missing(c){return clientDocs.filter(d=>!(c.docs||{})[d]);}
-function render(){
- const paid=db.clients.filter(c=>c.paid=='Paid').length,unpaid=db.clients.length-paid;
- const miss=db.clients.reduce((n,c)=>n+missing(c).length,0);
- $('stats').innerHTML=[['all',db.clients.length,'Clients — show all'],['paid',paid,'Paid'],['unpaid',unpaid,'Not paid / pending'],['missing',miss,'Missing uploads']].map(([f,n,l])=>`<div class="stat" style="cursor:pointer;${clientFilter==f?'border:2px solid #2563eb':''}" onclick="setFilter('${f}')"><b>${n}</b><div>${l}</div></div>`).join('');
- const shown=db.clients.map((c,i)=>[c,i]).filter(([c])=>clientFilter=='all'||(clientFilter=='paid'&&c.paid=='Paid')||(clientFilter=='unpaid'&&c.paid!='Paid')||(clientFilter=='missing'&&missing(c).length));
-$('clients').innerHTML='<p class="note">Showing: <b>'+({all:'All clients',paid:'Paid only',unpaid:'Unpaid only',missing:'Missing uploads only'})[clientFilter]+'</b> ('+shown.length+')</p>'+(shown.length?shown.map(([c,i])=>`<div class="row"><div><b>${c.company}</b><br><span class="note">${c.name||''} · ${c.package}</span><br><span class="note">${missing(c).length?('Missing: '+missing(c).join(', ')):'All client docs in ✓'}</span></div>
- <div style="text-align:right"><span class="badge ${c.paid=='Paid'?'paid':c.paid=='Pending'?'pending':'unpaid'}">${c.paid}</span><br><br>${missing(c).length?`<a class="btn" style="text-decoration:none;display:inline-block;margin-bottom:8px" href="mailto:${c.email||''}?subject=${encodeURIComponent('CTS reminder: please upload your documents')}&body=${encodeURIComponent('Hello '+c.company+',\n\nFriendly reminder from CTS. Please upload:\n- '+missing(c).join('\n- ')+'\n\nLog in to your client portal to upload. Thank you!')}">✉️ Remind by email</a><br>`:''}<button class="btn light" onclick="openClient(${i})">Open</button></div></div>`).join('')
- :'<p class="note">No clients in this list.</p>');
- if(current!==null&&db.clients[current])renderDetail();
-}
-function addClient(){if(!$('newCompany').value.trim())return alert('Company name please');
- db.clients.push({company:$('newCompany').value.trim(),name:$('newName').value,email:$('newEmail').value,package:$('newPackage').value,paid:$('newPaid').value,start:$('newStart').value,docs:{},ourDocs:{}});
- $('newCompany').value='';save();}
-function openClient(i){current=i;renderDetail();$('detailCard').scrollIntoView({behavior:'smooth'});}
-function renderDetail(){const c=db.clients[current];$('detailCard').style.display='block';$('detailTitle').textContent='🏠 '+c.company;
- $('detail').innerHTML=`
- <label>Payment status</label><select id="dPaid" onchange="upd('paid',this.value)">${['Paid','Not paid','Pending'].map(x=>`<option ${c.paid==x?'selected':''}>${x}</option>`).join('')}</select>
- <label>UEN (we update)</label><input value="${c.uen||''}" placeholder="2026XXXXXX" onchange="upd('uen',this.value)">
- <div class="grid2"><div><label>Financial Year End</label><input type="date" value="${c.fye||''}" onchange="upd('fye',this.value)"></div>
- <div><label>AGM date</label><input type="date" value="${c.agm||''}" onchange="upd('agm',this.value)"></div></div>
- <label>Annual Return due</label><input type="date" value="${c.ar||''}" onchange="upd('ar',this.value)">
- <label>Registered address</label><input value="${c.address||''}" placeholder="Address we provide / client address" onchange="upd('address',this.value)">
+<div class="top"><div class="logo">CTS <span>Seller Centre</span></div>
+<div class="search"><input id="globalSearch" placeholder="Search company, client, UEN, invoice…" oninput="renderAll()"></div>
+<div style="margin-left:auto;display:flex;gap:14px;align-items:center"><span class="bell">🔔<i id="bellN">0</i></span>
+<select id="role" onchange="setRole(this.value)"><option>Master</option><option>Staff</option><option>Partner</option></select>
+<span id="accountLabel">👑 Master</span></div></div>
 
- <label>Start / renewal date</label><input type="date" value="${c.start||''}" onchange="upd('start',this.value)">
- <label>CRM stage</label><select onchange="upd('stage',this.value)">${['Lead','Waiting documents','In progress','Waiting payment','Done'].map(x=>`<option ${(c.stage||'Lead')==x?'selected':''}>${x}</option>`).join('')}</select>
- <h3>Edit everything</h3>
- <label>Company name</label><input value="${c.company||''}" onchange="upd('company',this.value)">
- <label>Client name</label><input value="${c.name||''}" onchange="upd('name',this.value)">
- <div class="grid2"><div><label>Email</label><input value="${c.email||''}" onchange="upd('email',this.value)"></div>
- <div><label>Phone</label><input value="${c.phone||''}" onchange="upd('phone',this.value)"></div></div>
- <label>Package</label><select onchange="upd('package',this.value)">${['Registration S$600','Incorporation Essentials S$990','Compliance Plus S$1,990/year','Global Founder S$2,990','Accounting Starter S$129/mo','Accounting Growth S$249/mo','Accounting Pro S$449/mo'].map(x=>`<option ${c.package==x?'selected':''}>${x}</option>`).join('')}</select>
- <label>Primary SSIC</label><input value="${c.ssic1||''}" onchange="upd('ssic1',this.value)">
- <label>Secondary SSIC</label><input value="${c.ssic2||''}" onchange="upd('ssic2',this.value)">
- <div class="grid2"><div><label>Share currency</label><input value="${c.currency||'SGD'}" onchange="upd('currency',this.value)"></div>
- <div><label>Share capital</label><input value="${c.capital||''}" onchange="upd('capital',this.value)"></div></div>
- <label>Number of shares</label><input value="${c.shares||''}" onchange="upd('shares',this.value)">
- <label>Directors (one per line: Name, NRIC, Phone, Email)</label><textarea rows="4" style="width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px;font-size:15px" onchange="upd('directors',this.value)">${c.directors||''}</textarea>
- <label>Shareholders (one per line: Name, NRIC, Phone, Email, Share %)</label><textarea rows="4" style="width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px;font-size:15px" onchange="upd('shareholders',this.value)">${c.shareholders||''}</textarea>
- <label>Notes</label><textarea rows="3" style="width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px;font-size:15px" onchange="upd('notes',this.value)">${c.notes||''}</textarea>
- <h3>Paid change — client pays first</h3>
- <p class="note">Any edit that needs payment: send to client portal, client pays, then we proceed. No pay, no change.</p>
- <label>What change?</label><input id="chgWhat" placeholder="e.g. Change company name / Add director / Change address">
- <label>Fee S$</label><input id="chgFee" type="number" placeholder="80">
- <p><button class="btn" onclick="sendPaidChange()">Send to client for payment</button></p>
- ${(c.changes||[]).map((x,i)=>`<div class="row"><span>${x.what}<br><span class="note">S$${x.fee} · ${x.date}</span></span><span><span class="badge ${x.status.startsWith('Paid')?'paid':'pending'}">${x.status}</span> ${x.status.startsWith('Paid')?'':`<button class="btn light" onclick="markChangePaid(${i})">Mark paid</button>`}</span></div>`).join('')}
- <h3>Client must upload</h3>${clientDocs.map(d=>`<div class="row"><span>${d}</span><button class="badge ${(c.docs||{})[d]?'paid':'unpaid'}" style="border:0;cursor:pointer" onclick="toggleDoc('${d}')">${(c.docs||{})[d]?'Received ✓':'Missing'} · tap to change</button></div>`).join('')}
- <h3>We upload for client</h3>${ourDocs.map(d=>`<div class="row"><span>${d}<br><span class="note">${(c.ourDocs||{})[d]||'Not uploaded yet'}</span></span>
- <label class="btn light" style="margin:0;cursor:pointer">Upload<input type="file" hidden onchange="uploadOur('${d}',this)"></label></div>`).join('')}
- <h3>Accounting monthly report</h3><div class="grid2"><input type="month" id="repMonth"><label class="btn" style="margin:0;text-align:center;cursor:pointer">Upload report<input type="file" hidden onchange="uploadReport(this)"></label></div>
- <p class="note">${Object.keys(c.reports||{}).length?('Reports done: '+Object.keys(c.reports).join(', ')):'No monthly report yet'}</p>
- <p><button class="btn" style="background:#fee2e2;color:#b91c1c;box-shadow:none" onclick="deleteClient()">Delete client</button></p><p><a class="btn light" style="text-decoration:none;display:inline-block" target="_blank" href="https://wa.me/6591263923?text=${encodeURIComponent('Hello '+c.company+', reminder from CTS: please upload '+missing(c).join(', '))}">WhatsApp reminder</a></p>`;}
-function toggleDoc(d){const c=db.clients[current];c.docs=c.docs||{};c.docs[d]=!c.docs[d];save();}
-function deleteClient(){if(confirm('Delete this client?')){db.clients.splice(current,1);current=null;$('detailCard').style.display='none';save();}}
-function upd(k,v){db.clients[current][k]=v;save();}
-function uploadOur(d,input){if(!input.files[0])return;const c=db.clients[current];c.ourDocs=c.ourDocs||{};c.ourDocs[d]=input.files[0].name;save();alert(d+' uploaded ✓ Client can download.');}
-function uploadReport(input){if(!input.files[0])return;const m=$('repMonth').value;if(!m)return alert('Pick month first');
- const c=db.clients[current];c.reports=c.reports||{};c.reports[m]=input.files[0].name;save();alert('Monthly report done ✓');}
-render();
+<nav class="side" id="side"></nav>
+<main id="main"></main>
+
+<script>
+const $=id=>document.getElementById(id);
+let db=JSON.parse(localStorage.getItem('ctsAdmin')||'{"clients":[],"tasks":[]}');
+db.clients=db.clients||[];db.tasks=db.tasks||[];
 let role=localStorage.getItem('ctsRole')||'Master';
-function setRole(r){if(r=='Master'&&role!='Master'){const pin=prompt('Master PIN (demo: 8888)');if(pin!='8888'){alert('Wrong PIN');$('role').value=role;return;}}
-role=r;localStorage.setItem('ctsRole',r);applyRole();}
-function applyRole(){$('role').value=role;
-$('roleNote').innerHTML=role=='Master'?'👑 <b>Master</b> — can edit everything, payment, delete.'
-:role=='Staff'?'🧑‍💼 <b>Staff</b> — view clients, upload our documents & reports. Cannot edit company/payment, cannot delete.'
-:'🤝 <b>Partner</b> — view assigned work only, upload documents. Cannot edit anything else.';
-document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id=='role')return;
-const lock=role!='Master'&&el.type!='file';el.disabled=lock;});}
-const _upd=upd;upd=function(k,v){if(role!='Master')return alert('Only Master can edit this.');_upd(k,v);applyRole();};
-const _del=deleteClient;deleteClient=function(){if(role!='Master')return alert('Only Master can delete.');_del();};
-const _add=addClient;addClient=function(){if(role=='Partner')return alert('Partner cannot add clients.');_add();applyRole();};
-function sendPaidChange(){if(role!='Master')return alert('Only Master can send paid change.');
-const what=$('chgWhat').value.trim(),fee=$('chgFee').value;if(!what||!fee)return alert('Fill change + fee');
-const c=db.clients[current];c.changes=c.changes||[];c.changes.push({what,fee,status:'Waiting payment',date:new Date().toLocaleDateString('en-GB')});
-const all=JSON.parse(localStorage.getItem('ctsChangeRequests')||'[]');all.push({company:c.company,what,fee,status:'Waiting payment'});localStorage.setItem('ctsChangeRequests',JSON.stringify(all));
-save();applyRole();alert('Sent to client portal. Client must pay S$'+fee+' before we proceed.');}
-function markChangePaid(i){if(role!='Master')return alert('Only Master.');db.clients[current].changes[i].status='Paid - proceed';save();applyRole();}
-applyRole();
-// ERP / CRM
-function showSec(id,btn){['dash','clientsSec','invoicesSec','tasksSec','reportsSec','renewSec'].forEach(s=>$(s).style.display=s==id?'block':'none');
-document.querySelectorAll('#sidebar button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderERP();}
+let section='dashboard',clientFilter='all',current=null,calOffset=0;
+const PACKAGES=[['Registration','S$600','One-time'],['Incorporation Essentials','S$990','One-time'],['Compliance Plus','S$1,990','Yearly'],['Global Founder','S$2,990','One-time + retainer'],['Accounting Starter','S$129','Monthly'],['Accounting Growth','S$249','Monthly'],['Accounting Pro','S$449','Monthly'],['Registered Address','S$80','Add-on']];
+const pkgLabel=p=>p[0]+' '+p[1]+(p[2]=='Monthly'?'/mo':p[2]=='Yearly'?'/year':'');
+const clientDocs=['Director NRIC / Passport','Proof of Address','Bank Statement','Receipts & Invoices','Sales Invoices','Contracts & Agreements','Payroll / CPF Records'];
+const ourDocs=['Company Constitution','Business Profile','ACRA Filing Receipt','Notice of RORC','Annual Return','Financial Statements & Tax'];
+const STAGES=['Lead','Waiting documents','Waiting payment','In progress','Done'];
+const MENU=[['Overview',[['dashboard','📊 Dashboard'],['orders','🧾 Orders']]],['Customers',[['clients','👥 Clients CRM'],['documents','📁 Documents']]],['Catalogue',[['products','📦 Products / Packages']]],['Finance',[['invoices','💳 Invoices & Payments'],['renewals','🔁 Renewals'],['reports','📈 Reports']]],['Operations',[['tasks','✅ Tasks & Calendar']]],['Settings',[['settings','⚙️ Users & Permissions']]]];
+function save(){localStorage.setItem('ctsAdmin',JSON.stringify(db));}
 function priceOf(pkg){const m=(pkg||'').match(/S\$([0-9,]+)/);return m?+m[1].replace(/,/g,''):0;}
-function renderERP(){
- const total=db.clients.reduce((n,c)=>n+priceOf(c.package),0);
- const paidAmt=db.clients.filter(c=>c.paid=='Paid').reduce((n,c)=>n+priceOf(c.package),0);
- const stages=['Lead','Waiting documents','In progress','Waiting payment','Done'];
- $('overview').innerHTML=`<div class="stats">
- <div class="stat"><b>S$${total.toLocaleString()}</b><div>Total sales value</div></div>
- <div class="stat"><b>S$${paidAmt.toLocaleString()}</b><div>Collected</div></div>
- <div class="stat"><b>S$${(total-paidAmt).toLocaleString()}</b><div>Outstanding</div></div>
- <div class="stat"><b>${db.clients.length}</b><div>Clients</div></div></div>
- <h3>CRM pipeline</h3>${stages.map(s=>{const n=db.clients.filter(c=>(c.stage||'Lead')==s).length;
- return `<div class="row"><span>${s}</span><b>${n}</b></div><div class="bar"><i style="width:${db.clients.length?n/db.clients.length*100:0}%"></i></div>`}).join('')}`;
- $('invoiceList').innerHTML=db.clients.length?db.clients.map((c,i)=>`<div class="row"><span><b>INV-${1001+i}</b> · ${c.company}<br><span class="note">${c.package}</span></span>
- <span><b>S$${priceOf(c.package).toLocaleString()}</b> <span class="badge ${c.paid=='Paid'?'paid':'unpaid'}">${c.paid}</span></span></div>`).join(''):'<p class="note">No invoices yet.</p>';
- db.tasks=db.tasks||[];
- $('taskList').innerHTML=db.tasks.length?db.tasks.map((x,i)=>`<div class="row"><span>${x.done?'✅':'⬜'} ${x.text}<br><span class="note">Due ${x.date||'-'}</span></span>
- <button class="btn light" onclick="db.tasks[${i}].done=!db.tasks[${i}].done;save();renderERP()">${x.done?'Undo':'Done'}</button></div>`).join(''):'<p class="note">No tasks yet.</p>';
- const byPkg={};db.clients.forEach(c=>byPkg[c.package]=(byPkg[c.package]||0)+1);
- $('reportBox').innerHTML='<h3>Clients by package</h3>'+(Object.keys(byPkg).length?Object.entries(byPkg).map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div><div class="bar"><i style="width:${v/db.clients.length*100}%"></i></div>`).join(''):'<p class="note">No data yet.</p>')
- +`<h3>Money</h3><div class="row"><span>Collected</span><b>S$${paidAmt.toLocaleString()}</b></div><div class="row"><span>Outstanding</span><b>S$${(total-paidAmt).toLocaleString()}</b></div>`;
-}
-function addTask(){if(!$('taskText').value.trim())return;db.tasks=db.tasks||[];db.tasks.push({text:$('taskText').value,due:$('taskDate').value,date:$('taskDate').value,done:false});$('taskText').value='';save();renderERP();}
-const _render=render;render=function(){_render();renderERP();};renderERP();
-// Renewals
-function renewInfo(c){const monthly=/\/mo/.test(c.package),yearly=/\/year/.test(c.package);
-if(!monthly&&!yearly)return null;const start=c.start?new Date(c.start+'T00:00'):new Date();
-const now=new Date();let next=new Date(start);
-while(next<=now){if(monthly)next.setMonth(next.getMonth()+1);else next.setFullYear(next.getFullYear()+1);}
-return{type:monthly?'Monthly':'Yearly',next,days:Math.ceil((next-now)/864e5)};}
-const _erp=renderERP;renderERP=function(){_erp();
-const now=new Date(),mName=now.toLocaleString('en-GB',{month:'long',year:'numeric'});
-const rows=db.clients.map(c=>[c,renewInfo(c)]).filter(x=>x[1]).sort((a,b)=>a[1].next-b[1].next);
-const thisMonth=rows.filter(x=>x[1].next.getMonth()==now.getMonth()&&x[1].next.getFullYear()==now.getFullYear());
-const revThis=thisMonth.reduce((n,x)=>n+priceOf(x[0].package),0);
-const monthlyRev=rows.filter(x=>x[1].type=='Monthly').reduce((n,x)=>n+priceOf(x[0].package),0);
-const yearlyRev=rows.filter(x=>x[1].type=='Yearly').reduce((n,x)=>n+priceOf(x[0].package),0);
-const list=(arr)=>arr.length?arr.map(([c,r])=>`<div class="row"><span><b>${c.company}</b><br><span class="note">${c.package} · ${r.type}</span></span>
-<span style="text-align:right"><b>${r.next.toLocaleDateString('en-GB')}</b><br><span class="badge ${r.days<=7?'unpaid':r.days<=30?'pending':'paid'}">${r.days} days</span>
-<br><a class="btn light" style="text-decoration:none;display:inline-block;margin-top:6px" href="mailto:${c.email||''}?subject=${encodeURIComponent('CTS renewal reminder - '+c.company)}&body=${encodeURIComponent('Hello '+c.company+', your '+c.package+' renews on '+r.next.toLocaleDateString('en-GB')+'. Please arrange payment to continue. Thank you!')}">✉️ Remind</a></span></div>`).join(''):'<p class="note">None.</p>';
-$('renewBox').innerHTML=`<h3>${mName}</h3><div class="stats">
-<div class="stat"><b>${thisMonth.length}</b><div>Renewals this month</div></div>
-<div class="stat"><b>S$${revThis.toLocaleString()}</b><div>Renewal money this month</div></div>
-<div class="stat"><b>S$${monthlyRev.toLocaleString()}/mo</b><div>Monthly recurring</div></div>
-<div class="stat"><b>S$${yearlyRev.toLocaleString()}/yr</b><div>Yearly recurring</div></div></div>
-<h3>🔁 Monthly renewals (accounting)</h3>${list(rows.filter(x=>x[1].type=='Monthly'))}
-<h3>📅 Yearly renewals (compliance)</h3>${list(rows.filter(x=>x[1].type=='Yearly'))}
-<p class="note">Set each client's start date in Clients CRM. Monthly = accounting packages, Yearly = Compliance Plus.</p>`;};
-renderERP();
-// Calendar in Tasks & Deadlines
-let calOffset=0;
-function renderCal(){const now=new Date();const base=new Date(now.getFullYear(),now.getMonth()+calOffset,1);
-const y=base.getFullYear(),m=base.getMonth();const firstDay=(base.getDay()+6)%7;const days=new Date(y,m+1,0).getDate();
-const events={};const add=(date,label)=>{if(!date)return;const d=new Date(date+'T00:00');if(d.getFullYear()==y&&d.getMonth()==m){(events[d.getDate()]=events[d.getDate()]||[]).push(label);}};
-(db.tasks||[]).forEach(x=>add(x.date,(x.done?'✅ ':'📌 ')+x.text));
-db.clients.forEach(c=>{add(c.fye,'🏁 FYE '+c.company);add(c.agm,'👥 AGM '+c.company);add(c.ar,'📄 Annual Return '+c.company);
-const r=renewInfo(c);if(r)add(r.next.toISOString().slice(0,10),'🔁 Renewal '+c.company);});
-let cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div style="text-align:center;font-weight:800;color:#2563eb;padding:6px">${d}</div>`).join('');
-for(let i=0;i<firstDay;i++)cells+='<div></div>';
-for(let d=1;d<=days;d++){const today=d==now.getDate()&&m==now.getMonth()&&y==now.getFullYear();
-cells+=`<div style="min-height:74px;border:1px solid #dbeafe;border-radius:10px;padding:6px;${today?'background:#dbeafe;border:2px solid #2563eb':''}"><b>${d}</b>${(events[d]||[]).map(e=>`<div style="font-size:11px;background:#eff6ff;border-radius:6px;padding:3px;margin-top:3px">${e}</div>`).join('')}</div>`;}
-$('calBox').innerHTML=`<div class="row"><button class="btn light" onclick="calOffset--;renderCal()">‹ Prev</button><b>${base.toLocaleString('en-GB',{month:'long',year:'numeric'})}</b><button class="btn light" onclick="calOffset++;renderCal()">Next ›</button></div>
-<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;overflow-x:auto">${cells}</div>
-<p class="note">📌 Tasks · 🔁 Renewals · 👥 AGM · 📄 Annual Return · 🏁 FYE</p>`;}
-const _erp2=renderERP;renderERP=function(){_erp2();renderCal();};renderCal();
+function missing(c){return clientDocs.filter(d=>!(c.docs||{})[d]);}
+function esc(s){return (s||'').toString().replace(/"/g,'&quot;');}
+function renewInfo(c){const monthly=/\/mo/.test(c.package||''),yearly=/\/year/.test(c.package||'');if(!monthly&&!yearly)return null;
+ let next=c.start?new Date(c.start+'T00:00'):new Date();const now=new Date();
+ while(next<=now){monthly?next.setMonth(next.getMonth()+1):next.setFullYear(next.getFullYear()+1);}
+ return{type:monthly?'Monthly':'Yearly',next,days:Math.ceil((next-now)/864e5)};}
+function setRole(r){if(r=='Master'&&role!='Master'){if(prompt('Master PIN (demo: 8888)')!='8888'){alert('Wrong PIN');$('role').value=role;return;}}
+ role=r;localStorage.setItem('ctsRole',r);renderAll();}
+function guardEdit(){if(role!='Master'){alert('Only Master can edit this.');return false;}return true;}
+function go(s,f){section=s;if(f)clientFilter=f;renderAll();window.scrollTo(0,0);}
+
+function renderSide(){$('side').innerHTML=MENU.map(([g,items])=>'<h4>'+g+'</h4>'+items.map(([id,l])=>
+ `<button class="${section==id?'on':''}" onclick="go('${id}')">${l}${id=='clients'&&missingCount()?`<span class="badge red">${missingCount()}</span>`:''}</button>`).join('')).join('');
+ $('role').value=role;$('accountLabel').textContent=role=='Master'?'👑 Master':role=='Staff'?'🧑‍💼 Staff':'🤝 Partner';
+ $('bellN').textContent=missingCount()+db.clients.filter(c=>c.paid!='Paid').length;}
+function missingCount(){return db.clients.filter(c=>missing(c).length).length;}
+function filtered(){const q=($('globalSearch').value||'').toLowerCase();
+ return db.clients.map((c,i)=>[c,i]).filter(([c])=>(!q||JSON.stringify(c).toLowerCase().includes(q))&&
+ (clientFilter=='all'||(clientFilter=='paid'&&c.paid=='Paid')||(clientFilter=='unpaid'&&c.paid!='Paid')||(clientFilter=='missing'&&missing(c).length)));}
+function badgePaid(c){return `<span class="badge ${c.paid=='Paid'?'green':c.paid=='Pending'?'amber':'red'}">${c.paid||'Not paid'}</span>`;}
+function remindMail(c){return 'mailto:'+(c.email||'')+'?subject='+encodeURIComponent('CTS reminder: please upload your documents')+'&body='+encodeURIComponent('Hello '+c.company+',\n\nFriendly reminder from CTS. Please upload:\n- '+missing(c).join('\n- ')+'\n\nLog in to your client portal to upload. Thank you!');}
+
+function vDashboard(){const total=db.clients.reduce((n,c)=>n+priceOf(c.package),0);
+ const collected=db.clients.filter(c=>c.paid=='Paid').reduce((n,c)=>n+priceOf(c.package),0);
+ const now=new Date();const ren=db.clients.map(c=>[c,renewInfo(c)]).filter(x=>x[1]);
+ const renMonth=ren.filter(x=>x[1].next.getMonth()==now.getMonth()&&x[1].next.getFullYear()==now.getFullYear());
+ return `<h1>Dashboard</h1><div class="sub">Business overview · ${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
+ <div class="kpis">
+ <div class="kpi" onclick="go('clients','all')"><small>Total clients</small><b>${db.clients.length}</b><span class="delta">View all →</span></div>
+ <div class="kpi" onclick="go('clients','paid')"><small>Paid</small><b>${db.clients.filter(c=>c.paid=='Paid').length}</b><span class="delta">S$${collected.toLocaleString()} collected</span></div>
+ <div class="kpi" onclick="go('clients','unpaid')"><small>Unpaid</small><b>${db.clients.filter(c=>c.paid!='Paid').length}</b><span class="delta" style="color:#b91c1c">S$${(total-collected).toLocaleString()} outstanding</span></div>
+ <div class="kpi" onclick="go('clients','missing')"><small>Missing uploads</small><b>${missingCount()}</b><span class="delta" style="color:#b45309">clients to remind</span></div>
+ <div class="kpi" onclick="go('renewals')"><small>Renewals this month</small><b>${renMonth.length}</b><span class="delta">S$${renMonth.reduce((n,x)=>n+priceOf(x[0].package),0).toLocaleString()}</span></div>
+ <div class="kpi" onclick="go('tasks')"><small>Open tasks</small><b>${db.tasks.filter(t=>!t.done).length}</b><span class="delta">Calendar →</span></div></div>
+ <div class="card"><h3>CRM pipeline</h3><div class="pad">${STAGES.map(s=>{const n=db.clients.filter(c=>(c.stage||'Lead')==s).length;
+  return `<div class="row"><span>${s}</span><b>${n}</b></div><div class="bar"><i style="width:${db.clients.length?n/db.clients.length*100:0}%"></i></div>`;}).join('')}</div></div>
+ <div class="card"><h3>Recent clients <button class="btn sm" onclick="go('clients')">View all</button></h3>${clientTable(db.clients.map((c,i)=>[c,i]).slice(-5).reverse())}</div>`;}
+
+function clientTable(rows){if(!rows.length)return '<div class="pad note">No clients in this list.</div>';
+ return `<div class="scrollx"><table><tr><th>Company</th><th>Client</th><th>Package</th><th>Stage</th><th>Payment</th><th>Documents</th><th>Renewal</th><th>Action</th></tr>
+ ${rows.map(([c,i])=>{const r=renewInfo(c);return `<tr><td><b>${c.company}</b><br><span class="note">${c.uen||'UEN pending'}</span></td>
+ <td>${c.name||'-'}<br><span class="note">${c.email||''}</span></td><td>${c.package||'-'}</td>
+ <td><span class="badge blue">${c.stage||'Lead'}</span></td><td>${badgePaid(c)}</td>
+ <td>${missing(c).length?`<span class="badge red">${missing(c).length} missing</span>`:'<span class="badge green">Complete</span>'}</td>
+ <td>${r?r.next.toLocaleDateString('en-GB')+'<br><span class="note">'+r.type+'</span>':'-'}</td>
+ <td style="white-space:nowrap">${missing(c).length?`<a class="btn sm" style="text-decoration:none" href="${remindMail(c)}">✉️ Remind</a> `:''}<button class="btn light sm" onclick="openClient(${i})">Open</button></td></tr>`;}).join('')}</table></div>`;}
+
+function vClients(){return `<h1>Clients CRM</h1><div class="sub">All customers, payment and document status</div>
+ <div class="card"><h3>Add client</h3><div class="pad"><div class="grid">
+ <div><label>Company name *</label><input id="nCompany" placeholder="ABC Pte. Ltd."></div>
+ <div><label>Client name</label><input id="nName"></div><div><label>Email</label><input id="nEmail" type="email"></div>
+ <div><label>Phone</label><input id="nPhone"></div>
+ <div><label>Package / product</label><select id="nPackage">${PACKAGES.map(p=>`<option>${pkgLabel(p)}</option>`).join('')}</select></div>
+ <div><label>Start date</label><input type="date" id="nStart"></div>
+ <div><label>Payment</label><select id="nPaid"><option>Not paid</option><option>Pending</option><option>Paid</option></select></div>
+ <div><label>Stage</label><select id="nStage">${STAGES.map(s=>`<option>${s}</option>`).join('')}</select></div></div>
+ <p><button class="btn" onclick="addClient()">＋ Add client</button></p></div></div>
+ <div class="card"><div class="tabs">${[['all','All clients'],['paid','Paid'],['unpaid','Unpaid'],['missing','Missing uploads']].map(([f,l])=>
+  `<button class="${clientFilter==f?'on':''}" onclick="clientFilter='${f}';renderAll()">${l}</button>`).join('')}</div>
+ ${clientTable(filtered())}</div>
+ <div id="detail"></div>`;}
+function addClient(){if(role=='Partner')return alert('Partner cannot add clients.');
+ if(!$('nCompany').value.trim())return alert('Company name please');
+ db.clients.push({company:$('nCompany').value.trim(),name:$('nName').value,email:$('nEmail').value,phone:$('nPhone').value,
+ package:$('nPackage').value,start:$('nStart').value,paid:$('nPaid').value,stage:$('nStage').value,docs:{},ourDocs:{},changes:[],reports:{}});
+ save();renderAll();}
+function openClient(i){current=i;section='clients';renderAll();setTimeout(()=>$('detail').scrollIntoView({behavior:'smooth'}),50);}
+function upd(k,v){if(!guardEdit()){renderAll();return;}db.clients[current][k]=v;save();renderAll();}
+function detailHTML(){if(current===null||!db.clients[current])return '';const c=db.clients[current];const lock=role!='Master'?'disabled':'';
+ const F=(label,k,type)=>`<div><label>${label}</label><input type="${type||'text'}" ${lock} value="${esc(c[k])}" onchange="upd('${k}',this.value)"></div>`;
+ return `<div class="card"><h3>🏠 ${c.company} ${badgePaid(c)} <span class="badge blue">${c.stage||'Lead'}</span></h3><div class="pad">
+ <div class="grid">${F('Company name','company')}${F('UEN (we update)','uen')}${F('Client name','name')}${F('Email','email','email')}${F('Phone','phone')}
+ <div><label>Package</label><select ${lock} onchange="upd('package',this.value)">${PACKAGES.map(p=>`<option ${c.package==pkgLabel(p)?'selected':''}>${pkgLabel(p)}</option>`).join('')}</select></div>
+ <div><label>Payment status</label><select ${lock} onchange="upd('paid',this.value)">${['Paid','Pending','Not paid'].map(x=>`<option ${c.paid==x?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div><label>CRM stage</label><select ${lock} onchange="upd('stage',this.value)">${STAGES.map(x=>`<option ${(c.stage||'Lead')==x?'selected':''}>${x}</option>`).join('')}</select></div>
+ ${F('Start / renewal date','start','date')}${F('Financial Year End','fye','date')}${F('AGM date','agm','date')}${F('Annual Return due','ar','date')}
+ ${F('Registered address','address')}${F('Primary SSIC','ssic1')}${F('Secondary SSIC','ssic2')}${F('Share currency','currency')}${F('Share capital','capital')}${F('Number of shares','shares')}</div>
+ <label>Directors (one per line: Name, NRIC, Phone, Email)</label><textarea rows="3" ${lock} onchange="upd('directors',this.value)">${esc(c.directors)}</textarea>
+ <label>Shareholders (one per line: Name, NRIC, Phone, Email, Share %)</label><textarea rows="3" ${lock} onchange="upd('shareholders',this.value)">${esc(c.shareholders)}</textarea>
+ <label>Internal notes</label><textarea rows="2" ${lock} onchange="upd('notes',this.value)">${esc(c.notes)}</textarea>
+
+ <h3>💳 Paid change — client pays first</h3><p class="note">Send to client portal. No pay, no change.</p>
+ <div class="grid"><div><label>What change?</label><input id="chgWhat" ${lock} placeholder="Add director / Change name / Change address"></div>
+ <div><label>Fee S$</label><input id="chgFee" type="number" ${lock}></div></div>
+ <p><button class="btn" onclick="sendPaidChange()">Send to client for payment</button></p>
+ ${(c.changes||[]).map((x,i)=>`<div class="row"><span>${x.what}<br><span class="note">S$${x.fee} · ${x.date}</span></span>
+ <span><span class="badge ${x.status.startsWith('Paid')?'green':'amber'}">${x.status}</span>
+ ${x.status.startsWith('Paid')?'':`<button class="btn light sm" onclick="markChangePaid(${i})">Mark paid</button>`}</span></div>`).join('')}
+
+ <h3>📥 Client must upload</h3>${clientDocs.map(d=>`<div class="row"><span>${d}</span>
+ <button class="badge ${(c.docs||{})[d]?'green':'red'}" style="border:0;cursor:pointer" onclick="toggleDoc('${d}')">${(c.docs||{})[d]?'Received ✓':'Missing'} · tap</button></div>`).join('')}
+ ${missing(c).length?`<p><a class="btn" style="text-decoration:none" href="${remindMail(c)}">✉️ Remind by email</a></p>`:''}
+ <h3>📤 We upload for client</h3>${ourDocs.map(d=>`<div class="row"><span>${d}<br><span class="note">${(c.ourDocs||{})[d]||'Not uploaded yet'}</span></span>
+ <label class="btn light sm" style="margin:0;text-transform:none;letter-spacing:0">Upload<input type="file" hidden onchange="uploadOur('${d}',this)"></label></div>`).join('')}
+ <h3>🧾 Accounting monthly report</h3><div class="grid"><div><label>Month</label><input type="month" id="repMonth"></div>
+ <div><label>&nbsp;</label><label class="btn" style="margin:0;text-align:center;text-transform:none;letter-spacing:0">Upload report<input type="file" hidden onchange="uploadReport(this)"></label></div></div>
+ <p class="note">${Object.keys(c.reports||{}).length?'Reports done: '+Object.keys(c.reports).join(', '):'No monthly report yet'}</p>
+ <p><button class="btn danger" onclick="deleteClient()">Delete client</button></p>
+ </div></div>`;}
+function toggleDoc(d){const c=db.clients[current];c.docs=c.docs||{};c.docs[d]=!c.docs[d];save();renderAll();}
+function uploadOur(d,input){if(!input.files[0])return;const c=db.clients[current];c.ourDocs=c.ourDocs||{};c.ourDocs[d]=input.files[0].name;save();renderAll();alert(d+' uploaded ✓');}
+function uploadReport(input){if(!input.files[0])return;const m=$('repMonth').value;if(!m)return alert('Pick month first');
+ const c=db.clients[current];c.reports=c.reports||{};c.reports[m]=input.files[0].name;save();renderAll();alert('Monthly report done ✓');}
+function deleteClient(){if(!guardEdit())return;if(confirm('Delete this client?')){db.clients.splice(current,1);current=null;save();renderAll();}}
+function sendPaidChange(){if(!guardEdit())return;const what=$('chgWhat').value.trim(),fee=$('chgFee').value;
+ if(!what||!fee)return alert('Fill change + fee');const c=db.clients[current];c.changes=c.changes||[];
+ c.changes.push({what,fee,status:'Waiting payment',date:new Date().toLocaleDateString('en-GB')});
+ const all=JSON.parse(localStorage.getItem('ctsChangeRequests')||'[]');all.push({company:c.company,what,fee,status:'Waiting payment'});
+ localStorage.setItem('ctsChangeRequests',JSON.stringify(all));save();renderAll();alert('Sent to client portal. Client pays S$'+fee+' before we proceed.');}
+function markChangePaid(i){if(!guardEdit())return;db.clients[current].changes[i].status='Paid - proceed';save();renderAll();}
+
+function vOrders(){return `<h1>Orders</h1><div class="sub">Every package order and its fulfilment stage</div>
+ <div class="card"><div class="scrollx"><table><tr><th>Order</th><th>Company</th><th>Product</th><th>Amount</th><th>Stage</th><th>Payment</th><th>Action</th></tr>
+ ${db.clients.map((c,i)=>`<tr><td><b>ORD-${1001+i}</b><br><span class="note">${c.start||''}</span></td><td>${c.company}</td><td>${c.package}</td>
+ <td>S$${priceOf(c.package).toLocaleString()}</td><td><span class="badge blue">${c.stage||'Lead'}</span></td><td>${badgePaid(c)}</td>
+ <td><button class="btn light sm" onclick="openClient(${i})">Manage</button></td></tr>`).join('')||'<tr><td colspan="7" class="note">No orders yet.</td></tr>'}
+ </table></div></div>`;}
+function vProducts(){return `<h1>Products / Packages</h1><div class="sub">Catalogue shown on the CTS website</div>
+ <div class="card"><div class="scrollx"><table><tr><th>Product</th><th>Price</th><th>Billing</th><th>Clients</th><th>Revenue</th><th>Status</th></tr>
+ ${PACKAGES.map(p=>{const n=db.clients.filter(c=>c.package==pkgLabel(p)).length;
+  return `<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${p[2]}</td><td>${n}</td><td>S$${(n*priceOf(pkgLabel(p))).toLocaleString()}</td><td><span class="badge green">Active</span></td></tr>`;}).join('')}
+ </table></div></div>`;}
+function vInvoices(){const total=db.clients.reduce((n,c)=>n+priceOf(c.package),0);
+ const collected=db.clients.filter(c=>c.paid=='Paid').reduce((n,c)=>n+priceOf(c.package),0);
+ return `<h1>Invoices & Payments</h1><div class="sub">Collected S$${collected.toLocaleString()} · Outstanding S$${(total-collected).toLocaleString()}</div>
+ <div class="card"><div class="scrollx"><table><tr><th>Invoice</th><th>Company</th><th>Item</th><th>Amount</th><th>Status</th><th>Action</th></tr>
+ ${db.clients.map((c,i)=>`<tr><td><b>INV-${1001+i}</b></td><td>${c.company}</td><td>${c.package}</td><td>S$${priceOf(c.package).toLocaleString()}</td><td>${badgePaid(c)}</td>
+ <td>${c.paid!='Paid'?`<a class="btn sm" style="text-decoration:none" href="mailto:${c.email||''}?subject=${encodeURIComponent('CTS payment reminder INV-'+(1001+i))}&body=${encodeURIComponent('Hello '+c.company+', payment of S$'+priceOf(c.package)+' for '+c.package+' is outstanding. Please arrange payment. Thank you!')}">✉️ Chase payment</a>`:'<span class="note">—</span>'}</td></tr>`).join('')||'<tr><td colspan="6" class="note">No invoices yet.</td></tr>'}
+ </table></div></div>`;}
+function vDocuments(){return `<h1>Documents</h1><div class="sub">Missing uploads across all clients</div>
+ <div class="card">${clientTable(db.clients.map((c,i)=>[c,i]).filter(([c])=>missing(c).length))}</div>`;}
+function vRenewals(){const now=new Date();const rows=db.clients.map(c=>[c,renewInfo(c)]).filter(x=>x[1]).sort((a,b)=>a[1].next-b[1].next);
+ const thisMonth=rows.filter(x=>x[1].next.getMonth()==now.getMonth()&&x[1].next.getFullYear()==now.getFullYear());
+ const list=arr=>arr.length?`<div class="scrollx"><table><tr><th>Company</th><th>Package</th><th>Next renewal</th><th>Days left</th><th>Amount</th><th>Action</th></tr>
+ ${arr.map(([c,r])=>`<tr><td><b>${c.company}</b></td><td>${c.package}</td><td>${r.next.toLocaleDateString('en-GB')}</td>
+ <td><span class="badge ${r.days<=7?'red':r.days<=30?'amber':'green'}">${r.days} days</span></td><td>S$${priceOf(c.package).toLocaleString()}</td>
+ <td><a class="btn sm" style="text-decoration:none" href="mailto:${c.email||''}?subject=${encodeURIComponent('CTS renewal reminder - '+c.company)}&body=${encodeURIComponent('Hello '+c.company+', your '+c.package+' renews on '+r.next.toLocaleDateString('en-GB')+'. Please arrange payment to continue. Thank you!')}">✉️ Remind</a></td></tr>`).join('')}</table></div>`:'<div class="pad note">None.</div>';
+ return `<h1>Renewals</h1><div class="sub">Monthly and yearly recurring revenue</div>
+ <div class="kpis"><div class="kpi"><small>Renewals this month</small><b>${thisMonth.length}</b></div>
+ <div class="kpi"><small>Money this month</small><b>S$${thisMonth.reduce((n,x)=>n+priceOf(x[0].package),0).toLocaleString()}</b></div>
+ <div class="kpi"><small>Monthly recurring</small><b>S$${rows.filter(x=>x[1].type=='Monthly').reduce((n,x)=>n+priceOf(x[0].package),0).toLocaleString()}/mo</b></div>
+ <div class="kpi"><small>Yearly recurring</small><b>S$${rows.filter(x=>x[1].type=='Yearly').reduce((n,x)=>n+priceOf(x[0].package),0).toLocaleString()}/yr</b></div></div>
+ <div class="card"><h3>🔁 Monthly renewals — accounting</h3>${list(rows.filter(x=>x[1].type=='Monthly'))}</div>
+ <div class="card"><h3>📅 Yearly renewals — compliance</h3>${list(rows.filter(x=>x[1].type=='Yearly'))}</div>`;}
+function vReports(){const byPkg={};db.clients.forEach(c=>byPkg[c.package]=(byPkg[c.package]||0)+1);
+ const total=db.clients.reduce((n,c)=>n+priceOf(c.package),0),collected=db.clients.filter(c=>c.paid=='Paid').reduce((n,c)=>n+priceOf(c.package),0);
+ return `<h1>Reports</h1><div class="sub">Sales and client analysis</div>
+ <div class="card"><h3>Clients by package</h3><div class="pad">${Object.keys(byPkg).length?Object.entries(byPkg).map(([k,v])=>
+ `<div class="row"><span>${k}</span><b>${v}</b></div><div class="bar"><i style="width:${v/db.clients.length*100}%"></i></div>`).join(''):'<p class="note">No data yet.</p>'}</div></div>
+ <div class="card"><h3>Money</h3><div class="pad">
+ <div class="row"><span>Total sales value</span><b>S$${total.toLocaleString()}</b></div>
+ <div class="row"><span>Collected</span><b>S$${collected.toLocaleString()}</b></div>
+ <div class="row"><span>Outstanding</span><b>S$${(total-collected).toLocaleString()}</b></div>
+ <div class="row"><span>Collection rate</span><b>${total?Math.round(collected/total*100):0}%</b></div></div></div>`;}
+function vTasks(){return `<h1>Tasks & Calendar</h1><div class="sub">Deadlines, renewals, AGM, annual returns</div>
+ <div class="card"><h3>Add task</h3><div class="pad"><div class="grid">
+ <div><label>Task</label><input id="taskText" placeholder="File annual return for ABC"></div>
+ <div><label>Due date</label><input type="date" id="taskDate"></div></div>
+ <p><button class="btn" onclick="addTask()">Add task</button></p>
+ ${db.tasks.length?db.tasks.map((x,i)=>`<div class="row"><span>${x.done?'✅':'⬜'} ${x.text}<br><span class="note">Due ${x.date||'-'}</span></span>
+ <span><button class="btn light sm" onclick="db.tasks[${i}].done=!db.tasks[${i}].done;save();renderAll()">${x.done?'Undo':'Done'}</button>
+ <button class="btn danger sm" onclick="db.tasks.splice(${i},1);save();renderAll()">Delete</button></span></div>`).join(''):'<p class="note">No tasks yet.</p>'}
+ </div></div><div class="card"><h3>📅 Calendar</h3><div class="pad" id="calBox"></div></div>`;}
+function addTask(){if(!$('taskText').value.trim())return;db.tasks.push({text:$('taskText').value,date:$('taskDate').value,done:false});save();renderAll();}
+function renderCal(){if(!$('calBox'))return;const now=new Date();const base=new Date(now.getFullYear(),now.getMonth()+calOffset,1);
+ const y=base.getFullYear(),m=base.getMonth(),first=(base.getDay()+6)%7,days=new Date(y,m+1,0).getDate();const ev={};
+ const add=(date,label)=>{if(!date)return;const d=new Date(date+'T00:00');if(d.getFullYear()==y&&d.getMonth()==m)(ev[d.getDate()]=ev[d.getDate()]||[]).push(label);};
+ db.tasks.forEach(x=>add(x.date,(x.done?'✅ ':'📌 ')+x.text));
+ db.clients.forEach(c=>{add(c.fye,'🏁 FYE '+c.company);add(c.agm,'👥 AGM '+c.company);add(c.ar,'📄 Annual Return '+c.company);
+  const r=renewInfo(c);if(r)add(r.next.toISOString().slice(0,10),'🔁 Renewal '+c.company);});
+ let cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="dow">${d}</div>`).join('');
+ for(let i=0;i<first;i++)cells+='<div></div>';
+ for(let d=1;d<=days;d++){const today=d==now.getDate()&&m==now.getMonth()&&y==now.getFullYear();
+  cells+=`<div class="day ${today?'today':''}"><b>${d}</b>${(ev[d]||[]).map(e=>`<div class="ev">${e}</div>`).join('')}</div>`;}
+ $('calBox').innerHTML=`<div class="row"><button class="btn light sm" onclick="calOffset--;renderCal()">‹ Prev</button>
+ <b>${base.toLocaleString('en-GB',{month:'long',year:'numeric'})}</b>
+ <button class="btn light sm" onclick="calOffset++;renderCal()">Next ›</button></div><div class="cal">${cells}</div>
+ <p class="note">📌 Tasks · 🔁 Renewals · 👥 AGM · 📄 Annual Return · 🏁 FYE</p>`;}
+function vSettings(){return `<h1>Users & Permissions</h1><div class="sub">Who can edit what</div>
+ <div class="card"><div class="scrollx"><table><tr><th>Role</th><th>View</th><th>Add client</th><th>Edit everything</th><th>Payment / delete</th><th>Upload documents</th><th>Send paid change</th></tr>
+ <tr><td><b>👑 Master</b></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+ <tr><td><b>🧑‍💼 Staff</b></td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr>
+ <tr><td><b>🤝 Partner</b></td><td>Assigned</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>—</td></tr></table></div>
+ <div class="pad"><p class="note">Current role: <b>${role}</b>. Switch role at the top right. Master needs PIN (demo 8888). Real version: each person logs in with their own email and role is locked to their account.</p></div></div>`;}
+
+function renderAll(){renderSide();
+ const views={dashboard:vDashboard,orders:vOrders,clients:vClients,documents:vDocuments,products:vProducts,invoices:vInvoices,renewals:vRenewals,reports:vReports,tasks:vTasks,settings:vSettings};
+ $('main').innerHTML=views[section]();
+ if(section=='clients'&&current!==null)$('detail').innerHTML=detailHTML();
+ renderCal();}
+renderAll();
 </script></body></html>
