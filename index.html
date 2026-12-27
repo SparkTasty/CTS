@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>ClearLedger SG — Company Registration & Accounting Demo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,9 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef3f1; --ink:#10233f; --muted:#5b6b80;
-  --line:#d9e2ea; --navy:#0d2144; --navy2:#14305f; --teal:#0e7c66; --teal-soft:#dff2ec;
-  --amber:#b7791f; --amber-soft:#fdf0d5; --red:#b42318; --shadow:0 18px 45px rgba(13,33,68,.12);
+  --bg:#fff8e7; --surface:#ffffff; --surface2:#fff1cf; --ink:#3a2c10; --muted:#6b5732;
+  --line:#ecd9a8; --navy:#8a6414; --navy2:#a67c1a; --teal:#8a6414; --teal-soft:#fdf0cd;
+  --amber:#8a6414; --amber-soft:#fdf0cd; --red:#b42318; --shadow:0 18px 45px rgba(138,100,20,.16);
   --radius:18px;
 }
 @media (prefers-color-scheme:dark){
@@ -45,20 +45,20 @@ p{color:var(--muted)}
 .view-toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .demo-pill{background:var(--amber-soft);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px}
 /* hero */
-.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(232,179,75,.45),transparent 60%),linear-gradient(160deg,#fff3d6,#ffe9b8 60%,#fff8e7);color:#fff}
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(232,179,75,.45),transparent 60%),linear-gradient(160deg,#fff3d6,#ffe9b8 60%,#fff8e7);color:#3a2c10}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:56px 20px 64px;align-items:center}
-.hero p{color:#c6d4e8}
-.hero .eyebrow{color:#5fd8bc}
-.hero em{color:#5fd8bc}
+.hero p{color:#5c4a26}
+.hero .eyebrow{color:#7c580e}
+.hero em{color:#7c580e}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:13px 22px;font-weight:700;text-decoration:none;border:1px solid transparent;min-height:48px}
-.btn-primary{background:#17a586;color:#fff}
-.btn-primary:hover{background:#128a6f}
-.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.btn-primary{background:#8a6414;color:#fff}
+.btn-primary:hover{background:#75550f}
+.btn-ghost{background:rgba(255,255,255,.45);color:#3a2c10;border-color:rgba(58,44,16,.45)}
 .btn-dark{background:var(--navy);color:#fff}
 .btn-outline{background:var(--surface);color:var(--ink);border-color:var(--line)}
 .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:.92rem;color:#dbe7f5}
-.hero-points span::before{content:"✓ ";color:#5fd8bc;font-weight:800}
+.hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:.92rem;color:#5c4a26}
+.hero-points span::before{content:"✓ ";color:#7c580e;font-weight:800}
 /* dashboard mock */
 .dash{background:var(--surface);color:var(--ink);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
 .dash-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
@@ -103,7 +103,7 @@ input[type=range]{width:100%;accent-color:var(--teal);min-height:36px}
 .seg button{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:11px;padding:10px 8px;font-weight:700;min-width:96px}
 .seg button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .result{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px;position:sticky;top:92px}
-.result p{color:#c6d4e8}
+.result p{color:#f7e8c3}
 .result .big{font-size:3rem;font-weight:800;letter-spacing:-.03em;line-height:1}
 .result-rows{margin:18px 0;border-top:1px solid rgba(255,255,255,.2)}
 .result-rows div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.94rem}
@@ -384,9 +384,9 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
           </div>
         </div>
         <div class="result" aria-live="polite">
-          <div class="eyebrow" style="color:#5fd8bc">Your recommended plan</div>
+          <div class="eyebrow" style="color:#ffe9b8">Your recommended plan</div>
           <h3 id="r-plan" style="font-size:1.6rem;color:#fff">Growth</h3>
-          <div class="big"><span id="r-price">S$249</span><small style="font-size:1rem;font-weight:600;color:#c6d4e8">/month</small></div>
+          <div class="big"><span id="r-price">S$249</span><small style="font-size:1rem;font-weight:600;color:#f7e8c3">/month</small></div>
           <div class="result-rows">
             <div><span>Plan</span><span class="mono" id="r-base">S$249</span></div>
             <div><span>Payroll add-on</span><span class="mono" id="r-payroll">S$0</span></div>
@@ -394,7 +394,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
           </div>
           <p id="r-why">Monthly bookkeeping with GST filing and monthly reports.</p>
           <button class="btn btn-primary" id="r-copy">Copy my quote summary</button>
-          <p class="note" style="color:#93a9c6;margin:12px 0 0">Demo only — this copies a summary you can send us. No payment is taken on this page.</p>
+          <p class="note" style="color:#f0dcb0;margin:12px 0 0">Demo only — this copies a summary you can send us. No payment is taken on this page.</p>
         </div>
       </div>
     </div>
