@@ -1,0 +1,23 @@
+// CTS API — customer uploads go to Supabase Storage + database, admin reads them.
+// Fill config after Supabase project is created (Project Settings > API).
+window.CTS_CONFIG={supabaseUrl:"https://jtzlsuqlybhagbqdpurk.supabase.co",supabaseAnonKey:"sb_publishable_GQi8M--S-5ym9Oa9SgJQIg_jqduGY_z"}; // anon/publishable key only, never service-role
+window.CTS_API={
+ ready(){return !!(window.CTS_CONFIG.supabaseUrl&&window.CTS_CONFIG.supabaseAnonKey&&window.supabase);},
+ client(){return window.supabase.createClient(window.CTS_CONFIG.supabaseUrl,window.CTS_CONFIG.supabaseAnonKey);},
+ async signIn(email){const{error}=await this.client().auth.signInWithOtp({email,options:{emailRedirectTo:location.href}});if(error)throw error;return 'Login link sent to '+email;},
+ async me(){const{data}=await this.client().auth.getUser();return data.user;},
+ // Customer A uploads a document -> stored under companies/<companyId>/... + row in documents table
+ async uploadDocument(companyId,docType,file,month){
+   const sb=this.client();const user=await this.me();if(!user)throw new Error('Please log in first');
+   const path=`companies/${companyId}/${docType.replace(/[^a-z0-9]+/gi,'-')}/${Date.now()}-${file.name}`;
+   const up=await sb.storage.from('documents').upload(path,file,{upsert:false});if(up.error)throw up.error;
+   const{data,error}=await sb.from('documents').insert({company_id:companyId,uploaded_by:user.id,doc_type:docType,file_name:file.name,storage_path:path,month:month||null,status:'received'}).select().single();
+   if(error)throw error;return data;},
+ // Admin: list documents for a company / all companies
+ async listDocuments(companyId){let q=this.client().from('documents').select('*,companies(legal_name)').order('created_at',{ascending:false});
+   if(companyId)q=q.eq('company_id',companyId);const{data,error}=await q;if(error)throw error;return data;},
+ async downloadUrl(storagePath){const{data,error}=await this.client().storage.from('documents').createSignedUrl(storagePath,3600);
+   if(error)throw error;return data.signedUrl;},
+ async myCompanies(){const{data,error}=await this.client().from('companies').select('*').order('created_at');if(error)throw error;return data;},
+ async adminClients(){const{data,error}=await this.client().from('companies').select('*').order('created_at',{ascending:false});if(error)throw error;return data;}
+};
