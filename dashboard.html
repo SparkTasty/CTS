@@ -1,255 +1,87 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light"><link rel="icon" href="data:,">
-<title>Log in — ClearLedger SG</title><meta name="description" content="Register your Singapore company online. Clear packages, own client page.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Dashboard | CTS</title>
 <style>
-:root{--ink:#17202b;--muted:#5d6b7a;--line:#e7ebef;--gold:#d6336c;--gold-dark:#b0255a;--cream:#fff5f8;--radius:16px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}button,input{font:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.08rem}
-.mark{width:36px;height:36px;border-radius:10px;background:var(--gold-dark);color:#fff;display:grid;place-items:center;font-weight:800}
-.brand small{display:block;font-size:.7rem;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.links a{padding:9px 13px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--muted)}
-.links a:hover{background:var(--cream);color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;border:1px solid transparent;cursor:pointer;min-height:48px}
-.btn-gold{background:var(--gold-dark);color:#fff}.btn-gold:hover{background:#941e4b}
-.btn-line{background:#fff;border-color:var(--line);color:var(--ink)}.btn-line:hover{border-color:var(--gold)}
-.links a.btn-gold{color:#fff;padding:10px 20px}
-.hero{padding:76px 0 64px;text-align:center;background:linear-gradient(180deg,#fff,var(--cream))}
-.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.08;letter-spacing:-.03em;margin:14px auto 18px;max-width:52rem}
-h1 em{font-style:normal;color:var(--gold-dark)}
-.lead{font-size:1.16rem;color:var(--muted);max-width:42rem;margin:0 auto}
-.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.points{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:30px;color:var(--muted);font-size:.94rem;font-weight:600}
-.points span::before{content:"✓ ";color:var(--gold-dark);font-weight:800}
-section{padding:72px 0}
-section.alt{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.head{text-align:center;max-width:44rem;margin:0 auto 40px}
-h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;line-height:1.15;margin:10px 0 12px}
-.head p{color:var(--muted);margin:0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
-.num{width:42px;height:42px;border-radius:50%;background:var(--cream);color:var(--gold-dark);display:grid;place-items:center;font-weight:800;font-size:1.1rem;margin-bottom:16px}
-.step h3,.card h3{margin:0 0 8px;font-size:1.12rem}
-.step p,.card p{color:var(--muted);margin:0}
-.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
-.tabs button{border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:700;padding:11px 22px;border-radius:999px;cursor:pointer;min-height:46px}
-.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
-.plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;position:relative}
-.plan.featured{border:2px solid var(--gold);box-shadow:0 18px 40px rgba(214,51,108,.12)}
-.tag{position:absolute;top:-14px;left:24px;background:var(--gold-dark);color:#fff;font-size:.76rem;font-weight:800;padding:5px 13px;border-radius:999px}
-.plan .for{color:var(--gold-dark);font-weight:700;font-size:.9rem}
-.plan h3{font-size:1.35rem;margin:6px 0 14px;letter-spacing:-.01em}
-.price{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1}
-.price small{font-size:.95rem;color:var(--muted);font-weight:600;letter-spacing:0}
-.plan ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:11px;color:#33404e;font-size:.96rem}
-.plan li::before{content:"✓ ";color:var(--gold-dark);font-weight:800}
-.plan .btn{margin-top:auto;width:100%}
-.note{font-size:.88rem;color:var(--muted);text-align:center;margin-top:24px}
-.why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.icon{font-size:1.5rem;margin-bottom:12px}
-.login{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-.login h2{margin-top:10px}.login p{color:var(--muted)}
-.login ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-weight:600}
-.login li::before{content:"✓ ";color:var(--gold-dark);font-weight:800}
-.login-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 18px 40px rgba(23,32,43,.07)}
-label{display:block;font-weight:700;margin-bottom:8px}
-input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
-.faq{max-width:760px;margin:0 auto}
-details{border-bottom:1px solid var(--line);padding:18px 2px}
-summary{font-weight:700;cursor:pointer;font-size:1.02rem}
-details p{color:var(--muted);margin:10px 0 0}
-footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.9rem}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:600;opacity:0;transition:.3s;z-index:30;max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0);opacity:1}
-@media(max-width:900px){.steps,.plans,.why,.login{grid-template-columns:1fr}.hero{padding:52px 0 48px}section{padding:52px 0}.links a:not(.btn-gold){display:none}}
-
-/* modern + mobile */
-html,body{overflow-x:hidden}
-img,svg{max-width:100%}
-.hero{position:relative;overflow:hidden;background:radial-gradient(640px 340px at 88% -10%,rgba(255,183,213,.55),transparent 62%),radial-gradient(520px 300px at 4% 0%,rgba(255,214,232,.7),transparent 60%),linear-gradient(180deg,#fff,#fff5f8)}
-.btn{transition:transform .18s ease,box-shadow .18s ease,background .18s ease;box-shadow:0 8px 20px rgba(176,37,90,.14)}
-.btn:hover{transform:translateY(-2px)}
-.btn-line{box-shadow:none}
-.step,.card,.plan{border-radius:22px;transition:transform .18s ease,box-shadow .18s ease}
-.step:hover,.card:hover,.plan:hover{transform:translateY(-4px);box-shadow:0 20px 42px rgba(176,37,90,.10)}
-.plan.featured{box-shadow:0 22px 48px rgba(176,37,90,.16)}
-.mark{background:linear-gradient(135deg,#f06292,#b0255a);border-radius:12px}
-.btn-gold{background:linear-gradient(135deg,#e91e63,#b0255a)}
-.eyebrow{background:#ffe4ef;display:inline-block;padding:6px 14px;border-radius:999px}
-.tabs{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px;width:fit-content;margin-left:auto;margin-right:auto;box-shadow:0 10px 28px rgba(23,32,43,.06)}
-.tabs button{border:0}
-.menu-btn{display:none;border:1px solid var(--line);background:#fff;border-radius:12px;width:46px;height:46px;font-size:1.25rem;cursor:pointer}
-.mobile-bar{display:none}
-:focus-visible{outline:3px solid rgba(233,30,99,.45);outline-offset:2px}
-@media(max-width:900px){
-  .wrap{padding:0 18px}
-  .nav{flex-wrap:nowrap}
-  .brand small{display:none}
-  .menu-btn{display:grid;place-items:center;margin-left:auto}
-  .links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:14px 18px 18px;flex-direction:column;align-items:stretch;box-shadow:0 24px 40px rgba(23,32,43,.10)}
-  .links.open{display:flex}
-  .links a{display:block!important;padding:14px 16px;border-radius:14px;background:#fff5f8;color:var(--ink);text-align:center}
-  .links a.btn-gold{background:linear-gradient(135deg,#e91e63,#b0255a);color:#fff}
-  header{position:sticky}
-  .hero{padding:46px 0 42px;text-align:left}
-  .head{text-align:left;margin-bottom:28px}
-  .ctas{flex-direction:column}.ctas .btn{width:100%}
-  .points{justify-content:flex-start;gap:10px 16px}
-  h1{font-size:2.35rem}.lead{font-size:1.05rem}
-  .tabs{width:100%;overflow-x:auto;justify-content:flex-start;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
-  .tabs button{flex:1 0 auto;padding:11px 16px}
-  .plan,.step,.card,.login-card{padding:24px}
-  .price{font-size:2.25rem}
-  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-  .mobile-bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
-  .mobile-bar a{text-align:center;padding:13px;border-radius:999px;font-weight:800}
-  .mobile-bar a:first-child{background:#ffe4ef;color:#941e4b}
-  .mobile-bar a:last-child{background:linear-gradient(135deg,#e91e63,#b0255a);color:#fff}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
-
-/* slide-in menu */
-.drawer{position:fixed;inset:0;z-index:60;display:none}
-.drawer.open{display:block}
-.drawer-bg{position:absolute;inset:0;background:rgba(23,32,43,.45)}
-.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(380px,88vw);background:#fff;overflow-y:auto;padding:18px 22px calc(26px + env(safe-area-inset-bottom));box-shadow:-20px 0 50px rgba(23,32,43,.18)}
-.drawer-top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
-.drawer-top .mark{width:42px;height:42px;border-radius:50%;font-size:1.1rem}
-.drawer-top .btn{padding:10px 18px;font-size:.92rem}
-.drawer-top .btn{margin-left:auto}
-.drawer-close{border:0;background:none;font-size:1.7rem;cursor:pointer;color:var(--muted);width:44px;height:44px}
-.menu-item{display:flex;align-items:center;gap:14px;padding:11px 2px;font-size:1.02rem;font-weight:700;color:var(--ink)}
-.menu-item .ic{width:42px;height:42px;flex:0 0 42px;border-radius:50%;background:linear-gradient(135deg,#f06292,#d6336c);color:#fff;display:grid;place-items:center;font-size:1.05rem}
-.menu-item .chev{margin-left:auto;color:var(--muted);font-weight:400}
-.menu-links{margin:16px 0;display:grid;gap:6px}
-.menu-links a{color:#d6336c;font-weight:600;font-size:.98rem;padding:7px 2px}
-.drawer-member{border-top:1px solid var(--line);padding-top:24px;margin-top:8px}
-.drawer-member h3{margin:0 0 6px;font-size:1.2rem}
-.drawer-member p{color:var(--muted);margin:0 0 18px}
-.drawer-member .btn{width:100%}
-
-.menu-btn{display:grid;place-items:center;border:1px solid var(--line);background:#fff;border-radius:12px;width:46px;height:46px;font-size:1.25rem;cursor:pointer}
-@media(max-width:900px){.links{display:none!important}}
-[hidden]{display:none!important}
-
-/* 3D simple */
-.hero{perspective:900px}
-.hero h1{letter-spacing:-.02em}
-.hero .wrap{position:relative;z-index:1}
-.hero::before,.hero::after{content:"";position:absolute;border-radius:38% 62% 55% 45%/45% 40% 60% 55%;filter:blur(2px);opacity:.75;animation:floaty 7s ease-in-out infinite}
-.hero::before{width:210px;height:210px;right:-60px;top:26px;background:linear-gradient(145deg,#ffd3e6,#f06292);box-shadow:inset -18px -22px 40px rgba(160,20,80,.28),inset 14px 16px 30px rgba(255,255,255,.75),0 30px 50px rgba(214,51,108,.25)}
-.hero::after{width:130px;height:130px;left:-45px;bottom:18px;background:linear-gradient(145deg,#fff0f6,#ffb3d1);box-shadow:inset -12px -16px 30px rgba(160,20,80,.20),inset 10px 12px 22px #fff,0 24px 40px rgba(214,51,108,.20);animation-delay:-3s}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(4deg)}}
-@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}
-.card,.step,.plan{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 18px 34px rgba(120,30,70,.10),0 34px 54px -28px rgba(120,30,70,.28)}
-.card:hover,.step:hover,.plan:hover{transform:translateY(-6px) rotateX(3deg) rotateY(-3deg)}
-.plan.featured{transform:translateY(-6px);box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 26px 44px rgba(214,51,108,.22),0 44px 64px -30px rgba(120,30,70,.38)}
-.plan.featured:hover{transform:translateY(-12px) rotateX(3deg) rotateY(-3deg)}
-.icon,.step .num,.menu-item .ic,.mark{background:linear-gradient(145deg,#ff8fb8,#d6336c)!important;color:#fff!important;box-shadow:inset -6px -8px 14px rgba(120,10,55,.35),inset 5px 6px 10px rgba(255,255,255,.55),0 12px 20px rgba(214,51,108,.30);transform:translateZ(26px)}
-.card h3,.step h3,.plan h3{transform:translateZ(18px)}
-.btn{box-shadow:0 12px 24px rgba(214,51,108,.25),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s ease}
-.btn:active{transform:translateY(2px) scale(.99)}
-.points span{background:rgba(255,255,255,.75);border:1px solid #ffd3e6;border-radius:999px;padding:7px 13px;box-shadow:0 8px 16px rgba(120,30,70,.08)}
-.points span::before{content:""}
-section{padding:44px 0}
-.head{margin-bottom:22px}
-
-/* softer */
-.hero{background:radial-gradient(560px 300px at 88% -10%,rgba(255,205,226,.32),transparent 62%),radial-gradient(460px 260px at 4% 0%,rgba(255,228,239,.38),transparent 60%),linear-gradient(180deg,#fffdfd,#fdf6f8)}
-.hero::before{opacity:.34;width:170px;height:170px}
-.hero::after{opacity:.30}
-section.alt{background:#fdf7f9}
-.eyebrow{background:#fdeef4}
-.points span{background:rgba(255,255,255,.88);border-color:#f6dbe6}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#fff7fa;color:#1c1c22}
+header{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #f3dbe6;z-index:5}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ffb3c9,#ff4d8d);display:grid;place-items:center;color:#fff;font-weight:800}
+header b{display:block}header small{color:#777}.sp{flex:1}.icon{font-size:22px;background:none;border:0}
+main{max-width:760px;margin:auto;padding:24px 18px 110px}
+.hero{display:flex;align-items:center;gap:16px;margin:10px 0 24px}
+.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#ffc46b,#ff4d8d);display:grid;place-items:center;font-size:34px;color:#fff;flex:none}
+h1{font-size:30px;margin:0}h2{font-size:22px;margin:0}
+.bigbtn{display:flex;justify-content:center;gap:12px;width:100%;padding:24px;margin:14px 0;background:#fff;border:1px solid #ecd6e0;border-radius:16px;font-size:19px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(255,77,141,.08)}
+.card{background:#fff;border:1px solid #ecd6e0;border-radius:16px;margin:22px 0;overflow:hidden}
+.card>h2,.card>.head{padding:20px 22px;border-bottom:1px solid #f0e2e9}
+.row{display:flex;justify-content:space-between;gap:18px;padding:20px 22px;border-bottom:1px solid #f0e2e9;align-items:center}
+.row:last-child{border-bottom:0}.row span{color:#888;text-align:right}
+input,select{width:100%;padding:16px;border:1px solid #e5ccd8;border-radius:12px;font-size:16px;margin:6px 0 14px;background:#fff}
+label{color:#e91e7a;font-size:13px;font-weight:600}
+.btn{background:linear-gradient(135deg,#ff7aa8,#ff2e7e);color:#fff;border:0;border-radius:12px;padding:16px 22px;font-size:16px;font-weight:700;cursor:pointer}
+.btn.light{background:#ffeef5;color:#e91e7a}.btn.ghost{background:#fff;color:#7c3aed;border:1px solid #e5d4f5}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.doc{padding:20px 22px;border-bottom:1px solid #f0e2e9}.doc b{display:block;font-size:18px}.doc small{color:#888}
+.doc .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.missing{color:#e91e7a;font-weight:700}.ok{color:#159947;font-weight:700}
+.make{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(135deg,#8b2ff7,#6d28d9);color:#fff;text-align:center;padding:20px;font-size:20px;font-weight:700;text-decoration:none}
+.note{color:#777;font-size:13px}
 </style></head><body>
-<header><div class="wrap nav">
-  <a class="brand" href="index.html"><span class="mark">§</span><span>ClearLedger SG<small>Registration · Compliance · Accounting</small></span></a>
-  <nav class="links">
-    <a href="incorporation.html">Incorporation</a><a href="company-secretary.html">Company Secretary</a><a href="index.html#packages">Pricing</a><a href="index.html#faq">FAQ</a>
-    <a class="btn btn-gold" href="index.html#packages">Get Started</a>
-  </nav>
-  <button class="menu-btn" data-open-menu aria-label="Open menu">☰</button>
-</div></header>
+<header><div class="logo">CTS</div><div><b>User Dashboard</b><small id="emailLabel">client@email.com</small></div><div class="sp"></div><button class="icon">🔔</button><button class="icon">☰</button></header>
 <main>
-<div class="hero"><div class="wrap">
-  <div class="eyebrow">Client log in</div>
-  <h1>Welcome back 👋</h1>
-  <p class="lead">Log in with your email.</p>
-  <div class="card" style="max-width:460px;margin:28px auto 0;text-align:left">
-    <label style="font-weight:700;display:block;margin-bottom:8px">Email</label>
-    <input id="code" type="email" placeholder="you@email.com" style="width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;font-size:1rem">
-    <button class="btn btn-gold" id="login" style="width:100%;margin-top:14px">Log in</button>
-    
-  </div>
-</div></div>
-<section id="dash" hidden><div class="wrap">
-  <div class="head"><div class="eyebrow">Your dashboard</div><h2 id="co">Your Company Pte Ltd</h2><p id="pkg">Package: —</p></div>
-  <div class="why">
-    <div class="card"><div class="icon">📈</div><h3>Progress</h3><p id="prog">In progress</p></div>
-    <div class="card"><div class="icon">📁</div><h3>Documents</h3><p>Upload NRIC / passport</p></div>
-    <div class="card"><div class="icon">💳</div><h3>Payment</h3><p id="pay">—</p></div>
-    <div class="card"><div class="icon">📅</div><h3>Deadlines</h3><p>We remind you</p></div>
-  </div>
-  <p class="note">Demo dashboard — live data connects at launch.</p>
+<div class="hero"><div class="avatar">🏠</div><h1 id="companyTitle">Your Company Pte. Ltd.</h1></div>
+<button class="bigbtn" onclick="go('members')">👥 View Members</button>
+<button class="bigbtn" onclick="go('contact')">👤 Update Contact</button>
+<button class="bigbtn" onclick="go('documents')">📄 View Documents</button>
+
+<section class="card"><h2>🔔 Reminder for AGM &amp; FYE</h2>
+<div class="row">Financial Year End <span><input type="date" id="fye" style="width:auto;margin:0"></span></div>
+<div class="row">AGM <span><input type="date" id="agm" style="width:auto;margin:0"></span></div>
+<div class="row">Annual Return Due <span><input type="date" id="ar" style="width:auto;margin:0"></span></div>
+<div style="padding:16px 22px"><button class="btn" onclick="saveAll()">Save dates</button></div></section>
+
+<section class="card"><div class="head"><h2>ⓘ Company Information</h2><small class="note" id="updated"></small></div>
+<div id="companyFields"></div>
+<div style="padding:16px 22px"><button class="btn" onclick="saveAll()">Save company info</button></div></section>
+
+<section class="card" id="members"><h2>👥 Directors &amp; Shareholders</h2>
+<div style="padding:18px 22px"><p class="note">Need to add or resign someone? Tap Make Request below.</p>
+<label>Director name</label><input id="director">
+<label>Shareholder name</label><input id="shareholder">
+<button class="btn" onclick="saveAll()">Save members</button></div></section>
+
+<section class="card" id="contact"><h2>👤 Contact Person</h2>
+<div style="padding:18px 22px">
+<label>Name</label><input id="cname">
+<label>Email</label><input id="cemail" type="email">
+<label>Contact No. (+65)</label><input id="cphone">
+<div class="row" style="padding:14px 0">✉️ Sign-in method <span>Email</span></div>
+<div class="grid2"><button class="btn light" onclick="scrollTo({top:0,behavior:'smooth'})">Back</button><button class="btn" onclick="saveAll()">Update</button></div></div></section>
+
+<section class="card" id="documents"><h2>📄 My Documents</h2>
+<div style="padding:18px 22px">
+<input id="search" placeholder="🔍 Search document name" oninput="renderDocs()">
+<div id="docList"></div>
+<p class="note">Missing a file? Tap Upload. Wrong file? Tap Replace. Files save in this browser for demo — live storage connects with backend.</p>
 </div></section>
 </main>
-<footer><div class="wrap">ClearLedger SG — demo. Prices confirmed by quote before launch. No payment taken here yet.</div></footer>
-<div class="mobile-bar"><a href="index.html#packages">Packages</a><a href="index.html#packages">Get Started</a></div>
-<div class="toast" id="toast" role="status"></div>
-
-<div class="drawer" id="drawer" aria-hidden="true">
-  <div class="drawer-bg" data-close></div>
-  <aside class="drawer-panel" aria-label="Menu">
-    <div class="drawer-top"><span class="mark">§</span><a class="btn btn-gold" href="index.html#packages">Get Started</a><button class="drawer-close" data-close aria-label="Close menu">✕</button></div>
-    <a class="menu-item" href="incorporation.html"><span class="ic">🏢</span>Incorporation<span class="chev">›</span></a>
-    <a class="menu-item" href="company-secretary.html"><span class="ic">🗂️</span>Company Secretary<span class="chev">›</span></a>
-    <a class="menu-item" href="nominee-director.html"><span class="ic">🙂</span>Nominee Director<span class="chev">›</span></a>
-    <a class="menu-item" href="accounting.html"><span class="ic">🧮</span>Accounting, FS &amp; Tax<span class="chev">›</span></a>
-    <a class="menu-item" href="index.html#services"><span class="ic">➕</span>Other Services<span class="chev">›</span></a>
-    <div class="menu-links">
-      <a href="index.html#faq">FAQ</a>
-      <a href="index.html#packages">Pricing</a>
-      <a href="index.html#faq">Contact Us</a>
-    </div>
-
-    <div class="drawer-member">
-      <h3>Already a client?</h3>
-      <p>See your company dashboard.</p>
-      <a class="btn btn-gold" href="dashboard.html" style="width:100%">Log in</a>
-    </div>
-  </aside>
-</div>
-<script>(function(){
-  var toast=document.getElementById('toast'),timer;
-  function show(m){toast.textContent=m;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},3200)}
-  document.querySelectorAll('.pick').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.pick+' — online payment opens at launch.')})});
-
-  var loginBtn=document.getElementById('login');
-  if(loginBtn){loginBtn.addEventListener('click',function(){
-    var c=document.getElementById('code').value.trim();
-    if(!c){show('Enter your email first.');return}
-    document.getElementById('dash').hidden=false;
-    document.getElementById('dash').scrollIntoView({behavior:'smooth'});
-    show('Welcome back!');
-  })}
-  var drawer=document.getElementById('drawer');
-  function openDrawer(){drawer.classList.add('open');drawer.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
-  function closeDrawer(){drawer.classList.remove('open');drawer.setAttribute('aria-hidden','true');document.body.style.overflow=''}
-  document.querySelectorAll('[data-open-menu]').forEach(function(b){b.addEventListener('click',openDrawer)});
-  drawer.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeDrawer)});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
-
-})();</script>
-</body></html>
+<a class="make" href="https://wa.me/6591263923?text=Hello%20CTS%2C%20I%20would%20like%20to%20make%20a%20request." target="_blank">✏️ Make Request</a>
+<script>
+const $=id=>document.getElementById(id);
+const fields=[['company','Company Name'],['uen','UEN'],['ssic1','Primary SSIC'],['ssic2','Secondary SSIC'],['address','Registered Office Address'],['currency','Share Currency'],['capital','Share Capital'],['shares','Number of Shares']];
+$('companyFields').innerHTML=fields.map(([k,l])=>`<div style="padding:14px 22px;border-bottom:1px solid #f0e2e9"><label>${l}</label><input id="f_${k}" placeholder="Not added yet — tap to fill in"></div>`).join('');
+const docTypes=['Company Constitution','Business Profile','ACRA Filing Receipt','Notice of RORC','Director NRIC / Passport','Proof of Address','Bank Statement','Receipts & Invoices'];
+let store=JSON.parse(localStorage.getItem('ctsDashboard')||'{}');
+function load(){fields.forEach(([k])=>$('f_'+k).value=store[k]||'');['fye','agm','ar','director','shareholder','cname','cemail','cphone'].forEach(k=>$(k).value=store[k]||'');
+$('companyTitle').textContent=store.company||'Your Company Pte. Ltd.';$('emailLabel').textContent=store.cemail||'client@email.com';
+$('updated').textContent=store.updated?'Last updated: '+store.updated:'';renderDocs();}
+function saveAll(){fields.forEach(([k])=>store[k]=$('f_'+k).value);['fye','agm','ar','director','shareholder','cname','cemail','cphone'].forEach(k=>store[k]=$(k).value);
+store.updated=new Date().toLocaleDateString('en-GB');localStorage.setItem('ctsDashboard',JSON.stringify(store));load();alert('Saved ✓');}
+function renderDocs(){const q=($('search').value||'').toLowerCase();store.docs=store.docs||{};
+$('docList').innerHTML=docTypes.filter(d=>d.toLowerCase().includes(q)).map(d=>{const f=store.docs[d];return `<div class="doc"><b>📄 ${d}</b><small>${f?('<span class="ok">Uploaded ✓</span> '+f.name+' · '+f.date):'<span class="missing">Not uploaded yet</span>'}</small>
+<div class="actions">${f?`<button class="btn ghost" onclick="previewDoc('${d}')">Preview</button><button class="btn ghost" onclick="downloadDoc('${d}')">Download</button>`:''}
+<label class="btn ${f?'light':''}" style="text-align:center;cursor:pointer">${f?'Replace file':'⬆ Upload file'}<input type="file" hidden onchange="uploadDoc('${d}',this)"></label></div></div>`}).join('')||'<p class="note">No documents found.</p>';}
+function uploadDoc(d,input){const file=input.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{store.docs=store.docs||{};store.docs[d]={name:file.name,date:new Date().toLocaleDateString('en-GB'),data:r.result};try{localStorage.setItem('ctsDashboard',JSON.stringify(store))}catch(e){alert('File too big for demo storage. Live storage will handle big files.')}renderDocs();};r.readAsDataURL(file);}
+function previewDoc(d){const f=store.docs[d];const w=window.open();w.document.write(f.data.startsWith('data:image')?`<img src="${f.data}" style="max-width:100%">`:`<iframe src="${f.data}" style="width:100%;height:100vh;border:0"></iframe>`);}
+function downloadDoc(d){const f=store.docs[d];const a=document.createElement('a');a.href=f.data;a.download=f.name;a.click();}
+function go(id){$(id).scrollIntoView({behavior:'smooth'})}
+load();
+</script></body></html>
