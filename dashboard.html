@@ -95,7 +95,9 @@ $('companyFields').innerHTML=fields.map(([k,l])=>k=='address'
 <b>Payment</b><div class="row" style="padding:12px 0">Registered address service <span><b>S$80.00</b></span></div>
 <button class="btn" style="width:100%" onclick="payAddress()">Pay S$80</button>
 <p class="note" id="payStatus">After payment, we will set up your registered address and update it here.</p></div></div></div>`
-:`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>${l}</label><input id="f_${k}" ${k.startsWith('ssic')?'list="ssicList" placeholder="Type keyword or code, then pick from dropdown"':'placeholder="Not added yet — tap to fill in"'}></div>`).join('');
+`:k=='uen'?`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>UEN <span style="color:#64748b;font-weight:400">· Updated by us</span></label><input id="f_uen" readonly placeholder="To be confirmed - we update after ACRA registration" style="background:#f1f5f9;color:#64748b"></div>`
+:k=='currency'?`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>Share Currency</label><select id="f_currency"></select></div>`
+:`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>${l}</label><input id="f_${k}" ${k.startsWith('ssic')?'list="ssicList" placeholder="Type keyword or code, then pick from dropdown"':'placeholder="Not added yet - tap to fill in"'}></div>`).join('');
 function confirmAddress(){$('addrPay').style.display='block';$('addrPay').scrollIntoView({behavior:'smooth'});}
 function payAddress(){store.address='Need an address — S$80, payment pending';localStorage.setItem('ctsDashboard',JSON.stringify(store));$('payStatus').innerHTML='<b style="color:#d97706">Payment pending.</b> We will send you the payment link on WhatsApp. Once paid, your address will be updated here.';window.open('https://wa.me/6591263923?text='+encodeURIComponent('Hello CTS, I confirm I need a registered address (S$80). Please send me the payment link.'),'_blank');}
 function addrToggle(){const need=$('addrChoice').value=='need';$('f_address').style.display=need?'none':'block';$('addrNote').style.display=need?'block':'none';if(need)$('f_address').value='Need an address — CTS to provide';}
@@ -164,8 +166,8 @@ localStorage.setItem('ctsDashboard',JSON.stringify(store));loadPeople();
 // All currencies dropdown, SGD first
 (function(){const codes=Intl.supportedValuesOf('currency');const names=new Intl.DisplayNames(['en'],{type:'currency'});
 const ordered=['SGD',...codes.filter(c=>c!='SGD')];
-$('currency').innerHTML=ordered.map(c=>`<option value="${c}">${c} — ${names.of(c)}</option>`).join('');
-$('currency').value=store.currency||'SGD';})();
+$('f_currency').innerHTML=ordered.map(c=>`<option value="${c}">${c} — ${names.of(c)}</option>`).join('');
+$('f_currency').value=store.currency||'SGD';})();
 alert(missing.length?'Saved, but some people still missing name / contact / email. Please fill everyone up.':'Saved ✓ Everyone filled in.');}
 function loadPeople(){const cur=store.people||{directors:[{}],shareholders:[{}]};countOptions($('dirCount'),cur.directors.length||1);countOptions($('shrCount'),cur.shareholders.length||1);renderPeople();}
 loadPeople();
