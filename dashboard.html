@@ -68,7 +68,7 @@ label{color:#e91e7a;font-size:13px;font-weight:600}
 const $=id=>document.getElementById(id);
 const fields=[['company','Company Name'],['uen','UEN'],['ssic1','Primary SSIC'],['ssic2','Secondary SSIC'],['address','Registered Office Address'],['currency','Share Currency'],['capital','Share Capital'],['shares','Number of Shares']];
 $('companyFields').innerHTML=fields.map(([k,l])=>`<div style="padding:14px 22px;border-bottom:1px solid #f0e2e9"><label>${l}</label><input id="f_${k}" placeholder="Not added yet — tap to fill in"></div>`).join('');
-const docTypes=['Company Constitution','Business Profile','ACRA Filing Receipt','Notice of RORC','Director NRIC / Passport','Proof of Address','Bank Statement','Receipts & Invoices'];
+const docTypes=[['Company Constitution','us'],['Business Profile','us'],['ACRA Filing Receipt','us'],['Notice of RORC','us'],['Annual Return','us'],['Financial Statements & Tax','us'],['Director NRIC / Passport','client'],['Proof of Address','client'],['Bank Statement','client'],['Receipts & Invoices','client'],['Contracts & Agreements','client'],['Payroll / CPF Records','client']];
 let store=JSON.parse(localStorage.getItem('ctsDashboard')||'{}');
 function load(){fields.forEach(([k])=>$('f_'+k).value=store[k]||'');['fye','agm','ar','director','shareholder','cname','cemail','cphone'].forEach(k=>$(k).value=store[k]||'');
 $('companyTitle').textContent=store.company||'Your Company Pte. Ltd.';$('emailLabel').textContent=store.cemail||'client@email.com';
@@ -76,9 +76,9 @@ $('updated').textContent=store.updated?'Last updated: '+store.updated:'';renderD
 function saveAll(){fields.forEach(([k])=>store[k]=$('f_'+k).value);['fye','agm','ar','director','shareholder','cname','cemail','cphone'].forEach(k=>store[k]=$(k).value);
 store.updated=new Date().toLocaleDateString('en-GB');localStorage.setItem('ctsDashboard',JSON.stringify(store));load();alert('Saved ✓');}
 function renderDocs(){const q=($('search').value||'').toLowerCase();store.docs=store.docs||{};
-$('docList').innerHTML=docTypes.filter(d=>d.toLowerCase().includes(q)).map(d=>{const f=store.docs[d];return `<div class="doc"><b>📄 ${d}</b><small>${f?('<span class="ok">Uploaded ✓</span> '+f.name+' · '+f.date):'<span class="missing">Not uploaded yet</span>'}</small>
+$('docList').innerHTML=docTypes.filter(([d])=>d.toLowerCase().includes(q)).map(([d,who])=>{const f=store.docs[d];return `<div class="doc"><b>📄 ${d}</b><small style="color:${who=='us'?'#7c3aed':'#e91e7a'};font-weight:700">${who=='us'?'Updated by us':'Please upload'}</small><br><small>${f?('<span class="ok">Uploaded ✓</span> '+f.name+' · '+f.date):'<span class="missing">Not uploaded yet</span>'}</small>
 <div class="actions">${f?`<button class="btn ghost" onclick="previewDoc('${d}')">Preview</button><button class="btn ghost" onclick="downloadDoc('${d}')">Download</button>`:''}
-<label class="btn ${f?'light':''}" style="text-align:center;cursor:pointer">${f?'Replace file':'⬆ Upload file'}<input type="file" hidden onchange="uploadDoc('${d}',this)"></label></div></div>`}).join('')||'<p class="note">No documents found.</p>';}
+<label class="btn ${f?'light':''}" style="text-align:center;cursor:pointer">${f?'Replace file':(who=='us'?'⬆ Upload (our side)':'⬆ Upload file')}<input type="file" hidden onchange="uploadDoc('${d}',this)"></label></div></div>`}).join('')||'<p class="note">No documents found.</p>';}
 function uploadDoc(d,input){const file=input.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{store.docs=store.docs||{};store.docs[d]={name:file.name,date:new Date().toLocaleDateString('en-GB'),data:r.result};try{localStorage.setItem('ctsDashboard',JSON.stringify(store))}catch(e){alert('File too big for demo storage. Live storage will handle big files.')}renderDocs();};r.readAsDataURL(file);}
 function previewDoc(d){const f=store.docs[d];const w=window.open();w.document.write(f.data.startsWith('data:image')?`<img src="${f.data}" style="max-width:100%">`:`<iframe src="${f.data}" style="width:100%;height:100vh;border:0"></iframe>`);}
 function downloadDoc(d){const f=store.docs[d];const a=document.createElement('a');a.href=f.data;a.download=f.name;a.click();}
