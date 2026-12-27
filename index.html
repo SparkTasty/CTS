@@ -145,6 +145,28 @@ img,svg{max-width:100%}
 .drawer-member p{color:var(--muted);margin:0 0 18px}
 .drawer-member .btn{width:100%}
 [hidden]{display:none!important}
+
+/* 3D simple */
+.hero{perspective:900px}
+.hero h1{letter-spacing:-.02em}
+.hero .wrap{position:relative;z-index:1}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:38% 62% 55% 45%/45% 40% 60% 55%;filter:blur(2px);opacity:.75;animation:floaty 7s ease-in-out infinite}
+.hero::before{width:210px;height:210px;right:-60px;top:26px;background:linear-gradient(145deg,#ffd3e6,#f06292);box-shadow:inset -18px -22px 40px rgba(160,20,80,.28),inset 14px 16px 30px rgba(255,255,255,.75),0 30px 50px rgba(214,51,108,.25)}
+.hero::after{width:130px;height:130px;left:-45px;bottom:18px;background:linear-gradient(145deg,#fff0f6,#ffb3d1);box-shadow:inset -12px -16px 30px rgba(160,20,80,.20),inset 10px 12px 22px #fff,0 24px 40px rgba(214,51,108,.20);animation-delay:-3s}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}}
+.card,.step,.plan{transform-style:preserve-3d;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 18px 34px rgba(120,30,70,.10),0 34px 54px -28px rgba(120,30,70,.28)}
+.card:hover,.step:hover,.plan:hover{transform:translateY(-6px) rotateX(3deg) rotateY(-3deg)}
+.plan.featured{transform:translateY(-6px);box-shadow:0 2px 0 rgba(255,255,255,.9) inset,0 26px 44px rgba(214,51,108,.22),0 44px 64px -30px rgba(120,30,70,.38)}
+.plan.featured:hover{transform:translateY(-12px) rotateX(3deg) rotateY(-3deg)}
+.icon,.step .num,.menu-item .ic,.mark{background:linear-gradient(145deg,#ff8fb8,#d6336c)!important;color:#fff!important;box-shadow:inset -6px -8px 14px rgba(120,10,55,.35),inset 5px 6px 10px rgba(255,255,255,.55),0 12px 20px rgba(214,51,108,.30);transform:translateZ(26px)}
+.card h3,.step h3,.plan h3{transform:translateZ(18px)}
+.btn{box-shadow:0 12px 24px rgba(214,51,108,.25),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .15s ease}
+.btn:active{transform:translateY(2px) scale(.99)}
+.points span{background:rgba(255,255,255,.75);border:1px solid #ffd3e6;border-radius:999px;padding:7px 13px;box-shadow:0 8px 16px rgba(120,30,70,.08)}
+.points span::before{content:""}
+section{padding:44px 0}
+.head{margin-bottom:22px}
 </style>
 </head>
 <body>
@@ -159,35 +181,34 @@ img,svg{max-width:100%}
 
 <main>
 <div class="hero"><div class="wrap">
-  <div class="eyebrow">For young founders in Singapore</div>
+  <div class="eyebrow">Young founders · Working adults</div>
   <h1>Start your business. <em>Skip the boring paperwork.</em></h1>
-  <p class="lead">First business? Online shop? Freelance turning pro? Register, file and do accounts — all online, price upfront.</p>
+  <p class="lead">Register. File. Accounts. All online.</p>
   <div class="ctas"><a class="btn btn-gold" href="#packages">See packages</a><a class="btn btn-line" href="#services">What we do</a></div>
-  <div class="points"><span>No hidden fees</span><span>All online</span><span>Deadline reminders</span></div>
-  <div class="points" style="margin-top:14px"><span>🚀 First-time founders</span><span>🛍️ Online sellers</span><span>💻 Freelancers</span><span>☕ Small shops</span></div>
+  <div class="points" style="margin-top:14px"><span>🚀 First business</span><span>🛍️ Online sellers</span><span>💻 Freelancers</span><span>☕ Small shops</span></div>
 </div></div>
 
 <section id="how"><div class="wrap">
   <div class="head"><div class="eyebrow">How it works</div><h2>3 steps</h2></div>
   <div class="steps">
-    <div class="step"><div class="num">1</div><h3>Choose &amp; pay</h3><p>Pick a package. Price shown upfront.</p></div>
-    <div class="step"><div class="num">2</div><h3>Upload documents</h3><p>Upload NRIC/passport and details.</p></div>
-    <div class="step"><div class="num">3</div><h3>We do the work</h3><p>We file with ACRA and IRAS. We update you.</p></div>
+    <div class="step"><div class="num">1</div><h3>Choose &amp; pay</h3><p>Price upfront.</p></div>
+    <div class="step"><div class="num">2</div><h3>Upload documents</h3><p>NRIC / passport.</p></div>
+    <div class="step"><div class="num">3</div><h3>We do the work</h3><p>ACRA + IRAS filed.</p></div>
   </div>
 </div></section>
 
 <section class="alt" id="services"><div class="wrap">
-  <div class="head"><div class="eyebrow">What we do</div><h2>Made for your first business</h2></div>
+  <div class="head"><div class="eyebrow">What we do</div><h2>What we do</h2></div>
   <div class="why">
-    <div class="card"><div class="icon">🏢</div><h3>Registration</h3><p>New Pte Ltd. Local and foreign founders.</p></div>
-    <div class="card"><div class="icon">🗂️</div><h3>Secretary &amp; compliance</h3><p>Secretary, address, AGM, annual return.</p></div>
-    <div class="card"><div class="icon">🧾</div><h3>Accounting &amp; tax</h3><p>Bookkeeping, GST, accounts and tax.</p></div>
-    <div class="card"><div class="icon">🔔</div><h3>Reminders</h3><p>We remind you before every deadline.</p></div>
+    <div class="card"><div class="icon">🏢</div><h3>Registration</h3><p>New Pte Ltd.</p></div>
+    <div class="card"><div class="icon">🗂️</div><h3>Secretary &amp; compliance</h3><p>Secretary + annual return.</p></div>
+    <div class="card"><div class="icon">🧾</div><h3>Accounting &amp; tax</h3><p>GST + tax included.</p></div>
+    <div class="card"><div class="icon">🔔</div><h3>Reminders</h3><p>Before every deadline.</p></div>
   </div>
 </div></section>
 
 <section id="packages"><div class="wrap">
-  <div class="head"><div class="eyebrow">Packages</div><h2>Packages</h2><p>Final price confirmed before you pay.</p></div>
+  <div class="head"><div class="eyebrow">Packages</div><h2>Packages</h2><p>No hidden fees.</p></div>
   <div class="tabs" role="group" aria-label="Package type">
     <button data-tab="start" aria-pressed="true">Start a company</button>
     <button data-tab="compliance" aria-pressed="false">Compliance</button>
