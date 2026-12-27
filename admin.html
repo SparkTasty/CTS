@@ -33,7 +33,8 @@ main{margin-left:190px;max-width:1100px}
 <button onclick="showSec('clientsSec',this)">👥 Clients CRM</button>
 <button onclick="showSec('invoicesSec',this)">🧾 Invoices</button>
 <button onclick="showSec('tasksSec',this)">✅ Tasks & Deadlines</button>
-<button onclick="showSec('reportsSec',this)">📈 Reports</button></nav>
+<button onclick="showSec('reportsSec',this)">📈 Reports</button>
+<button onclick="showSec('renewSec',this)">🔁 Renewals</button></nav>
 <main><div id="dash"><section class="card"><h2>📊 Business overview</h2><div class="pad" id="overview"></div></section></div>
 <div id="clientsSec">
 <div class="stats" id="stats"></div>
@@ -41,7 +42,7 @@ main{margin-left:190px;max-width:1100px}
 <label>Company name</label><input id="newCompany" placeholder="ABC Pte. Ltd.">
 <label>Client name</label><input id="newName"><label>Email</label><input id="newEmail" type="email">
 <label>Package</label><select id="newPackage"><option>Registration S$600</option><option>Incorporation Essentials S$990</option><option>Compliance Plus S$1,990/year</option><option>Global Founder S$2,990</option><option>Accounting Starter S$129/mo</option><option>Accounting Growth S$249/mo</option><option>Accounting Pro S$449/mo</option></select>
-<label>Payment</label><select id="newPaid"><option>Not paid</option><option>Paid</option><option>Pending</option></select>
+<label>Start date</label><input type="date" id="newStart"><label>Payment</label><select id="newPaid"><option>Not paid</option><option>Paid</option><option>Pending</option></select>
 <p><button class="btn" onclick="addClient()">Add client</button></p></div></section>
 <section class="card"><h2>👥 Clients — paid / not paid / missing</h2><div class="pad" id="clients"></div></section>
 <section class="card" id="detailCard" style="display:none"><h2 id="detailTitle">Client</h2><div class="pad" id="detail"></div></section>
@@ -52,6 +53,7 @@ main{margin-left:190px;max-width:1100px}
 <label>Due date</label><input type="date" id="taskDate"><p><button class="btn" onclick="addTask()">Add task</button></p>
 <div id="taskList"></div></div></section></div>
 <div id="reportsSec" style="display:none"><section class="card"><h2>📈 Reports</h2><div class="pad" id="reportBox"></div></section></div>
+<div id="renewSec" style="display:none"><section class="card"><h2>🔁 Monthly dashboard & renewals</h2><div class="pad" id="renewBox"></div></section></div>
 <p class="note">Demo admin: data saves in this browser. Real version connects database so client uploads appear here automatically.</p>
 </main><script>
 const $=id=>document.getElementById(id);
@@ -72,7 +74,7 @@ $('clients').innerHTML='<p class="note">Showing: <b>'+({all:'All clients',paid:'
  if(current!==null&&db.clients[current])renderDetail();
 }
 function addClient(){if(!$('newCompany').value.trim())return alert('Company name please');
- db.clients.push({company:$('newCompany').value.trim(),name:$('newName').value,email:$('newEmail').value,package:$('newPackage').value,paid:$('newPaid').value,docs:{},ourDocs:{}});
+ db.clients.push({company:$('newCompany').value.trim(),name:$('newName').value,email:$('newEmail').value,package:$('newPackage').value,paid:$('newPaid').value,start:$('newStart').value,docs:{},ourDocs:{}});
  $('newCompany').value='';save();}
 function openClient(i){current=i;renderDetail();$('detailCard').scrollIntoView({behavior:'smooth'});}
 function renderDetail(){const c=db.clients[current];$('detailCard').style.display='block';$('detailTitle').textContent='🏠 '+c.company;
@@ -84,6 +86,7 @@ function renderDetail(){const c=db.clients[current];$('detailCard').style.displa
  <label>Annual Return due</label><input type="date" value="${c.ar||''}" onchange="upd('ar',this.value)">
  <label>Registered address</label><input value="${c.address||''}" placeholder="Address we provide / client address" onchange="upd('address',this.value)">
 
+ <label>Start / renewal date</label><input type="date" value="${c.start||''}" onchange="upd('start',this.value)">
  <label>CRM stage</label><select onchange="upd('stage',this.value)">${['Lead','Waiting documents','In progress','Waiting payment','Done'].map(x=>`<option ${(c.stage||'Lead')==x?'selected':''}>${x}</option>`).join('')}</select>
  <h3>Edit everything</h3>
  <label>Company name</label><input value="${c.company||''}" onchange="upd('company',this.value)">
@@ -138,7 +141,7 @@ save();applyRole();alert('Sent to client portal. Client must pay S$'+fee+' befor
 function markChangePaid(i){if(role!='Master')return alert('Only Master.');db.clients[current].changes[i].status='Paid - proceed';save();applyRole();}
 applyRole();
 // ERP / CRM
-function showSec(id,btn){['dash','clientsSec','invoicesSec','tasksSec','reportsSec'].forEach(s=>$(s).style.display=s==id?'block':'none');
+function showSec(id,btn){['dash','clientsSec','invoicesSec','tasksSec','reportsSec','renewSec'].forEach(s=>$(s).style.display=s==id?'block':'none');
 document.querySelectorAll('#sidebar button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderERP();}
 function priceOf(pkg){const m=(pkg||'').match(/S\$([0-9,]+)/);return m?+m[1].replace(/,/g,''):0;}
 function renderERP(){
@@ -163,4 +166,29 @@ function renderERP(){
 }
 function addTask(){if(!$('taskText').value.trim())return;db.tasks=db.tasks||[];db.tasks.push({text:$('taskText').value,due:$('taskDate').value,date:$('taskDate').value,done:false});$('taskText').value='';save();renderERP();}
 const _render=render;render=function(){_render();renderERP();};renderERP();
+// Renewals
+function renewInfo(c){const monthly=/\/mo/.test(c.package),yearly=/\/year/.test(c.package);
+if(!monthly&&!yearly)return null;const start=c.start?new Date(c.start+'T00:00'):new Date();
+const now=new Date();let next=new Date(start);
+while(next<=now){if(monthly)next.setMonth(next.getMonth()+1);else next.setFullYear(next.getFullYear()+1);}
+return{type:monthly?'Monthly':'Yearly',next,days:Math.ceil((next-now)/864e5)};}
+const _erp=renderERP;renderERP=function(){_erp();
+const now=new Date(),mName=now.toLocaleString('en-GB',{month:'long',year:'numeric'});
+const rows=db.clients.map(c=>[c,renewInfo(c)]).filter(x=>x[1]).sort((a,b)=>a[1].next-b[1].next);
+const thisMonth=rows.filter(x=>x[1].next.getMonth()==now.getMonth()&&x[1].next.getFullYear()==now.getFullYear());
+const revThis=thisMonth.reduce((n,x)=>n+priceOf(x[0].package),0);
+const monthlyRev=rows.filter(x=>x[1].type=='Monthly').reduce((n,x)=>n+priceOf(x[0].package),0);
+const yearlyRev=rows.filter(x=>x[1].type=='Yearly').reduce((n,x)=>n+priceOf(x[0].package),0);
+const list=(arr)=>arr.length?arr.map(([c,r])=>`<div class="row"><span><b>${c.company}</b><br><span class="note">${c.package} · ${r.type}</span></span>
+<span style="text-align:right"><b>${r.next.toLocaleDateString('en-GB')}</b><br><span class="badge ${r.days<=7?'unpaid':r.days<=30?'pending':'paid'}">${r.days} days</span>
+<br><a class="btn light" style="text-decoration:none;display:inline-block;margin-top:6px" href="mailto:${c.email||''}?subject=${encodeURIComponent('CTS renewal reminder - '+c.company)}&body=${encodeURIComponent('Hello '+c.company+', your '+c.package+' renews on '+r.next.toLocaleDateString('en-GB')+'. Please arrange payment to continue. Thank you!')}">✉️ Remind</a></span></div>`).join(''):'<p class="note">None.</p>';
+$('renewBox').innerHTML=`<h3>${mName}</h3><div class="stats">
+<div class="stat"><b>${thisMonth.length}</b><div>Renewals this month</div></div>
+<div class="stat"><b>S$${revThis.toLocaleString()}</b><div>Renewal money this month</div></div>
+<div class="stat"><b>S$${monthlyRev.toLocaleString()}/mo</b><div>Monthly recurring</div></div>
+<div class="stat"><b>S$${yearlyRev.toLocaleString()}/yr</b><div>Yearly recurring</div></div></div>
+<h3>🔁 Monthly renewals (accounting)</h3>${list(rows.filter(x=>x[1].type=='Monthly'))}
+<h3>📅 Yearly renewals (compliance)</h3>${list(rows.filter(x=>x[1].type=='Yearly'))}
+<p class="note">Set each client's start date in Clients CRM. Monthly = accounting packages, Yearly = Compliance Plus.</p>`;};
+renderERP();
 </script></body></html>
