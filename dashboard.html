@@ -75,14 +75,20 @@ label{color:#0284c7;font-size:13px;font-weight:600}
 <script>
 const $=id=>document.getElementById(id);
 const fields=[['company','Company Name'],['uen','UEN'],['ssic1','Primary SSIC'],['ssic2','Secondary SSIC'],['address','Registered Office Address'],['currency','Share Currency'],['capital','Share Capital'],['shares','Number of Shares']];
-$('companyFields').innerHTML=fields.map(([k,l])=>`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>${l}</label><input id="f_${k}" placeholder="Not added yet — tap to fill in"></div>`).join('');
+$('companyFields').innerHTML=fields.map(([k,l])=>k=='address'
+?`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>${l}</label>
+<select id="addrChoice" onchange="addrToggle()"><option value="own">I have my own address</option><option value="need">I need an address — please provide</option></select>
+<input id="f_address" placeholder="Enter your registered office address">
+<div id="addrNote" style="display:none;background:#e0f2fe;border-radius:12px;padding:14px;color:#1e4a63">📍 No address? No problem. Use our registered address service.<br><b>Extra fee applies</b> — cheaper than renting an office. We will quote you first, no surprise charges.<br><a href="https://wa.me/6591263923?text=Hello%20CTS%2C%20I%20need%20a%20registered%20address.%20Please%20quote%20me." target="_blank" style="color:#0284c7;font-weight:700">Ask us for price →</a></div></div>`
+:`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>${l}</label><input id="f_${k}" ${k.startsWith('ssic')?'list="ssicList" placeholder="Type keyword or code, then pick from dropdown"':'placeholder="Not added yet — tap to fill in"'}></div>`).join('');
+function addrToggle(){const need=$('addrChoice').value=='need';$('f_address').style.display=need?'none':'block';$('addrNote').style.display=need?'block':'none';if(need)$('f_address').value='Need an address — CTS to provide';}
 const docTypes=[['Company Constitution','us'],['Business Profile','us'],['ACRA Filing Receipt','us'],['Notice of RORC','us'],['Annual Return','us'],['Financial Statements & Tax','us'],['Director NRIC / Passport','client'],['Proof of Address','client'],['Bank Statement','client'],['Receipts & Invoices','client'],['Contracts & Agreements','client'],['Payroll / CPF Records','client']];
 let store=JSON.parse(localStorage.getItem('ctsDashboard')||'{}');
 function load(){fields.forEach(([k])=>$('f_'+k).value=store[k]||'');['director','shareholder','cname','cemail','cphone'].forEach(k=>$(k).value=store[k]||'');
 $('companyTitle').textContent=store.company||'Your Company Pte. Ltd.';$('emailLabel').textContent=store.cemail||'client@email.com';
 ['fye','agm','ar'].forEach(k=>{$(k).value=store[k]||'';$(k+'Label').textContent=store[k]?new Date(store[k]+'T00:00').toLocaleDateString('en-GB'):'To be confirmed'});$('updated').textContent=store.updated?'Last updated: '+store.updated:'';renderDocs();}
 function saveAll(){fields.forEach(([k])=>store[k]=$('f_'+k).value);['director','shareholder','cname','cemail','cphone'].forEach(k=>store[k]=$(k).value);
-store.updated=new Date().toLocaleDateString('en-GB');localStorage.setItem('ctsDashboard',JSON.stringify(store));load();alert('Saved ✓');}
+store.updated=new Date().toLocaleDateString('en-GB');localStorage.setItem('ctsDashboard',JSON.stringify(store));load();if((store.address||'').startsWith('Need an address')){$('addrChoice').value='need';addrToggle();}alert('Saved ✓');}
 function renderDocs(){const q=($('search').value||'').toLowerCase();store.docs=store.docs||{};
 $('docList').innerHTML=docTypes.filter(([d])=>d.toLowerCase().includes(q)).map(([d,who])=>{const f=store.docs[d];return `<div class="doc"><b>📄 ${d}</b><small style="color:${who=='us'?'#0284c7':'#0284c7'};font-weight:700">${who=='us'?'Updated by us':'Please upload'}</small><br><small>${f?('<span class="ok">Uploaded ✓</span> '+f.name+' · '+f.date):'<span class="missing">Not uploaded yet</span>'}</small>
 <div class="actions">${f?`<button class="btn ghost" onclick="previewDoc('${d}')">Preview</button><button class="btn ghost" onclick="downloadDoc('${d}')">Download</button>`:''}
