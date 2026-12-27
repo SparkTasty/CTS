@@ -17,7 +17,7 @@
   --radius:18px;
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0a1424;--surface:#111f36;--surface2:#162842;--ink:#eef4fb;--muted:#a9bacc;--line:#263d5c;--navy:#0d2144;--teal:#3ec9a7;--teal-soft:#123b34;--amber:#e8b34b;--amber-soft:#3a2d10;--shadow:0 18px 45px rgba(0,0,0,.35)}
+  :root{--bg:#fff8e7;--surface:#ffffff;--surface2:#fff1cf;--ink:#3a2c10;--muted:#7a6742;--line:#ecd9a8;--navy:#8a6414;--navy2:#b8860b;--teal:#b8860b;--teal-soft:#fdf0cd;--amber:#c9971c;--amber-soft:#fdf0cd;--shadow:0 18px 45px rgba(184,134,11,.16)}
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -45,7 +45,7 @@ p{color:var(--muted)}
 .view-toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
 .demo-pill{background:var(--amber-soft);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px}
 /* hero */
-.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(14,124,102,.28),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2) 60%,#0b3b36);color:#fff}
+.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(232,179,75,.45),transparent 60%),linear-gradient(160deg,#fff3d6,#ffe9b8 60%,#fff8e7);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:56px 20px 64px;align-items:center}
 .hero p{color:#c6d4e8}
 .hero .eyebrow{color:#5fd8bc}
@@ -452,12 +452,12 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">Owner view — not for customers</div>
-        <h2>White-label + fully automated: yes — with one honest caveat.</h2>
-        <p>Customer sees only your logo; a white-label partner (Osome is the named option, plus bookkeeping partners below) does registration, secretary and accounting behind you; software runs quote → payment → onboarding → reminders → reports. You handle sales and exceptions only. Published prices checked 27 Dec 2026 — the real gap is confirmed only by a written wholesale quote.</p>
+        <h2>Fully automated: yes — with one honest caveat.</h2>
+        <p>Customer sees only your logo; a partner team does registration, secretary and accounting behind you; software runs quote → payment → onboarding → reminders → reports. You handle sales and exceptions only. Published prices checked 27 Dec 2026 — the real gap is confirmed only by a written wholesale quote.</p>
       </div>
 
       <div class="callout" style="margin-bottom:26px">
-        <p><b>The model in one line:</b> customer buys registration + accounting from <b>your</b> website and pays <b>you</b> → system onboards them automatically → white-label partner files and does the books under your logo → you pay the partner wholesale and keep the gap. Sleek affiliate (S$300/client) becomes only a fallback for clients you don't want — it is no longer the main model, because there the customer sees Sleek, not you.</p>
+        <p><b>The model in one line:</b> customer buys registration + accounting from <b>your</b> website and pays <b>you</b> → system onboards them automatically → partner team files and does the books for your clients → you pay the partner wholesale and keep the gap. Sleek affiliate (S$300/client) becomes only a fallback for clients you don't want — it is no longer the main model, because there the customer sees Sleek, not you.</p>
       </div>
 
       
@@ -501,11 +501,11 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
       <div class="deadlines" style="margin-bottom:18px">
         <div class="deadline"><b>Sell</b><span>Website + instant quote + Stripe checkout under your brand.</span></div>
         <div class="deadline"><b>Onboard</b><span>Form + e-sign (Tally/Typeform + Dropbox Sign or similar), auto welcome sequence.</span></div>
-        <div class="deadline"><b>Deliver</b><span>White-label partner portal, Xero/QuickBooks bank feeds, shared deadline tracker.</span></div>
+        <div class="deadline"><b>Deliver</b><span>Partner portal, Xero/QuickBooks bank feeds, shared deadline tracker.</span></div>
         <div class="deadline"><b>Retain</b><span>WhatsApp/email reminders, branded reports, auto-renewal billing.</span></div>
       </div>
       <div class="callout" style="margin-bottom:40px">
-        <p><b>What “fully automated” cannot mean:</b> no system removes KYC/AML checks, missing-document chasing, complex tax judgement, or your responsibility to the client if a filing is late — the contract is with you. And white-label is not 100% invisible: your terms/privacy policy must disclose that trusted partners process data, and the registered corporate service provider / company secretary names appear in official ACRA records. Everything else — logo, invoice, reports, contact — is yours. That honesty is what makes the model safe.</p>
+        <p><b>What “fully automated” cannot mean:</b> no system removes KYC/AML checks, missing-document chasing, complex tax judgement, or your responsibility to the client if a filing is late — the contract is with you. And partner support is not 100% invisible: your terms/privacy policy must disclose that trusted partners process data, and the registered corporate service provider / company secretary names appear in official ACRA records. Everything else — logo, invoice, reports, contact — is yours. That honesty is what makes the model safe.</p>
       </div>
 
 <h3 style="margin-bottom:14px">2 · What partners publicly charge</h3>
@@ -514,15 +514,15 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
           <thead><tr><th>Partner / benchmark</th><th>Published price</th><th>What it covers</th><th>Fit for you</th></tr></thead>
           <tbody>
             <tr>
-              <td><b>Ozobooks</b> — white-label for SG firms<br><a href="https://www.ozobooks.com/for-accounting-firms/singapore/" target="_blank" rel="noopener">ozobooks.com</a></td>
+              <td><b>Ozobooks</b> — partner support for SG firms<br><a href="https://www.ozobooks.com/for-accounting-firms/singapore/" target="_blank" rel="noopener">ozobooks.com</a></td>
               <td><span class="mono">S$149</span>/file/mo up to 100 tx<br><span class="mono">S$249</span>/file/mo up to 300 tx</td>
-              <td>Monthly bookkeeping, bank/card rec, month-end close in Xero/QuickBooks, CA review, NDA + white-label by default</td>
+              <td>Monthly bookkeeping, bank/card rec, month-end close in Xero/QuickBooks, CA review, NDA + partner-supported by default</td>
               <td><span class="gap-pos">Best starting point.</span> Per-client pricing matches your packages directly.</td>
             </tr>
             <tr>
-              <td><b>Prosper Craft</b> — outsourced, white-label option<br><a href="https://www.prospercraftaccounting.com/sg/" target="_blank" rel="noopener">prospercraftaccounting.com</a></td>
+              <td><b>Prosper Craft</b> — outsourced, partner option<br><a href="https://www.prospercraftaccounting.com/sg/" target="_blank" rel="noopener">prospercraftaccounting.com</a></td>
               <td>From <span class="mono">S$14</span>/hour<br>Per-client <span class="mono">S$200–650</span>/mo<br>Dedicated accountant from <span class="mono">S$2,000</span>/mo</td>
-              <td>Bookkeeping &amp; accounting team, reviewed work, no long contract; dedicated seat is white-label for firms</td>
+              <td>Bookkeeping &amp; accounting team, reviewed work, no long contract; dedicated seat is partner support for firms</td>
               <td>Good for overflow / catch-up work by the hour; dedicated seat only once you have ~15+ clients.</td>
             </tr>
             <tr>
@@ -580,7 +580,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
               <td>Beats Sleek only on big first invoices (foreign founders). Paid monthly, held 30 days for refunds.</td>
             </tr>
             <tr>
-              <td><b>Own brand via CSP partner</b> — white-label</td>
+              <td><b>Own brand via CSP partner</b> — partner-supported</td>
               <td>You set the price, e.g. <span class="mono">S$600–750</span></td>
               <td class="gap-pos">Price − partner wholesale</td>
               <td>Wholesale not published — must quote. Partner must be the registered CSP that files; contract must say so.</td>
@@ -589,7 +589,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
         </table>
       </div>
       <div class="callout" style="margin-bottom:40px">
-        <p><b>Best play (white-label):</b> sell <b>registration + accounting under your own brand</b> — client pays you, partner files behind you, accounting gap (≈S$75/month on Growth) recurs every month and the client is yours. Use Sleek's S$300 referral only as overflow/fallback for clients outside your packages. Prices checked 27 Dec 2026:
+        <p><b>Best play (partner-supported):</b> sell <b>registration + accounting under your own brand</b> — client pays you, partner files behind you, accounting gap (≈S$75/month on Growth) recurs every month and the client is yours. Use Sleek's S$300 referral only as overflow/fallback for clients outside your packages. Prices checked 27 Dec 2026:
         <a href="https://sleek.com/sg/all-services/?service=company-incorp" target="_blank" rel="noopener">Sleek pricing</a> ·
         <a href="https://osome.com/sg/incorporation/" target="_blank" rel="noopener">Osome pricing</a>. Confirm commission terms in writing before advertising.</p>
       </div>
@@ -627,7 +627,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
       <div class="two-col" style="margin-bottom:44px">
         <div>
           <h3 style="margin-bottom:14px">6 · Message to send partners</h3>
-          <div class="script" id="partner-script">Hi, I'm launching a Singapore accounting service for small businesses under my own brand, and I'm looking for a white-label partner to handle the bookkeeping and filings behind the scenes.
+          <div class="script" id="partner-script">Hi, I'm launching a Singapore accounting service for small businesses under my own brand, and I'm looking for a partner team to handle the bookkeeping and filings behind the scenes.
 
 Expected volume: starting with 5–10 clients, growing monthly. Typical client: Pte Ltd, 30–300 transactions/month, some GST-registered, some with payroll.
 
@@ -644,7 +644,7 @@ Also, for new-company clients, could you quote per company for:
 8. Registered office address, and nominee director if the founder is foreign
 Please confirm you are an ACRA-registered Corporate Service Provider and will be the filing agent of record.
 
-Also please confirm the white-label + automation setup:
+Also please confirm the partner + automation setup:
 - Clients see only my brand: your portal, emails, reports and invoices carry my logo, and you never contact or solicit my clients directly
 - How new clients reach you automatically: API, webhooks, Zapier/Make, or a partner portal I can trigger from my onboarding form and payment system
 - Automatic status updates back to me (KYC done, company registered, books closed, filing submitted) so my system can notify the client
@@ -657,13 +657,13 @@ Happy to start with one trial client. Thank you.</div>
         <div>
           <h3 style="margin-bottom:14px">7 · Before you take the first client</h3>
           <ul class="tight">
-            <li><b style="color:var(--ink)">Partner agreement in writing</b> — scope, price, turnaround, white-label, liability for late/wrong filings, exit terms.</li>
+            <li><b style="color:var(--ink)">Partner agreement in writing</b> — scope, price, turnaround, partner terms, liability for late/wrong filings, exit terms.</li>
             <li><b style="color:var(--ink)">Audit boundary</b> — audit only via a registered public accountant; never sell it as your own service.</li>
             <li><b style="color:var(--ink)">Registration boundary</b> — incorporation, company secretary and nominee director only through an ACRA-registered Corporate Service Provider partner (or your own CSP registration); never file for clients yourself without it.</li>
             <li><b style="color:var(--ink)">Client contract + PDPA</b> — consent to share financial data with your processing partner, confidentiality, data retention (records kept ≥5 years).</li>
             <li><b style="color:var(--ink)">Payments</b> — monthly subscription (e.g. Stripe) with failed-payment retry; never start work before first payment clears.</li>
             <li><b style="color:var(--ink)">Automation stack</b> — quote calculator → Stripe subscription → onboarding form + e-sign → partner portal/API handoff → Xero/QuickBooks bank feeds → reminder emails/WhatsApp → deadline tracker → branded report delivery. Test the full chain end-to-end before launch.</li>
-            <li><b style="color:var(--ink)">White-label check</b> — partner confirms in writing: your logo on portal/reports/emails, no direct client contact or solicitation, status updates you can automate from, and what the client will see in ACRA records.</li>
+            <li><b style="color:var(--ink)">Partner check</b> — partner confirms in writing: your logo on portal/reports/emails, no direct client contact or solicitation, status updates you can automate from, and what the client will see in ACRA records.</li>
             <li><b style="color:var(--ink)">One trial client first</b> — run a real file through the partner before advertising.</li>
           </ul>
           <div class="callout" style="margin-top:18px"><p><b>Honest risk:</b> the gap is real but thin at Starter level, and customer trust + traffic are the hard parts — not the accounting. Win clients through your existing network and referrals first; ads come after the model is proven.</p></div>
