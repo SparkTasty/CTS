@@ -36,7 +36,7 @@ input:disabled,select:disabled,textarea:disabled{background:#f1f5f9;color:#94a3b
 .cal .day{min-height:78px;border:1px solid #e2e8f0;border-radius:8px;padding:6px;background:#fff}.cal .today{background:#dbeafe;border:2px solid #2563eb}
 .cal .ev{font-size:11px;background:#eff6ff;border-radius:5px;padding:2px 4px;margin-top:3px}
 @media(max-width:760px){.side{top:auto;bottom:0;left:0;right:0;width:auto;display:flex;overflow-x:auto;padding:8px}.side h4{display:none}.side button{white-space:nowrap;width:auto}main{margin-left:0;padding:14px 12px 90px}.top .search{display:none}}
-</style></head><body>
+</style><style id="icon-fix">.icon{width:44px!important;height:44px!important;min-width:44px;display:flex!important;align-items:center;justify-content:center;border-radius:10px!important;background:#eaf2fb!important;box-shadow:none!important;font-size:22px!important}</style></head><body>
 <div class="top"><div class="logo">CTS <span>Seller Centre</span></div>
 <div class="search"><input id="globalSearch" placeholder="Search company, client, UEN, invoice…" oninput="renderAll()"></div>
 <div style="margin-left:auto;display:flex;gap:14px;align-items:center"><span class="bell">🔔<i id="bellN">0</i></span>
@@ -52,7 +52,7 @@ let db=JSON.parse(localStorage.getItem('ctsAdmin')||'{"clients":[],"tasks":[]}')
 db.clients=db.clients||[];db.tasks=db.tasks||[];
 let role=localStorage.getItem('ctsRole')||'Master';
 let section='dashboard',clientFilter='all',current=null,calOffset=0;
-const PACKAGES=[['Registration','S$600','One-time'],['Incorporation Essentials','S$990','One-time'],['Compliance Plus','S$1,990','Yearly'],['Global Founder','S$2,990','One-time + retainer'],['Accounting Starter','S$129','Monthly'],['Accounting Growth','S$249','Monthly'],['Accounting Pro','S$449','Monthly'],['Registered Address','S$80','Add-on']];
+const PACKAGES=[['Registration','S$600','One-time'],['Incorporation Essentials','S$990','One-time'],['Compliance Plus','S$1,990','Yearly'],['Global Founder','S$2,990','One-time + retainer'],['Accounting Starter','S$129','Monthly'],['Accounting Growth','S$249','Monthly'],['Accounting Pro','S$449','Monthly'],['Registered Address','S$450','Yearly add-on'],['Website 1 page','S$300','Add-on'],['Website 5 pages','S$1,000','Add-on'],['E-commerce website','S$10,000-100,000','Quote'],['ERP system','S$200,000','Quote'],['Domain + business email','Quote','Add-on'],['Trademark registration','Quote','Add-on'],['Bank account opening help','Quote','Add-on'],['Renovation / interior design','Quote','Add-on'],['GST registration','S$450','Add-on'],['GST return filing','S$1,800','Yearly add-on'],['Payroll','S$525','Per employee/year'],['XBRL simplified','S$495','Yearly add-on'],['XBRL full','S$825','Yearly add-on'],['Personal income tax','S$225','Add-on'],['CorpPass registration','S$150','Add-on'],['Company strike-off','S$1,050','Add-on'],['Urgent filing','S$1,125','Add-on'],['Planning advice','S$300','Per hour'],['Others customise','Quote','Add-on']];
 const pkgLabel=p=>p[0]+' '+p[1]+(p[2]=='Monthly'?'/mo':p[2]=='Yearly'?'/year':'');
 const clientDocs=['Director NRIC / Passport','Proof of Address','Bank Statement','Receipts & Invoices','Sales Invoices','Contracts & Agreements','Payroll / CPF Records'];
 const ourDocs=['Company Constitution','Business Profile','ACRA Filing Receipt','Notice of RORC','Annual Return','Financial Statements & Tax'];
