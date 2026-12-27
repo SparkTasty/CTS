@@ -31,6 +31,7 @@ label{color:#e91e7a;font-size:13px;font-weight:600}
 <button class="bigbtn" onclick="go('members')">👥 View Members</button>
 <button class="bigbtn" onclick="go('contact')">👤 Update Contact</button>
 <button class="bigbtn" onclick="go('documents')">📄 View Documents</button>
+<button class="bigbtn" onclick="go('accounting')">🧾 Accounting</button>
 
 <section class="card"><h2>🔔 Reminder for AGM &amp; FYE</h2>
 <div class="row">Financial Year End <span><input type="date" id="fye" style="width:auto;margin:0"></span></div>
@@ -62,6 +63,13 @@ label{color:#e91e7a;font-size:13px;font-weight:600}
 <div id="docList"></div>
 <p class="note">Missing a file? Tap Upload. Wrong file? Tap Replace. Files save in this browser for demo — live storage connects with backend.</p>
 </div></section>
+
+<section class="card" id="accounting"><h2>🧾 Accounting</h2>
+<div style="padding:18px 22px">
+<label>Year</label><select id="acctYear" onchange="renderAcct()"></select>
+<div id="acctMonths"></div>
+<p class="note">Each month: client uploads bank statement + receipts. We upload the monthly report when done.</p>
+</div></section>
 </main>
 <a class="make" href="https://wa.me/6591263923?text=Hello%20CTS%2C%20I%20would%20like%20to%20make%20a%20request." target="_blank">✏️ Make Request</a>
 <script>
@@ -84,4 +92,20 @@ function previewDoc(d){const f=store.docs[d];const w=window.open();w.document.wr
 function downloadDoc(d){const f=store.docs[d];const a=document.createElement('a');a.href=f.data;a.download=f.name;a.click();}
 function go(id){$(id).scrollIntoView({behavior:'smooth'})}
 load();
+// Accounting by year / month
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const nowY=new Date().getFullYear();
+$('acctYear').innerHTML=[nowY+1,nowY,nowY-1,nowY-2].map(y=>`<option ${y==nowY?'selected':''}>${y}</option>`).join('');
+function renderAcct(){const y=$('acctYear').value;store.acct=store.acct||{};
+$('acctMonths').innerHTML=months.map((m,i)=>{const k=y+'-'+m;const a=store.acct[k]||{};
+const st=a.report?'<span class="ok">Done ✓</span>':(a.bank||a.receipts)?'<span style="color:#d97706;font-weight:700">In progress</span>':'<span class="missing">Waiting for uploads</span>';
+return `<div class="doc"><b>${m} ${y}</b><small>${st}</small>
+<div class="actions">
+<label class="btn ${a.bank?'light':''}" style="text-align:center;cursor:pointer">${a.bank?'✓ Bank statement':'⬆ Bank statement'}<input type="file" hidden onchange="uploadAcct('${k}','bank',this)"></label>
+<label class="btn ${a.receipts?'light':''}" style="text-align:center;cursor:pointer">${a.receipts?'✓ Receipts':'⬆ Receipts'}<input type="file" hidden onchange="uploadAcct('${k}','receipts',this)"></label>
+${a.report?`<button class="btn ghost" onclick="downloadAcct('${k}')">⬇ Monthly report</button>`:`<label class="btn ghost" style="text-align:center;cursor:pointer">⬆ Report (our side)<input type="file" hidden onchange="uploadAcct('${k}','report',this)"></label>`}
+</div></div>`}).join('');}
+function uploadAcct(k,type,input){const file=input.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{store.acct=store.acct||{};store.acct[k]=store.acct[k]||{};store.acct[k][type]={name:file.name,data:r.result};try{localStorage.setItem('ctsDashboard',JSON.stringify(store))}catch(e){alert('File too big for demo storage.')}renderAcct();};r.readAsDataURL(file);}
+function downloadAcct(k){const f=store.acct[k].report;const a=document.createElement('a');a.href=f.data;a.download=f.name;a.click();}
+renderAcct();
 </script></body></html>
