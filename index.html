@@ -5,627 +5,214 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>ClearLedger SG — Company Registration & Accounting Demo</title>
+<title>ClearLedger SG — Company Registration, Compliance & Accounting</title>
+<meta name="description" content="Register your Singapore company, stay compliant and keep your accounting done. Clear packages, online payment, your own client page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#ffffff; --surface:#ffffff; --surface2:#fffaf0; --ink:#3a2c10; --muted:#6b5732;
-  --line:#eee0bd; --navy:#8a6414; --navy2:#a67c1a; --teal:#8a6414; --teal-soft:#fff6e0;
-  --amber:#8a6414; --amber-soft:#fff6e0; --red:#b42318; --shadow:0 18px 45px rgba(138,100,20,.16);
-  --radius:18px;
-}
-@media (prefers-color-scheme:dark){
-   :root{--bg:#ffffff;--surface:#ffffff;--surface2:#fffaf0;--ink:#3a2c10;--muted:#7a6742;--line:#eee0bd;--navy:#8a6414;--navy2:#b8860b;--teal:#b8860b;--teal-soft:#fff6e0;--amber:#c9971c;--amber-soft:#fff6e0;--shadow:0 18px 45px rgba(184,134,11,.16)}
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Libre Franklin",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
-button,input,select{font:inherit;min-height:44px}
-button{cursor:pointer}
-a{color:var(--teal)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.mono{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
-.eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
-h1,h2{font-family:"Newsreader",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em}
-h1{font-size:clamp(2.4rem,6vw,4.4rem);margin:.35rem 0 1rem}
-h2{font-size:clamp(1.9rem,4vw,2.9rem);margin:.3rem 0 .7rem}
-h3{margin:.2rem 0 .5rem;font-size:1.08rem}
-p{color:var(--muted)}
-.lead{font-size:1.13rem;max-width:38rem}
-/* top bar */
-.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.topbar-in{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:12px 0;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em}
-.brand-mark{width:36px;height:36px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Newsreader",serif;font-size:1.25rem}
-.brand small{display:block;font-weight:600;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
-.view-toggle{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
-.view-toggle button{border:0;background:transparent;color:var(--muted);font-weight:700;padding:8px 16px;border-radius:999px;min-height:40px}
-.view-toggle button[aria-pressed="true"]{background:var(--navy);color:#fff}
-.demo-pill{background:var(--amber-soft);color:var(--amber);border:1px solid color-mix(in srgb,var(--amber) 35%,transparent);font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px}
-/* hero */
-.hero{background:radial-gradient(900px 480px at 85% -10%,rgba(245,215,150,.18),transparent 60%),linear-gradient(160deg,#ffffff,#fffdf7 60%,#fffaf0);color:#3a2c10}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;padding:56px 20px 64px;align-items:center}
-.hero p{color:#5c4a26}
-.hero .eyebrow{color:#7c580e}
-.hero em{color:#7c580e}
-.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:13px 22px;font-weight:700;text-decoration:none;border:1px solid transparent;min-height:48px}
-.btn-primary{background:#8a6414;color:#fff}
-.btn-primary:hover{background:#75550f}
-.btn-ghost{background:rgba(255,255,255,.45);color:#3a2c10;border-color:rgba(58,44,16,.45)}
-.btn-dark{background:var(--navy);color:#fff}
-.btn-outline{background:var(--surface);color:var(--ink);border-color:var(--line)}
-.hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:.92rem;color:#5c4a26}
-.hero-points span::before{content:"✓ ";color:#7c580e;font-weight:800}
-/* dashboard mock */
-.dash{background:var(--surface);color:var(--ink);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;border:1px solid var(--line)}
-.dash-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
-.dash-head b{font-size:.95rem}
-.status{background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:.78rem;padding:4px 10px;border-radius:999px}
-.dash-body{padding:18px 20px 20px}
-.dash-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px}
-.metric{background:var(--surface2);border-radius:12px;padding:12px}
-.metric small{color:var(--muted);display:block;font-size:.75rem;font-weight:600}
-.metric b{font-size:1.15rem}
-.checklist{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.93rem}
-.checklist li{display:flex;justify-content:space-between;gap:12px;padding-bottom:9px;border-bottom:1px dashed var(--line)}
-.checklist li:last-child{border-bottom:0;padding-bottom:0}
-.done{color:var(--teal);font-weight:700}
-.due{color:var(--amber);font-weight:700}
-section{padding:64px 0}
-section.alt{background:#fffdf7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sec-head{max-width:44rem;margin-bottom:34px}
-/* packages */
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
-.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column}
-.plan.featured{border:2px solid var(--teal);box-shadow:var(--shadow);position:relative}
-.plan-tag{position:absolute;top:-14px;left:22px;background:var(--teal);color:#fff;font-size:.78rem;font-weight:800;padding:5px 12px;border-radius:999px}
-.price{font-size:2.5rem;font-weight:800;letter-spacing:-.03em}
-.price small{font-size:.95rem;color:var(--muted);font-weight:600}
-.plan ul{list-style:none;padding:0;margin:16px 0 22px;display:grid;gap:9px;font-size:.94rem}
-.plan li::before{content:"✓ ";color:var(--teal);font-weight:800}
-.plan li.no{color:var(--muted)}
-.plan li.no::before{content:"— ";color:var(--muted)}
-.plan .btn{margin-top:auto;justify-content:center}
-.note{font-size:.88rem;color:var(--muted)}
-.dash .note{color:var(--muted)}
-/* quote */
-.quote-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.field{margin-bottom:20px}
-.field label{display:block;font-weight:700;margin-bottom:8px}
-.field .hint{font-weight:400;color:var(--muted);font-size:.88rem}
-input[type=range]{width:100%;accent-color:var(--teal);min-height:36px}
-.range-val{font-family:"IBM Plex Mono",monospace;font-weight:600}
-.seg{display:flex;gap:8px;flex-wrap:wrap}
-.seg button{flex:1;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:11px;padding:10px 8px;font-weight:700;min-width:96px}
-.seg button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.result{background:var(--navy);color:#fff;border-radius:var(--radius);padding:28px;position:sticky;top:92px}
-.result p{color:#f7e8c3}
-.result .big{font-size:3rem;font-weight:800;letter-spacing:-.03em;line-height:1}
-.result-rows{margin:18px 0;border-top:1px solid rgba(255,255,255,.2)}
-.result-rows div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:.94rem}
-.result .btn{width:100%;justify-content:center}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.step{border-top:3px solid var(--teal);padding-top:16px}
-.step .num{font-family:"Newsreader",serif;font-size:2rem;color:var(--teal)}
-/* deadlines */
-.deadlines{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.deadline{background:var(--surface2);border-radius:14px;padding:18px}
-.deadline b{display:block;margin-bottom:4px}
-.deadline span{color:var(--muted);font-size:.92rem}
-/* tables */
-.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:.94rem}
-th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:var(--surface2);font-size:.82rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-tr:last-child td{border-bottom:0}
-td .mono{font-weight:600}
-.gap-pos{color:var(--teal);font-weight:800}
-/* margin */
-.margin-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-.big-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
-.big-stat{background:var(--surface2);border-radius:14px;padding:18px}
-.big-stat small{display:block;color:var(--muted);font-weight:600}
-.big-stat b{font-size:1.7rem;letter-spacing:-.02em}
-select,input[type=number],input[type=text]{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--surface);color:var(--ink)}
-.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
-.preset-row button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;font-weight:700;color:var(--muted)}
-.preset-row button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
-/* faq + script */
-details{border-bottom:1px solid var(--line);padding:6px 0}
-summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:44px}
-details p{margin:0 0 14px}
-.script{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:20px;white-space:pre-wrap;font-size:.93rem;color:var(--ink)}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-ul.tight{margin:0;padding-left:20px;color:var(--muted);display:grid;gap:8px}
-.callout{border:1px solid color-mix(in srgb,var(--amber) 45%,transparent);background:var(--amber-soft);border-radius:14px;padding:18px 20px}
-.callout p{color:var(--ink);margin:0}
-footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--navy);color:#fff;padding:13px 22px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);transition:transform .25s;z-index:50;max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
-[hidden]{display:none!important}
-@media (max-width:900px){
-  .hero .wrap{grid-template-columns:1fr;padding:40px 20px 48px}
-  .plans,.steps,.deadlines{grid-template-columns:1fr}
-  .quote-grid,.margin-grid,.two-col{grid-template-columns:1fr}
-  .result{position:static}
-  section{padding:44px 0}
-  .dash-grid{grid-template-columns:1fr 1fr}
-  .table-wrap{overflow-x:visible}
-  table{min-width:0}
-  thead{display:none}
-  tr{display:block;padding:10px 4px;border-bottom:1px solid var(--line)}
-  tr:last-child{border-bottom:0}
-  td{display:block;border-bottom:0;padding:7px 14px}
-  td:first-child{font-size:1rem}
-}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+:root{--ink:#17202b;--muted:#5d6b7a;--line:#e7ebef;--gold:#a87b12;--gold-dark:#8a6414;--cream:#fffaf0;--radius:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}button,input{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.08rem}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--gold-dark);color:#fff;display:grid;place-items:center;font-weight:800}
+.brand small{display:block;font-size:.7rem;color:var(--muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.links a{padding:9px 13px;border-radius:999px;font-weight:600;font-size:.95rem;color:var(--muted)}
+.links a:hover{background:var(--cream);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;border:1px solid transparent;cursor:pointer;min-height:48px}
+.btn-gold{background:var(--gold-dark);color:#fff}.btn-gold:hover{background:#75550f}
+.btn-line{background:#fff;border-color:var(--line);color:var(--ink)}.btn-line:hover{border-color:var(--gold)}
+.links a.btn-gold{color:#fff;padding:10px 20px}
+.hero{padding:76px 0 64px;text-align:center;background:linear-gradient(180deg,#fff,var(--cream))}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.08;letter-spacing:-.03em;margin:14px auto 18px;max-width:52rem}
+h1 em{font-style:normal;color:var(--gold-dark)}
+.lead{font-size:1.16rem;color:var(--muted);max-width:42rem;margin:0 auto}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.points{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:30px;color:var(--muted);font-size:.94rem;font-weight:600}
+.points span::before{content:"✓ ";color:var(--gold-dark);font-weight:800}
+section{padding:72px 0}
+section.alt{background:var(--cream);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.head{text-align:center;max-width:44rem;margin:0 auto 40px}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.02em;line-height:1.15;margin:10px 0 12px}
+.head p{color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.num{width:42px;height:42px;border-radius:50%;background:var(--cream);color:var(--gold-dark);display:grid;place-items:center;font-weight:800;font-size:1.1rem;margin-bottom:16px}
+.step h3,.card h3{margin:0 0 8px;font-size:1.12rem}
+.step p,.card p{color:var(--muted);margin:0}
+.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:700;padding:11px 22px;border-radius:999px;cursor:pointer;min-height:46px}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;position:relative}
+.plan.featured{border:2px solid var(--gold);box-shadow:0 18px 40px rgba(138,100,20,.12)}
+.tag{position:absolute;top:-14px;left:24px;background:var(--gold-dark);color:#fff;font-size:.76rem;font-weight:800;padding:5px 13px;border-radius:999px}
+.plan .for{color:var(--gold-dark);font-weight:700;font-size:.9rem}
+.plan h3{font-size:1.35rem;margin:6px 0 14px;letter-spacing:-.01em}
+.price{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.price small{font-size:.95rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:11px;color:#33404e;font-size:.96rem}
+.plan li::before{content:"✓ ";color:var(--gold-dark);font-weight:800}
+.plan .btn{margin-top:auto;width:100%}
+.note{font-size:.88rem;color:var(--muted);text-align:center;margin-top:24px}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.icon{font-size:1.5rem;margin-bottom:12px}
+.login{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.login h2{margin-top:10px}.login p{color:var(--muted)}
+.login ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px;font-weight:600}
+.login li::before{content:"✓ ";color:var(--gold-dark);font-weight:800}
+.login-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 18px 40px rgba(23,32,43,.07)}
+label{display:block;font-weight:700;margin-bottom:8px}
+input{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+.faq{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:18px 2px}
+summary{font-weight:700;cursor:pointer;font-size:1.02rem}
+details p{color:var(--muted);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:14px 22px;border-radius:999px;font-weight:600;opacity:0;transition:.3s;z-index:30;max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media(max-width:900px){.steps,.plans,.why,.login{grid-template-columns:1fr}.hero{padding:52px 0 48px}section{padding:52px 0}.links a:not(.btn-gold){display:none}}
 </style>
 </head>
 <body>
+<header><div class="wrap nav">
+  <a class="brand" href="#"><span class="mark">§</span><span>ClearLedger SG<small>Registration · Compliance · Accounting</small></span></a>
+  <nav class="links">
+    <a href="#services">Services</a><a href="#packages">Packages</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
+    <a class="btn btn-gold" href="#client-login">Client login</a>
+  </nav>
+</div></header>
 
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <div class="brand"><span class="brand-mark">§</span><span>ClearLedger SG<small>Registration + accounting, handled</small></span></div>
-    <span class="demo-pill">Demo — draft prices, not a live offer</span>
-    <nav style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <a class="btn btn-ghost" style="padding:9px 16px;min-height:42px" href="#what-we-do">What we do</a>
-      <a class="btn btn-ghost" style="padding:9px 16px;min-height:42px" href="#packages">Packages</a>
-      <a class="btn btn-primary" style="padding:9px 16px;min-height:42px" href="#client-login">Client login</a>
-    </nav>
+<main>
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">Singapore company services, automated</div>
+  <h1>Start and run your company. <em>We handle the paperwork.</em></h1>
+  <p class="lead">Company registration, company secretary, compliance and accounting — clear packages, pay online, then track everything from your own client page.</p>
+  <div class="ctas"><a class="btn btn-gold" href="#packages">See packages</a><a class="btn btn-line" href="#client-login">Client login</a></div>
+  <div class="points"><span>Transparent pricing</span><span>One contact</span><span>Deadline reminders</span><span>Secure document upload</span></div>
+</div></div>
+
+<section id="how"><div class="wrap">
+  <div class="head"><div class="eyebrow">How it works</div><h2>Done in 3 steps</h2></div>
+  <div class="steps">
+    <div class="step"><div class="num">1</div><h3>Choose &amp; pay online</h3><p>Pick a package below. Price is clear before you pay — no surprises.</p></div>
+    <div class="step"><div class="num">2</div><h3>Upload your information</h3><p>You get your own login page. Upload NRIC/passport and company details there.</p></div>
+    <div class="step"><div class="num">3</div><h3>We file &amp; update you</h3><p>We handle ACRA, secretary, accounting and tax deadlines. Track progress on your page.</p></div>
   </div>
-</header>
+</div></section>
 
-<!-- ============ CUSTOMER VIEW ============ -->
-<main id="view-customer">
-  <div class="hero">
-    <div class="wrap">
-      <div>
-        <div class="eyebrow">For Singapore small businesses</div>
-        <h1>Your accounting, done every month. <em>You just run the business.</em></h1>
-        <p class="lead">Starting a company, or already running one? Everything happens under one name — ClearLedger SG. We register your Pte Ltd, then handle bookkeeping, GST, year-end accounts and tax filing for a fixed monthly fee, with reminders before every deadline. One brand, one contact, one invoice.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#quote">Get my instant price →</a>
-          <a class="btn btn-ghost" href="#packages">Register my company</a>
-        </div>
-        <div class="hero-points"><span>Company registration from S$600</span><span>One brand, one contact</span><span>No hiring a bookkeeper</span><span>Fixed fee, no surprises</span><span>Cancel with 30 days' notice</span></div>
-      </div>
-      <div class="dash" aria-label="Example monthly dashboard">
-        <div class="dash-head"><b>Your books — this month</b><span class="status">● On track</span></div>
-        <div class="dash-body">
-          <div class="dash-grid">
-            <div class="metric"><small>Revenue</small><b class="mono">S$42,960</b></div>
-            <div class="metric"><small>Expenses</small><b class="mono">S$31,204</b></div>
-            <div class="metric"><small>Est. profit</small><b class="mono">S$11,756</b></div>
-          </div>
-          <ul class="checklist">
-            <li><span>Bank reconciliation</span><span class="done">Done ✓</span></li>
-            <li><span>Monthly profit &amp; loss report</span><span class="done">Sent ✓</span></li>
-            <li><span>GST F5 return</span><span class="due">Due in 12 days</span></li>
-            <li><span>Documents needed from you</span><span class="due">2 receipts</span></li>
-          </ul>
-          <p class="note" style="margin:14px 0 0">Example dashboard for illustration.</p>
-        </div>
-      </div>
-    </div>
+<section class="alt" id="services"><div class="wrap">
+  <div class="head"><div class="eyebrow">What we do</div><h2>Everything your company needs</h2></div>
+  <div class="why">
+    <div class="card"><div class="icon">🏢</div><h3>Registration</h3><p>New Pte Ltd for local and foreign founders, including nominee director where needed.</p></div>
+    <div class="card"><div class="icon">🗂️</div><h3>Secretary &amp; compliance</h3><p>Company secretary, registered address, AGM, annual return and resolutions.</p></div>
+    <div class="card"><div class="icon">🧾</div><h3>Accounting &amp; tax</h3><p>Bookkeeping, GST, year-end accounts and corporate tax filing, monthly or yearly.</p></div>
+    <div class="card"><div class="icon">🔔</div><h3>Reminders</h3><p>We track ACRA, GST and IRAS deadlines and remind you before anything is due.</p></div>
+  </div>
+</div></section>
+
+<section id="packages"><div class="wrap">
+  <div class="head"><div class="eyebrow">Packages</div><h2>Clear pricing. Choose one.</h2><p>All pricing is indicative and confirmed after scope, KYC and risk review, before you pay.</p></div>
+  <div class="tabs" role="group" aria-label="Package type">
+    <button data-tab="start" aria-pressed="true">Start a company</button>
+    <button data-tab="compliance" aria-pressed="false">Compliance</button>
+    <button data-tab="accounting" aria-pressed="false">Accounting</button>
   </div>
 
-  <section id="what-we-do">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">What we do</div>
-        <h2>Register, comply and account — under one name.</h2>
-        <p>Choose a package, pay online, then log in to your own page. We handle the filings and deadlines; you upload documents and track progress.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><div class="num">1</div><h3>Company registration</h3><p>Name check, ACRA registration, constitution and share certificates for local and foreign founders.</p></div>
-        <div class="step"><div class="num">2</div><h3>Secretary &amp; compliance</h3><p>Company secretary, registered address, AGM, annual return, resolutions and deadline reminders.</p></div>
-        <div class="step"><div class="num">3</div><h3>Accounting &amp; tax</h3><p>Bookkeeping, GST, year-end financial statements and corporate tax filing for a fixed fee.</p></div>
-        <div class="step"><div class="num">4</div><h3>Your client page</h3><p>After payment you get your own login: company name, package, payment status, documents needed, progress and deadlines.</p></div>
-      </div>
-    </div>
-  </section>
+  <div class="plans" data-panel="start">
+    <article class="plan"><div class="for">Local founder</div><h3>Registration Only</h3><div class="price">S$600<small> first year</small></div>
+      <ul><li>Company name check &amp; reservation</li><li>ACRA registration, govt fees included</li><li>Constitution &amp; share certificates</li><li>Company secretary, 12 months</li><li>First annual return filed</li></ul>
+      <button class="btn btn-line pick" data-pick="Registration Only — S$600 first year">Choose Registration</button></article>
+    <article class="plan"><div class="for">Founder with local director</div><h3>Incorporation Essentials</h3><div class="price">S$990<small> one-time</small></div>
+      <ul><li>Name application &amp; incorporation pack</li><li>Company secretary, 3 months</li><li>Registered address, 3 months</li><li>Digital company records</li><li>Banking preparation checklist</li></ul>
+      <button class="btn btn-line pick" data-pick="Incorporation Essentials — S$990 one-time">Choose Essentials</button></article>
+    <article class="plan featured"><span class="tag">Foreign founders</span><div class="for">Need local representation</div><h3>Global Founder</h3><div class="price">S$2,990<small> setup + retainer</small></div>
+      <ul><li>Everything in Incorporation Essentials</li><li>Nominee local director, subject to approval</li><li>Nominee documents &amp; indemnities</li><li>Compliance calendar &amp; resolutions</li><li>Banking preparation support</li></ul>
+      <button class="btn btn-gold pick" data-pick="Global Founder — S$2,990 setup + nominee retainer">Discuss Global Founder</button></article>
+  </div>
 
-  <section class="alt" id="packages">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">Company registration</div>
-        <h2>Starting a new company? We register it for you.</h2>
-        <p>Send us your company name and director details and pay online. We manage the whole process under ClearLedger SG — a registered corporate service partner files with ACRA behind the scenes — and your accounting is set up from day one.</p>
-      </div>
-      <div class="plans">
-        <article class="plan">
-          <h3>Registration only</h3>
-          <p>Local founder with a resident director.</p>
-          <div class="price">S$600<small> first year</small></div>
-          <ul>
-            <li>Company name check &amp; reservation</li>
-            <li>ACRA registration (S$315 govt fee included)</li>
-            <li>Constitution &amp; share certificates</li>
-            <li>12 months company secretary</li>
-            <li>First annual return filed (S$60 govt fee included)</li>
-            <li class="no">Accounting &amp; tax filing</li>
-          </ul>
-          <button class="btn btn-outline reg-pick" data-reg="Registration only (S$600 first year)">Register my company</button>
-        </article>
-        <article class="plan featured">
-          <span class="plan-tag">Best start</span>
-          <h3>Registration + Accounting</h3>
-          <p>Registered and compliant for the whole first year.</p>
-          <div class="price">S$1,250<small> first year, from</small></div>
-          <ul>
-            <li>Everything in Registration only</li>
-            <li>Bookkeeping from day one</li>
-            <li>Year-end financial statements</li>
-            <li>Corporate tax return filed</li>
-            <li>Deadline reminders, every filing</li>
-            <li>Then continue monthly — see packages below</li>
-          </ul>
-          <button class="btn btn-primary reg-pick" data-reg="Registration + Accounting (from S$1,250 first year)">Start registered + compliant</button>
-        </article>
-        <article class="plan">
-          <h3>Foreign founder</h3>
-          <p>No resident director? We arrange the full setup.</p>
-          <div class="price">S$2,600<small> first year, from</small></div>
-          <ul>
-            <li>Everything in Registration only</li>
-            <li>Nominee resident director arranged</li>
-            <li>Registered office address available</li>
-            <li>Accounting bundle available</li>
-            <li>Employment Pass help on request</li>
-          </ul>
-          <button class="btn btn-outline reg-pick" data-reg="Foreign founder registration (from S$2,600 first year)">Ask about foreign setup</button>
-        </article>
-      </div>
-      <div class="sec-head" style="margin-top:44px">
-        <div class="eyebrow">More packages</div>
-        <h2>Essentials, compliance and global founder packages.</h2>
-        <p>All pricing is indicative and confirmed after scope, KYC and risk review.</p>
-      </div>
-      <div class="plans">
-        <article class="plan">
-          <h3>Incorporation Essentials</h3>
-          <p>For founders with a local director.</p>
-          <div class="price">S$990<small> one-time service fee</small></div>
-          <ul>
-            <li>Name application and incorporation pack</li>
-            <li>Company secretary for 3 months</li>
-            <li>Registered address for 3 months</li>
-            <li>Digital company records</li>
-            <li>Banking preparation checklist</li>
-          </ul>
-          <button class="btn btn-outline reg-pick" data-reg="Incorporation Essentials (S$990 one-time, ACRA fees separate)">Choose Essentials</button>
-          <p class="note" style="margin-top:12px">ACRA fees charged separately.</p>
-        </article>
-        <article class="plan">
-          <h3>Compliance Plus</h3>
-          <p>For incorporated companies.</p>
-          <div class="price">S$1,990<small> per year</small></div>
-          <ul>
-            <li>Named company secretary for 12 months</li>
-            <li>Registered address for 12 months</li>
-            <li>AGM and annual return coordination</li>
-            <li>Routine resolutions and company updates</li>
-            <li>Compliance deadline reminders</li>
-          </ul>
-          <button class="btn btn-outline reg-pick" data-reg="Compliance Plus (S$1,990 per year)">Choose Compliance Plus</button>
-          <p class="note" style="margin-top:12px">XBRL, accounting and tax work excluded unless quoted.</p>
-        </article>
-        <article class="plan featured">
-          <span class="plan-tag">Foreign founders</span>
-          <h3>Global Founder</h3>
-          <p>For founders who need local representation.</p>
-          <div class="price">S$2,990<small> setup fee + nominee retainer</small></div>
-          <ul>
-            <li>Everything in Incorporation Essentials</li>
-            <li>Nominee local director, subject to approval</li>
-            <li>Nominee documentation and indemnities</li>
-            <li>Compliance calendar and routine resolutions</li>
-            <li>Banking preparation support</li>
-          </ul>
-          <button class="btn btn-primary reg-pick" data-reg="Global Founder (S$2,990 setup + nominee retainer)">Discuss Global Founder</button>
-          <p class="note" style="margin-top:12px">Monthly nominee fee depends on activity and risk profile.</p>
-        </article>
-      </div>
-      <p class="note" style="margin-top:18px">Draft demo pricing based on partner published prices checked 27 Dec 2026, before GST where applicable. Final price confirmed before you pay anything — government fees of S$375 (S$315 registration + S$60 annual return) are already inside the S$600.</p>
+  <div class="plans" data-panel="compliance" hidden>
+    <article class="plan featured"><span class="tag">Most complete</span><div class="for">Incorporated companies</div><h3>Compliance Plus</h3><div class="price">S$1,990<small> per year</small></div>
+      <ul><li>Named company secretary, 12 months</li><li>Registered address, 12 months</li><li>AGM &amp; annual return coordination</li><li>Routine resolutions &amp; updates</li><li>Compliance deadline reminders</li></ul>
+      <button class="btn btn-gold pick" data-pick="Compliance Plus — S$1,990 per year">Choose Compliance Plus</button></article>
+    <article class="plan"><div class="for">New company, first year</div><h3>Registration + Accounting</h3><div class="price">S$1,250<small> first year, from</small></div>
+      <ul><li>Everything in Registration Only</li><li>Bookkeeping from day one</li><li>Year-end financial statements</li><li>Corporate tax return filed</li><li>Deadline reminders, every filing</li></ul>
+      <button class="btn btn-line pick" data-pick="Registration + Accounting — from S$1,250 first year">Start registered + compliant</button></article>
+    <article class="plan"><div class="for">Already incorporated</div><h3>Secretary Only</h3><div class="price">Ask us<small> yearly quote</small></div>
+      <ul><li>Named company secretary</li><li>Annual return filing</li><li>Routine resolutions</li><li>Deadline reminders</li><li>Add registered address if needed</li></ul>
+      <button class="btn btn-line pick" data-pick="Secretary Only — yearly quote">Ask for quote</button></article>
+  </div>
 
-      <div class="two-col" style="margin-top:36px">
-        <div class="card">
-          <h3>What we need from you</h3>
-          <ul class="tight" style="margin-top:10px">
-            <li><b style="color:var(--ink)">2–3 company name choices</b> — we check availability with ACRA.</li>
-            <li><b style="color:var(--ink)">Director &amp; shareholder details</b> — NRIC/passport and residential address for each person.</li>
-            <li><b style="color:var(--ink)">Shareholding</b> — who owns what %. You can start with S$1 share capital.</li>
-            <li><b style="color:var(--ink)">Business activity</b> — what the company will do, in one line.</li>
-            <li><b style="color:var(--ink)">Registered address</b> — your Singapore address, or use a partner address service.</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>How registration works</h3>
-          <ul class="tight" style="margin-top:10px">
-            <li><b style="color:var(--ink)">1. You send the details above</b> — about 10 minutes.</li>
-            <li><b style="color:var(--ink)">2. Partner files with ACRA</b> — name reservation, then incorporation on Bizfile. Straightforward local registrations are often approved within 1 business day once documents and ID checks are complete.</li>
-            <li><b style="color:var(--ink)">3. You get your company</b> — UEN, constitution, share certificates, secretary appointed (required within 6 months — included from day one).</li>
-            <li><b style="color:var(--ink)">4. Accounting starts automatically</b> — bank feed connected, deadlines tracked, first filings already in the calendar.</li>
-          </ul>
-          <p class="note" style="margin:14px 0 0">Every Singapore company needs at least one locally resident director and one shareholder. Registration and company secretary services are provided through an ACRA-registered corporate service provider partner.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <div class="plans" data-panel="accounting" hidden>
+    <article class="plan"><div class="for">Small &amp; simple</div><h3>Starter</h3><div class="price">S$129<small> / month</small></div>
+      <ul><li>Up to 30 transactions / month</li><li>Quarterly reports</li><li>Year-end accounts</li><li>Corporate tax filing</li></ul>
+      <button class="btn btn-line pick" data-pick="Accounting Starter — S$129/month">Choose Starter</button></article>
+    <article class="plan featured"><span class="tag">Most popular</span><div class="for">Growing business</div><h3>Growth</h3><div class="price">S$249<small> / month</small></div>
+      <ul><li>Up to 100 transactions / month</li><li>Monthly bookkeeping &amp; report</li><li>GST F5 filing included</li><li>Year-end accounts &amp; tax</li></ul>
+      <button class="btn btn-gold pick" data-pick="Accounting Growth — S$249/month">Choose Growth</button></article>
+    <article class="plan"><div class="for">Higher volume</div><h3>Pro</h3><div class="price">S$449<small> / month</small></div>
+      <ul><li>Up to 300 transactions / month</li><li>Monthly management report</li><li>GST, accounts &amp; tax included</li><li>Payroll up to 5 staff</li></ul>
+      <button class="btn btn-line pick" data-pick="Accounting Pro — S$449/month">Choose Pro</button></article>
+  </div>
+  <p class="note">ACRA fees are included where stated; otherwise charged separately. Monthly nominee fee for Global Founder depends on activity and risk profile. XBRL, accounting and tax are excluded from Compliance Plus unless quoted.</p>
+</div></section>
 
-  <section id="plans">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">Packages</div>
-        <h2>One fixed fee. Everything filed on time.</h2>
-        <p>Priced by how many transactions you have each month — not by your revenue. Draft demo pricing; final quote confirmed after a free review of your books.</p>
-      </div>
-      <div class="plans">
-        <article class="plan">
-          <h3>Starter</h3>
-          <p>New or quiet companies, not GST-registered.</p>
-          <div class="price">S$129<small>/month</small></div>
-          <ul>
-            <li>Up to 30 transactions / month</li>
-            <li>Bookkeeping &amp; bank reconciliation</li>
-            <li>Quarterly profit &amp; loss report</li>
-            <li>Year-end financial statements</li>
-            <li>ECI + corporate tax filing (Form C-S)</li>
-            <li class="no">GST return filing</li>
-            <li class="no">Payroll &amp; CPF</li>
-          </ul>
-          <button class="btn btn-outline plan-pick" data-plan="starter">Start with Starter</button>
-        </article>
-        <article class="plan featured">
-          <span class="plan-tag">Most popular</span>
-          <h3>Growth</h3>
-          <p>Trading businesses that want monthly numbers.</p>
-          <div class="price">S$249<small>/month</small></div>
-          <ul>
-            <li>Up to 100 transactions / month</li>
-            <li>Monthly bookkeeping &amp; reconciliation</li>
-            <li>Monthly profit &amp; loss + balance sheet</li>
-            <li>GST F5 filing every quarter</li>
-            <li>Year-end statements + tax filing</li>
-            <li>Deadline reminders, every filing</li>
-            <li class="no">Payroll (add-on available)</li>
-          </ul>
-          <button class="btn btn-primary plan-pick" data-plan="growth">Start with Growth</button>
-        </article>
-        <article class="plan">
-          <h3>Pro</h3>
-          <p>Busier companies with staff and volume.</p>
-          <div class="price">S$449<small>/month</small></div>
-          <ul>
-            <li>Up to 300 transactions / month</li>
-            <li>Everything in Growth</li>
-            <li>Payroll &amp; CPF for up to 5 staff</li>
-            <li>Monthly management report</li>
-            <li>Priority support, same-day replies</li>
-            <li>Year-end statements + tax filing</li>
-          </ul>
-          <button class="btn btn-outline plan-pick" data-plan="pro">Start with Pro</button>
-        </article>
-      </div>
-      <p class="note" style="margin-top:18px">Add-ons: payroll S$12 / employee / month (min. S$45) · extra transactions S$0.80 each · catch-up bookkeeping quoted after review. Audit, if your company requires one, is arranged through a registered public accountant partner and quoted separately.</p>
-    </div>
-  </section>
+<section class="alt" id="client-login"><div class="wrap login">
+  <div>
+    <div class="eyebrow">Client login</div>
+    <h2>After you pay, your company gets its own page.</h2>
+    <p>One login for everything about your company — no chasing emails.</p>
+    <ul><li>Company name &amp; package</li><li>Payment status</li><li>Information still to upload</li><li>Job progress &amp; deadlines</li></ul>
+  </div>
+  <div class="login-card">
+    <h3>Log in to your page</h3>
+    <p style="color:var(--muted)">Use the access code sent to you after payment.</p>
+    <label for="code">Access code</label>
+    <input id="code" type="text" placeholder="e.g. CTS-XXXXXX" autocomplete="off">
+    <button class="btn btn-gold" id="login-btn" style="width:100%">Open my company page</button>
+    <p class="note" style="text-align:left">Demo website — live login opens once online payment is connected.</p>
+  </div>
+</div></section>
 
-  <section class="alt" id="quote">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">Instant quote</div>
-        <h2>Answer 4 questions. See your price.</h2>
-        <p>No email needed to see the number.</p>
-      </div>
-      <div class="quote-grid">
-        <div class="card">
-          <div class="field">
-            <label for="q-tx">1. Transactions per month <span class="hint">(bank lines, invoices, receipts)</span></label>
-            <input type="range" id="q-tx" min="5" max="400" step="5" value="60">
-            <div>About <span class="range-val" id="q-tx-val">60</span> transactions / month</div>
-          </div>
-          <div class="field">
-            <label>2. Are you GST-registered?</label>
-            <div class="seg" id="q-gst">
-              <button data-val="no" aria-pressed="true">No</button>
-              <button data-val="yes" aria-pressed="false">Yes</button>
-            </div>
-          </div>
-          <div class="field">
-            <label for="q-staff">3. Staff on payroll</label>
-            <input type="range" id="q-staff" min="0" max="30" step="1" value="0">
-            <div><span class="range-val" id="q-staff-val">0</span> employees</div>
-          </div>
-          <div class="field" style="margin-bottom:0">
-            <label>4. How often do you want reports?</label>
-            <div class="seg" id="q-report">
-              <button data-val="quarterly" aria-pressed="false">Quarterly</button>
-              <button data-val="monthly" aria-pressed="true">Monthly</button>
-            </div>
-          </div>
-        </div>
-        <div class="result" aria-live="polite">
-          <div class="eyebrow" style="color:#ffe9b8">Your recommended plan</div>
-          <h3 id="r-plan" style="font-size:1.6rem;color:#fff">Growth</h3>
-          <div class="big"><span id="r-price">S$249</span><small style="font-size:1rem;font-weight:600;color:#f7e8c3">/month</small></div>
-          <div class="result-rows">
-            <div><span>Plan</span><span class="mono" id="r-base">S$249</span></div>
-            <div><span>Payroll add-on</span><span class="mono" id="r-payroll">S$0</span></div>
-            <div><span>Per year</span><span class="mono" id="r-year">S$2,988</span></div>
-          </div>
-          <p id="r-why">Monthly bookkeeping with GST filing and monthly reports.</p>
-          <button class="btn btn-primary" id="r-copy">Copy my quote summary</button>
-          <p class="note" style="color:#f0dcb0;margin:12px 0 0">Demo only — this copies a summary you can send us. No payment is taken on this page.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">How it works</div>
-        <h2>Set up once. Then it runs itself.</h2>
-        <p>Quote, payment, onboarding, reminders and reports are automated. You only upload documents and answer the occasional question — we handle the rest.</p>
-      </div>
-      <div class="steps">
-        <div class="step"><div class="num">1</div><h3>Quote &amp; pay online</h3><p>Answer 4 questions, see your fixed price, subscribe by card. Receipt and welcome email arrive automatically.</p></div>
-        <div class="step"><div class="num">2</div><h3>Onboard in minutes</h3><p>One online form for your company details and ID checks, then connect your bank feed or upload receipts from your phone.</p></div>
-        <div class="step"><div class="num">3</div><h3>We do the books</h3><p>Transactions recorded and reconciled under our brand. If anything is missing, you get one tidy request — not a stream of emails.</p></div>
-        <div class="step"><div class="num">4</div><h3>Reports &amp; filings, on time</h3><p>Monthly report in your inbox; GST, ECI, tax and year-end accounts filed with reminders before each deadline.</p></div>
-      </div>
-      <div style="height:36px"></div>
-      <h3 style="margin-bottom:16px">Deadlines we track for you</h3>
-      <div class="deadlines">
-        <div class="deadline"><b>GST F5 return</b><span>Due 1 month after each GST quarter ends.</span></div>
-        <div class="deadline"><b>ECI filing</b><span>Estimated Chargeable Income within 3 months of year-end (unless exempt).</span></div>
-        <div class="deadline"><b>Corporate tax</b><span>Form C-S / C-S Lite by 30 November each year.</span></div>
-        <div class="deadline"><b>ACRA annual return</b><span>Filed after your AGM / financial year-end window.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="client-login">
-    <div class="wrap two-col">
-      <div>
-        <div class="eyebrow">Client login</div>
-        <h2>Already paid? Your company page is here.</h2>
-        <p>After payment, each customer gets their own login page showing their company name, package, payment status, what information still needs to be uploaded, job progress and filing deadlines.</p>
-        <ul class="tight" style="margin-top:12px">
-          <li>See your company details and package</li>
-          <li>Upload NRIC/passport, address proof and receipts</li>
-          <li>Track registration / accounting progress</li>
-          <li>See upcoming ACRA, GST and tax deadlines</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Log in to your page</h3>
-        <p>Use the access code sent to you after payment.</p>
-        <div class="field"><label for="login-code">Access code</label><input id="login-code" type="text" placeholder="e.g. CTS-XXXXXX" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)"></div>
-        <button class="btn btn-primary" id="login-btn" style="width:100%;justify-content:center">Open my company page</button>
-        <p class="note" style="margin-top:12px">Demo website — live client login opens once online payment is connected. No code yet? Choose a package above first.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="alt">
-    <div class="wrap two-col">
-      <div>
-        <div class="eyebrow">Questions</div>
-        <h2>Before you ask</h2>
-        <details><summary>Can you register my company for me?</summary><p>Yes. Send your name choices and director details, and our ACRA-registered corporate service partner files the registration, appoints the company secretary and handles the first annual return. Local registration is S$600 for the first year including government fees; add accounting from S$1,250 for the first year.</p></details>
-        <details><summary>Who actually does my accounting?</summary><p>Everything you see — website, invoice, reports, reminders — is ClearLedger SG, and you deal with one point of contact: us. Behind the scenes, qualified accounting professionals and, for registration, an ACRA-registered corporate service provider do the specialist work under our brand and quality checks. We disclose this in our terms and privacy policy, and the registered provider's name appears in official ACRA records where the law requires it.</p></details>
-        <details><summary>What if my books are behind?</summary><p>Common. We review the backlog free and quote a one-time catch-up fee before starting, so there are no surprises.</p></details>
-        <details><summary>Do you do audit?</summary><p>Audit can only be performed by a registered public accountant. If your company needs one, we arrange it through a partner firm and quote it separately — your bookkeeping stays with us.</p></details>
-        <details><summary>Is my financial data safe?</summary><p>Documents are stored in access-controlled cloud accounting software, shared only with the team working on your file, under a written confidentiality and data-protection agreement.</p></details>
-        <details><summary>Can I cancel?</summary><p>Yes — monthly plans cancel with 30 days' notice. Your Xero/QuickBooks file and records remain yours.</p></details>
-      </div>
-      <div class="card">
-        <h3>Not sure which plan?</h3>
-        <p>Most small trading companies land on <b style="color:var(--ink)">Growth at S$249/month</b> — monthly books, GST filing and a monthly profit report, for less than a part-time bookkeeper's week.</p>
-        <p>Use the quote calculator above, copy your summary, and send it over. We'll confirm the exact price after a free look at your current books.</p>
-        <a class="btn btn-dark" href="#quote">Try the calculator</a>
-      </div>
-    </div>
-  </section>
+<section id="faq"><div class="wrap">
+  <div class="head"><div class="eyebrow">FAQ</div><h2>Before you ask</h2></div>
+  <div class="faq">
+    <details><summary>What do you need from me to register?</summary><p>2–3 company name choices, director and shareholder NRIC/passport and address, shareholding %, and your business activity. You upload everything on your client page.</p></details>
+    <details><summary>Who does the filing and accounting?</summary><p>You deal with us under one brand. Registration and secretary work is filed by an ACRA-registered corporate service partner, and accounting by qualified professionals, under our quality checks. This is disclosed in our terms; the registered provider appears in official ACRA records where required.</p></details>
+    <details><summary>What happens after I pay?</summary><p>You receive your login code, upload your information, and track progress and deadlines on your company page. We remind you if anything is missing.</p></details>
+    <details><summary>Can I cancel monthly accounting?</summary><p>Yes, with 30 days' notice. Your records remain yours.</p></details>
+  </div>
+</div></section>
 </main>
 
-<footer>
-  <div class="wrap">
-    ClearLedger SG is a demo brand for planning. Package and registration prices are drafts based on partner published list prices checked 27 Dec 2026 and must be confirmed by written quote before launch. Company registration and secretary services would be provided through an ACRA-registered corporate service provider partner. This page takes no payments and collects no data.
-  </div>
-</footer>
-
+<footer><div class="wrap">
+  ClearLedger SG is a demo brand for planning. Prices are drafts and confirmed by written quote before launch. This page takes no payments and collects no data yet.
+</div></footer>
 <div class="toast" id="toast" role="status"></div>
-
 <script>
 (function(){
-  var $=function(id){return document.getElementById(id)};
-  function money(n){return "S$"+Math.round(n).toLocaleString("en-SG")}
-  var toastTimer;
-  function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
-  function copyText(text,msg){
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(function(){toast(msg)},function(){toast("Copy failed — select and copy manually")});
-    }else{toast("Copy not available in this browser")}
-  }
-
-
-  /* segmented controls */
-  function seg(id){
-    var el=$(id),val=el.querySelector('[aria-pressed="true"]').dataset.val;
-    el.addEventListener("click",function(e){
-      var b=e.target.closest("button");if(!b)return;
-      el.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed","false")});
-      b.setAttribute("aria-pressed","true");val=b.dataset.val;updateQuote();
-    });
-    return function(){return val};
-  }
-  var getGst=seg("q-gst"),getReport=seg("q-report");
-  var quote={plan:"Growth",total:249,tx:60,gst:"no",staff:0};
-
-  function updateQuote(){
-    var tx=+$("q-tx").value, staff=+$("q-staff").value;
-    var gst=getGst()==="yes", monthly=getReport()==="monthly";
-    $("q-tx-val").textContent=tx;
-    $("q-staff-val").textContent=staff;
-    var plan,base,why;
-    if(tx<=30&&!gst&&!monthly){plan="Starter";base=129;why="Quarterly reports, year-end accounts and tax filing included."}
-    else if(tx<=100){plan="Growth";base=249;why="Monthly bookkeeping"+(gst?", GST F5 filing":"")+" and monthly reports."}
-    else if(tx<=300){plan="Pro";base=449;why="Higher volume, monthly management report, payroll for up to 5 staff included."}
-    else{plan="Pro Custom";base=649;why="Over 300 transactions — final price confirmed after a free review of your books."}
-    var includedStaff=(plan.indexOf("Pro")===0)?5:0;
-    var billable=Math.max(0,staff-includedStaff);
-    var payroll=billable>0?Math.max(45,billable*12):0;
-    var total=base+payroll;
-    quote={plan:plan,total:total,tx:tx,gst:gst?"yes":"no",staff:staff};
-    $("r-plan").textContent=plan;
-    $("r-price").textContent=money(total);
-    $("r-base").textContent=money(base);
-    $("r-payroll").textContent=money(payroll);
-    $("r-year").textContent=money(total*12);
-    $("r-why").textContent=why;
-  }
-  $("q-tx").addEventListener("input",updateQuote);
-  $("q-staff").addEventListener("input",updateQuote);
-  updateQuote();
-
-  $("r-copy").addEventListener("click",function(){
-    var text="Hi, I'd like the "+quote.plan+" plan ("+money(quote.total)+"/month).\n"+
-      "Transactions: ~"+quote.tx+"/month\nGST-registered: "+quote.gst+"\nStaff on payroll: "+quote.staff+"\n"+
-      "Please confirm my exact price after reviewing my books.";
-    copyText(text,"Quote summary copied — paste it into WhatsApp or email");
-  });
-
-  document.querySelectorAll(".plan-pick").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      var p=btn.dataset.plan;
-      if(p==="starter"){$("q-tx").value=20}
-      if(p==="growth"){$("q-tx").value=60}
-      if(p==="pro"){$("q-tx").value=180}
-      updateQuote();
-      document.getElementById("quote").scrollIntoView({behavior:"smooth"});
-      toast(p.charAt(0).toUpperCase()+p.slice(1)+" selected — adjust the answers to match your business");
+  var toast=document.getElementById('toast'),timer;
+  function show(msg){toast.textContent=msg;toast.classList.add('show');clearTimeout(timer);timer=setTimeout(function(){toast.classList.remove('show')},3200)}
+  document.querySelectorAll('.tabs button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.tabs button').forEach(function(b){b.setAttribute('aria-pressed','false')});
+      btn.setAttribute('aria-pressed','true');
+      document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.dataset.panel!==btn.dataset.tab});
     });
   });
-
-  document.querySelectorAll(".reg-pick").forEach(function(btn){
-    btn.addEventListener("click",function(){
-      var text="Hi, I'd like help registering my company: "+btn.dataset.reg+".\n"+
-        "Company name choices: \nDirector(s) & shareholder(s): \nBusiness activity: \n"+
-        "Please confirm the exact price and what documents you need from me.";
-      copyText(text,"Registration enquiry copied — fill in your details and send it over");
-    });
+  document.querySelectorAll('.pick').forEach(function(btn){
+    btn.addEventListener('click',function(){show(btn.dataset.pick+' — online payment opens at launch. Your login page is created after payment.')});
   });
-
-  var loginBtn=$("login-btn");
-  if(loginBtn){loginBtn.addEventListener("click",function(){toast("Demo only — your login code is sent after payment when online payment goes live")})}
+  document.getElementById('login-btn').addEventListener('click',function(){
+    show('Demo only — your access code is sent after payment when online payment goes live.');
+  });
 })();
 </script>
 </body>
