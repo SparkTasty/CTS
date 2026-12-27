@@ -44,18 +44,17 @@ label{color:#0284c7;font-size:13px;font-weight:600}
 <div style="padding:16px 22px"><button class="btn" onclick="saveAll()">Save company info</button></div></section>
 
 <section class="card" id="members"><h2>👥 Directors &amp; Shareholders</h2>
-<div style="padding:18px 22px"><p class="note">Need to add or resign someone? Tap Make Request below.</p>
-<label>Director name</label><input id="director">
-<label>Shareholder name</label><input id="shareholder">
-<button class="btn" onclick="saveAll()">Save members</button></div></section>
+<div style="padding:18px 22px"><p class="note">Choose how many, then fill in everyone. Need to add or resign someone later? Tap Make Request below.</p>
+<label>How many directors?</label><select id="dirCount" onchange="renderPeople()"></select>
+<div id="directors"></div>
+<label>How many shareholders?</label><select id="shrCount" onchange="renderPeople()"></select>
+<div id="shareholders"></div>
+<button class="btn" onclick="savePeople()">Save members</button></div></section>
 
-<section class="card" id="contact"><h2>👤 Contact Person</h2>
-<div style="padding:18px 22px">
-<label>Name</label><input id="cname">
-<label>Email</label><input id="cemail" type="email">
-<label>Contact No. (+65)</label><input id="cphone">
-<div class="row" style="padding:14px 0">✉️ Sign-in method <span>Email</span></div>
-<div class="grid2"><button class="btn light" onclick="scrollTo({top:0,behavior:'smooth'})">Back</button><button class="btn" onclick="saveAll()">Update</button></div></div></section>
+<section class="card" id="contact"><h2>👤 Contact Details</h2>
+<div style="padding:18px 22px"><p class="note">Fill in contact number and email for every director and shareholder.</p>
+<div id="contactPeople"></div>
+<div class="grid2"><button class="btn light" onclick="scrollTo({top:0,behavior:'smooth'})">Back</button><button class="btn" onclick="savePeople()">Update</button></div></div></section>
 
 <section class="card" id="documents"><h2>📄 My Documents</h2>
 <div style="padding:18px 22px">
@@ -90,10 +89,10 @@ function payAddress(){store.address='Need an address — S$80, payment pending';
 function addrToggle(){const need=$('addrChoice').value=='need';$('f_address').style.display=need?'none':'block';$('addrNote').style.display=need?'block':'none';if(need)$('f_address').value='Need an address — CTS to provide';}
 const docTypes=[['Company Constitution','us'],['Business Profile','us'],['ACRA Filing Receipt','us'],['Notice of RORC','us'],['Annual Return','us'],['Financial Statements & Tax','us'],['Director NRIC / Passport','client'],['Proof of Address','client'],['Bank Statement','client'],['Receipts & Invoices','client'],['Contracts & Agreements','client'],['Payroll / CPF Records','client']];
 let store=JSON.parse(localStorage.getItem('ctsDashboard')||'{}');
-function load(){fields.forEach(([k])=>$('f_'+k).value=store[k]||'');['director','shareholder','cname','cemail','cphone'].forEach(k=>$(k).value=store[k]||'');
+function load(){fields.forEach(([k])=>$('f_'+k).value=store[k]||'');
 $('companyTitle').textContent=store.company||'Your Company Pte. Ltd.';$('emailLabel').textContent=store.cemail||'client@email.com';
 ['fye','agm','ar'].forEach(k=>{$(k).value=store[k]||'';$(k+'Label').textContent=store[k]?new Date(store[k]+'T00:00').toLocaleDateString('en-GB'):'To be confirmed'});$('updated').textContent=store.updated?'Last updated: '+store.updated:'';renderDocs();}
-function saveAll(){fields.forEach(([k])=>store[k]=$('f_'+k).value);['director','shareholder','cname','cemail','cphone'].forEach(k=>store[k]=$(k).value);
+function saveAll(){fields.forEach(([k])=>store[k]=$('f_'+k).value);
 store.updated=new Date().toLocaleDateString('en-GB');localStorage.setItem('ctsDashboard',JSON.stringify(store));load();if((store.address||'').startsWith('Need an address')){$('addrChoice').value='need';addrToggle();}alert('Saved ✓');}
 function renderDocs(){const q=($('search').value||'').toLowerCase();store.docs=store.docs||{};
 $('docList').innerHTML=docTypes.filter(([d])=>d.toLowerCase().includes(q)).map(([d,who])=>{const f=store.docs[d];return `<div class="doc"><b>📄 ${d}</b><small style="color:${who=='us'?'#0284c7':'#0284c7'};font-weight:700">${who=='us'?'Updated by us':'Please upload'}</small><br><small>${f?('<span class="ok">Uploaded ✓</span> '+f.name+' · '+f.date):'<span class="missing">Not uploaded yet</span>'}</small>
@@ -120,4 +119,29 @@ ${a.report?`<button class="btn ghost" onclick="downloadAcct('${k}')">⬇ Monthly
 function uploadAcct(k,type,input){const file=input.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{store.acct=store.acct||{};store.acct[k]=store.acct[k]||{};store.acct[k][type]={name:file.name,data:r.result};try{localStorage.setItem('ctsDashboard',JSON.stringify(store))}catch(e){alert('File too big for demo storage.')}renderAcct();};r.readAsDataURL(file);}
 function downloadAcct(k){const f=store.acct[k].report;const a=document.createElement('a');a.href=f.data;a.download=f.name;a.click();}
 renderAcct();
+// Directors & shareholders 1-100
+function countOptions(sel,val){sel.innerHTML=Array.from({length:100},(_,i)=>`<option ${i+1==val?'selected':''}>${i+1}</option>`).join('');}
+function personFields(kind,i,p){return `<div style="background:#f0f9ff;border-radius:12px;padding:14px;margin:10px 0"><b>${kind} ${i+1}</b>
+<label>Full name</label><input id="${kind}${i}_name" value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="As in NRIC / passport" oninput="renderContacts()">
+<label>NRIC / Passport No.</label><input id="${kind}${i}_id" value="${(p.id||'').replace(/"/g,'&quot;')}">
+<label>Share % (shareholders only)</label><input id="${kind}${i}_share" value="${p.share||''}" ${kind=='Director'?'disabled placeholder="—"':''}></div>`;}
+function collectPeople(){const grab=(kind,n)=>Array.from({length:n},(_,i)=>({name:($(kind+i+'_name')||{}).value||'',id:($(kind+i+'_id')||{}).value||'',share:($(kind+i+'_share')||{}).value||'',phone:($(kind+i+'_phone')||{}).value||'',email:($(kind+i+'_email')||{}).value||''}));
+return{directors:grab('Director',+$('dirCount').value),shareholders:grab('Shareholder',+$('shrCount').value)};}
+function renderPeople(){const cur=store.people||{directors:[{}],shareholders:[{}]};
+const keep=collectPeopleSafe();const dirs=keep?keep.directors:cur.directors,shrs=keep?keep.shareholders:cur.shareholders;
+$('directors').innerHTML=Array.from({length:+$('dirCount').value},(_,i)=>personFields('Director',i,dirs[i]||{})).join('');
+$('shareholders').innerHTML=Array.from({length:+$('shrCount').value},(_,i)=>personFields('Shareholder',i,shrs[i]||{})).join('');
+renderContacts(dirs,shrs);}
+function collectPeopleSafe(){try{if(!$('Director0_name'))return null;return collectPeople();}catch(e){return null}}
+function renderContacts(dirs,shrs){const cur=collectPeopleSafe();dirs=dirs||(cur?cur.directors:(store.people||{}).directors||[{}]);shrs=shrs||(cur?cur.shareholders:(store.people||{}).shareholders||[{}]);
+const block=(kind,list)=>list.map((p,i)=>`<div style="background:#f0f9ff;border-radius:12px;padding:14px;margin:10px 0"><b>${kind} ${i+1}${p.name?' — '+p.name:''}</b>
+<label>Contact No. (+65)</label><input id="${kind}${i}_phone" value="${p.phone||''}" placeholder="9123 4567">
+<label>Email</label><input id="${kind}${i}_email" type="email" value="${p.email||''}" placeholder="name@email.com"></div>`).join('');
+$('contactPeople').innerHTML=block('Director',dirs)+block('Shareholder',shrs);}
+function savePeople(){const people=collectPeople();
+const missing=[];people.directors.concat(people.shareholders).forEach((p,i)=>{if(!p.name||!p.phone||!p.email)missing.push(i+1)});
+store.people=people;store.cname=people.directors[0]?.name||'';store.cemail=people.directors[0]?.email||'';store.cphone=people.directors[0]?.phone||'';
+localStorage.setItem('ctsDashboard',JSON.stringify(store));loadPeople();alert(missing.length?'Saved, but some people still missing name / contact / email. Please fill everyone up.':'Saved ✓ Everyone filled in.');}
+function loadPeople(){const cur=store.people||{directors:[{}],shareholders:[{}]};countOptions($('dirCount'),cur.directors.length||1);countOptions($('shrCount'),cur.shareholders.length||1);renderPeople();}
+loadPeople();
 </script></body></html>
