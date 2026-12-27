@@ -19,3 +19,18 @@ insert into storage.buckets(id,name,public) values('documents','documents',false
 drop policy if exists p_storage_read on storage.objects;create policy p_storage_read on storage.objects for select using(bucket_id='documents' and (is_staff() or is_member((split_part(name,'/',2))::uuid)));
 drop policy if exists p_storage_insert on storage.objects;create policy p_storage_insert on storage.objects for insert with check(bucket_id='documents' and (is_staff() or is_member((split_part(name,'/',2))::uuid)));
 drop policy if exists p_storage_update on storage.objects;create policy p_storage_update on storage.objects for update using(bucket_id='documents' and (is_staff() or is_member((split_part(name,'/',2))::uuid)));
+create table if not exists products(id uuid primary key default gen_random_uuid(),name text not null,description text,price numeric not null,billing text default 'one-time',category text,active boolean default true,sort int default 0,created_at timestamptz default now());
+create table if not exists orders(id uuid primary key default gen_random_uuid(),company_id uuid references companies(id),product_id uuid references products(id),customer_email text,amount numeric,status text default 'unpaid',created_at timestamptz default now());
+alter table products enable row level security;alter table orders enable row level security;
+drop policy if exists p_products_read on products;create policy p_products_read on products for select using(active=true or is_staff());
+drop policy if exists p_products_write on products;create policy p_products_write on products for all using(is_master()) with check(is_master());
+drop policy if exists p_orders on orders;create policy p_orders on orders for all using(is_staff() or customer_email=(auth.jwt()->>'email')) with check(true);
+insert into products(name,description,price,billing,category,sort) select * from (values
+('Registration','Register your company',600,'one-time','Incorporation',1),
+('Incorporation Essentials','Company setup pack',990,'one-time','Incorporation',2),
+('Compliance Plus','Secretary + address + AGM',1990,'yearly','Compliance',3),
+('Global Founder','Foreign founder setup',2990,'one-time','Incorporation',4),
+('Accounting Starter','Monthly accounting',129,'monthly','Accounting',5),
+('Accounting Growth','Monthly accounting',249,'monthly','Accounting',6),
+('Accounting Pro','Monthly accounting',449,'monthly','Accounting',7),
+('Registered Address','Use our address',80,'add-on','Compliance',8)) v where not exists(select 1 from products);

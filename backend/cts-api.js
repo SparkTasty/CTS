@@ -21,3 +21,6 @@ window.CTS_API={
  async myCompanies(){const{data,error}=await this.client().from('companies').select('*').order('created_at');if(error)throw error;return data;},
  async adminClients(){const{data,error}=await this.client().from('companies').select('*').order('created_at',{ascending:false});if(error)throw error;return data;}
 };
+CTS_API.listProducts=async function(){const{data,error}=await this.client().from('products').select('*').eq('active',true).order('sort');if(error)throw error;return data};
+CTS_API.addProduct=async function(p){const{data,error}=await this.client().from('products').insert(p).select().single();if(error)throw error;return data};
+CTS_API.buyProduct=async function(product,email,companyId){const{data,error}=await this.client().from('orders').insert({product_id:product.id,customer_email:email,company_id:companyId||null,amount:product.price,status:'unpaid'}).select().single();if(error)throw error;return data};
