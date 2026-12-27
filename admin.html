@@ -16,11 +16,26 @@ input,select{width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.stat{background:#fff;border:1px solid #dbeafe;border-radius:16px;padding:18px}.stat b{font-size:28px;color:#2563eb}
 .note{color:#64748b;font-size:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+</style><style id="erp">
+body{display:block}header{padding-left:20px}
+#sidebar{position:fixed;left:0;top:76px;bottom:0;width:190px;background:#0f2a4a;color:#dbeafe;padding:18px 12px;z-index:4}
+#sidebar button{display:block;width:100%;text-align:left;background:none;border:0;color:#dbeafe;padding:13px 14px;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer}
+#sidebar button.on,#sidebar button:hover{background:linear-gradient(135deg,#38bdf8,#2563eb);color:#fff}
+main{margin-left:190px;max-width:1100px}
+@media(max-width:700px){#sidebar{top:auto;bottom:0;left:0;right:0;width:auto;display:flex;overflow-x:auto;padding:8px}#sidebar button{white-space:nowrap;width:auto}main{margin-left:0;padding-bottom:90px}}
+.bar{height:12px;background:#dbeafe;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#2563eb)}
 </style></head><body>
 <header><div class="logo">CTS</div><div><b>Admin</b><div class="note">Owner side only</div></div>
 <select id="role" style="margin-left:auto;width:auto" onchange="setRole(this.value)"><option>Master</option><option>Staff</option><option>Partner</option></select></header>
 <div style="max-width:900px;margin:auto;padding:14px 16px 0"><p class="note" id="roleNote"></p></div>
-<main>
+<nav id="sidebar">
+<button class="on" onclick="showSec('dash',this)">📊 Dashboard</button>
+<button onclick="showSec('clientsSec',this)">👥 Clients CRM</button>
+<button onclick="showSec('invoicesSec',this)">🧾 Invoices</button>
+<button onclick="showSec('tasksSec',this)">✅ Tasks & Deadlines</button>
+<button onclick="showSec('reportsSec',this)">📈 Reports</button></nav>
+<main><div id="dash"><section class="card"><h2>📊 Business overview</h2><div class="pad" id="overview"></div></section></div>
+<div id="clientsSec">
 <div class="stats" id="stats"></div>
 <section class="card"><h2>➕ Add client</h2><div class="pad">
 <label>Company name</label><input id="newCompany" placeholder="ABC Pte. Ltd.">
@@ -30,6 +45,13 @@ input,select{width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px
 <p><button class="btn" onclick="addClient()">Add client</button></p></div></section>
 <section class="card"><h2>👥 Clients — paid / not paid / missing</h2><div class="pad" id="clients"></div></section>
 <section class="card" id="detailCard" style="display:none"><h2 id="detailTitle">Client</h2><div class="pad" id="detail"></div></section>
+</div>
+<div id="invoicesSec" style="display:none"><section class="card"><h2>🧾 Invoices</h2><div class="pad" id="invoiceList"></div></section></div>
+<div id="tasksSec" style="display:none"><section class="card"><h2>✅ Tasks & Deadlines</h2><div class="pad">
+<label>New task</label><input id="taskText" placeholder="e.g. File annual return for ABC">
+<label>Due date</label><input type="date" id="taskDate"><p><button class="btn" onclick="addTask()">Add task</button></p>
+<div id="taskList"></div></div></section></div>
+<div id="reportsSec" style="display:none"><section class="card"><h2>📈 Reports</h2><div class="pad" id="reportBox"></div></section></div>
 <p class="note">Demo admin: data saves in this browser. Real version connects database so client uploads appear here automatically.</p>
 </main><script>
 const $=id=>document.getElementById(id);
@@ -61,6 +83,7 @@ function renderDetail(){const c=db.clients[current];$('detailCard').style.displa
  <label>Annual Return due</label><input type="date" value="${c.ar||''}" onchange="upd('ar',this.value)">
  <label>Registered address</label><input value="${c.address||''}" placeholder="Address we provide / client address" onchange="upd('address',this.value)">
 
+ <label>CRM stage</label><select onchange="upd('stage',this.value)">${['Lead','Waiting documents','In progress','Waiting payment','Done'].map(x=>`<option ${(c.stage||'Lead')==x?'selected':''}>${x}</option>`).join('')}</select>
  <h3>Edit everything</h3>
  <label>Company name</label><input value="${c.company||''}" onchange="upd('company',this.value)">
  <label>Client name</label><input value="${c.name||''}" onchange="upd('name',this.value)">
@@ -113,4 +136,30 @@ const all=JSON.parse(localStorage.getItem('ctsChangeRequests')||'[]');all.push({
 save();applyRole();alert('Sent to client portal. Client must pay S$'+fee+' before we proceed.');}
 function markChangePaid(i){if(role!='Master')return alert('Only Master.');db.clients[current].changes[i].status='Paid - proceed';save();applyRole();}
 applyRole();
+// ERP / CRM
+function showSec(id,btn){['dash','clientsSec','invoicesSec','tasksSec','reportsSec'].forEach(s=>$(s).style.display=s==id?'block':'none');
+document.querySelectorAll('#sidebar button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderERP();}
+function priceOf(pkg){const m=(pkg||'').match(/S\$([0-9,]+)/);return m?+m[1].replace(/,/g,''):0;}
+function renderERP(){
+ const total=db.clients.reduce((n,c)=>n+priceOf(c.package),0);
+ const paidAmt=db.clients.filter(c=>c.paid=='Paid').reduce((n,c)=>n+priceOf(c.package),0);
+ const stages=['Lead','Waiting documents','In progress','Waiting payment','Done'];
+ $('overview').innerHTML=`<div class="stats">
+ <div class="stat"><b>S$${total.toLocaleString()}</b><div>Total sales value</div></div>
+ <div class="stat"><b>S$${paidAmt.toLocaleString()}</b><div>Collected</div></div>
+ <div class="stat"><b>S$${(total-paidAmt).toLocaleString()}</b><div>Outstanding</div></div>
+ <div class="stat"><b>${db.clients.length}</b><div>Clients</div></div></div>
+ <h3>CRM pipeline</h3>${stages.map(s=>{const n=db.clients.filter(c=>(c.stage||'Lead')==s).length;
+ return `<div class="row"><span>${s}</span><b>${n}</b></div><div class="bar"><i style="width:${db.clients.length?n/db.clients.length*100:0}%"></i></div>`}).join('')}`;
+ $('invoiceList').innerHTML=db.clients.length?db.clients.map((c,i)=>`<div class="row"><span><b>INV-${1001+i}</b> · ${c.company}<br><span class="note">${c.package}</span></span>
+ <span><b>S$${priceOf(c.package).toLocaleString()}</b> <span class="badge ${c.paid=='Paid'?'paid':'unpaid'}">${c.paid}</span></span></div>`).join(''):'<p class="note">No invoices yet.</p>';
+ db.tasks=db.tasks||[];
+ $('taskList').innerHTML=db.tasks.length?db.tasks.map((x,i)=>`<div class="row"><span>${x.done?'✅':'⬜'} ${x.text}<br><span class="note">Due ${x.date||'-'}</span></span>
+ <button class="btn light" onclick="db.tasks[${i}].done=!db.tasks[${i}].done;save();renderERP()">${x.done?'Undo':'Done'}</button></div>`).join(''):'<p class="note">No tasks yet.</p>';
+ const byPkg={};db.clients.forEach(c=>byPkg[c.package]=(byPkg[c.package]||0)+1);
+ $('reportBox').innerHTML='<h3>Clients by package</h3>'+(Object.keys(byPkg).length?Object.entries(byPkg).map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div><div class="bar"><i style="width:${v/db.clients.length*100}%"></i></div>`).join(''):'<p class="note">No data yet.</p>')
+ +`<h3>Money</h3><div class="row"><span>Collected</span><b>S$${paidAmt.toLocaleString()}</b></div><div class="row"><span>Outstanding</span><b>S$${(total-paidAmt).toLocaleString()}</b></div>`;
+}
+function addTask(){if(!$('taskText').value.trim())return;db.tasks=db.tasks||[];db.tasks.push({text:$('taskText').value,due:$('taskDate').value,date:$('taskDate').value,done:false});$('taskText').value='';save();renderERP();}
+const _render=render;render=function(){_render();renderERP();};renderERP();
 </script></body></html>
