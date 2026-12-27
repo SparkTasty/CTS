@@ -42,3 +42,6 @@ create table if not exists admin_presence(user_id uuid primary key,email text,ro
 alter table admin_activity enable row level security;alter table admin_presence enable row level security;
 drop policy if exists p_activity on admin_activity;create policy p_activity on admin_activity for all using(is_master() or user_id=auth.uid()) with check(auth.role()='authenticated');
 drop policy if exists p_presence on admin_presence;create policy p_presence on admin_presence for all using(is_master() or user_id=auth.uid()) with check(user_id=auth.uid());
+create table if not exists notifications(id uuid primary key default gen_random_uuid(),email text,role text,type text,title text,detail text,link text,is_read boolean default false,created_at timestamptz default now());
+alter table notifications enable row level security;
+drop policy if exists p_notifications on notifications;create policy p_notifications on notifications for all using(is_staff() or email=(auth.jwt()->>'email')) with check(true);
