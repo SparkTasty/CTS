@@ -33,11 +33,11 @@ label{color:#0284c7;font-size:13px;font-weight:600}
 <button class="bigbtn" onclick="go('documents')">📄 View Documents</button>
 <button class="bigbtn" onclick="go('accounting')">🧾 Accounting</button>
 
-<section class="card"><h2>🔔 Reminder for AGM &amp; FYE</h2>
-<div class="row">Financial Year End <span><input type="date" id="fye" style="width:auto;margin:0"></span></div>
-<div class="row">AGM <span><input type="date" id="agm" style="width:auto;margin:0"></span></div>
-<div class="row">Annual Return Due <span><input type="date" id="ar" style="width:auto;margin:0"></span></div>
-<div style="padding:16px 22px"><button class="btn" onclick="saveAll()">Save dates</button></div></section>
+<section class="card"><h2>🔔 Reminder for AGM &amp; FYE</h2><div style="padding:0 22px 6px"><small style="color:#0284c7;font-weight:700">Updated by us — we track these dates for you</small></div>
+<div class="row">Financial Year End <span id="fyeLabel">To be confirmed</span><input type="date" id="fye" hidden></div>
+<div class="row">AGM <span id="agmLabel">To be confirmed</span><input type="date" id="agm" hidden></div>
+<div class="row">Annual Return Due <span id="arLabel">To be confirmed</span><input type="date" id="ar" hidden></div>
+</section>
 
 <section class="card"><div class="head"><h2>ⓘ Company Information</h2><small class="note" id="updated"></small></div>
 <div id="companyFields"></div>
@@ -78,10 +78,10 @@ const fields=[['company','Company Name'],['uen','UEN'],['ssic1','Primary SSIC'],
 $('companyFields').innerHTML=fields.map(([k,l])=>`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>${l}</label><input id="f_${k}" placeholder="Not added yet — tap to fill in"></div>`).join('');
 const docTypes=[['Company Constitution','us'],['Business Profile','us'],['ACRA Filing Receipt','us'],['Notice of RORC','us'],['Annual Return','us'],['Financial Statements & Tax','us'],['Director NRIC / Passport','client'],['Proof of Address','client'],['Bank Statement','client'],['Receipts & Invoices','client'],['Contracts & Agreements','client'],['Payroll / CPF Records','client']];
 let store=JSON.parse(localStorage.getItem('ctsDashboard')||'{}');
-function load(){fields.forEach(([k])=>$('f_'+k).value=store[k]||'');['fye','agm','ar','director','shareholder','cname','cemail','cphone'].forEach(k=>$(k).value=store[k]||'');
+function load(){fields.forEach(([k])=>$('f_'+k).value=store[k]||'');['director','shareholder','cname','cemail','cphone'].forEach(k=>$(k).value=store[k]||'');
 $('companyTitle').textContent=store.company||'Your Company Pte. Ltd.';$('emailLabel').textContent=store.cemail||'client@email.com';
-$('updated').textContent=store.updated?'Last updated: '+store.updated:'';renderDocs();}
-function saveAll(){fields.forEach(([k])=>store[k]=$('f_'+k).value);['fye','agm','ar','director','shareholder','cname','cemail','cphone'].forEach(k=>store[k]=$(k).value);
+['fye','agm','ar'].forEach(k=>{$(k).value=store[k]||'';$(k+'Label').textContent=store[k]?new Date(store[k]+'T00:00').toLocaleDateString('en-GB'):'To be confirmed'});$('updated').textContent=store.updated?'Last updated: '+store.updated:'';renderDocs();}
+function saveAll(){fields.forEach(([k])=>store[k]=$('f_'+k).value);['director','shareholder','cname','cemail','cphone'].forEach(k=>store[k]=$(k).value);
 store.updated=new Date().toLocaleDateString('en-GB');localStorage.setItem('ctsDashboard',JSON.stringify(store));load();alert('Saved ✓');}
 function renderDocs(){const q=($('search').value||'').toLowerCase();store.docs=store.docs||{};
 $('docList').innerHTML=docTypes.filter(([d])=>d.toLowerCase().includes(q)).map(([d,who])=>{const f=store.docs[d];return `<div class="doc"><b>📄 ${d}</b><small style="color:${who=='us'?'#0284c7':'#0284c7'};font-weight:700">${who=='us'?'Updated by us':'Please upload'}</small><br><small>${f?('<span class="ok">Uploaded ✓</span> '+f.name+' · '+f.date):'<span class="missing">Not uploaded yet</span>'}</small>
