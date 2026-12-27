@@ -169,7 +169,7 @@ img,svg{max-width:100%}
   <div class="steps">
     <div class="step"><div class="num">1</div><h3>Choose &amp; pay</h3><p>Pick a package. Price shown upfront.</p></div>
     <div class="step"><div class="num">2</div><h3>Upload documents</h3><p>Upload NRIC/passport and details.</p></div>
-    <div class="step"><div class="num">3</div><h3>We do the work</h3><p>We file with ACRA and IRAS. Track progress on your page.</p></div>
+    <div class="step"><div class="num">3</div><h3>We do the work</h3><p>We file with ACRA and IRAS. We update you.</p></div>
   </div>
 </div></section>
 
@@ -233,9 +233,9 @@ img,svg{max-width:100%}
 <section id="faq"><div class="wrap">
   <div class="head"><div class="eyebrow">FAQ</div><h2>Questions</h2></div>
   <div class="faq">
-    <details><summary>What do you need from me to register?</summary><p>Company name choices, NRIC/passport, address and shareholding. Upload on your page.</p></details>
+    <details><summary>What do you need from me to register?</summary><p>Company name choices, NRIC/passport, address and shareholding. We send you the upload link.</p></details>
     <details><summary>Who does the filing and accounting?</summary><p>You deal with us. Filing is done by an ACRA-registered partner; accounting by qualified professionals.</p></details>
-    <details><summary>What happens after I pay?</summary><p>You get a login code. Upload documents. Track progress and deadlines.</p></details>
+    <details><summary>What happens after I pay?</summary><p>We contact you. Upload documents. We update you.</p></details>
     <details><summary>Can I cancel monthly accounting?</summary><p>Yes. 30 days' notice.</p></details>
   </div>
 </div></section>
@@ -275,7 +275,7 @@ img,svg{max-width:100%}
     });
   });
   document.querySelectorAll('.pick').forEach(function(btn){
-    btn.addEventListener('click',function(){show(btn.dataset.pick+' — online payment opens at launch. Your login page is created after payment.')});
+    btn.addEventListener('click',function(){show(btn.dataset.pick+' — online payment opens at launch.')});
   });
 
   var drawer=document.getElementById('drawer');
@@ -284,9 +284,6 @@ img,svg{max-width:100%}
   document.querySelectorAll('[data-open-menu]').forEach(function(b){b.addEventListener('click',openDrawer)});
   drawer.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeDrawer)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
-  document.getElementById('login-btn').addEventListener('click',function(){
-    show('Demo only — your access code is sent after payment when online payment goes live.');
-  });
 })();
 </script>
 </body>
