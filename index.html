@@ -172,10 +172,11 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
   <div class="wrap topbar-in">
     <div class="brand"><span class="brand-mark">§</span><span>ClearLedger SG<small>Registration + accounting, handled</small></span></div>
     <span class="demo-pill">Demo — draft prices, not a live offer</span>
-    <div class="view-toggle" role="group" aria-label="Choose view">
-      <button id="tab-customer" aria-pressed="true">Customer site</button>
-      <button id="tab-owner" aria-pressed="false">Owner numbers</button>
-    </div>
+    <nav style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <a class="btn btn-ghost" style="padding:9px 16px;min-height:42px" href="#what-we-do">What we do</a>
+      <a class="btn btn-ghost" style="padding:9px 16px;min-height:42px" href="#packages">Packages</a>
+      <a class="btn btn-primary" style="padding:9px 16px;min-height:42px" href="#client-login">Client login</a>
+    </nav>
   </div>
 </header>
 
@@ -189,7 +190,7 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
         <p class="lead">Starting a company, or already running one? Everything happens under one name — ClearLedger SG. We register your Pte Ltd, then handle bookkeeping, GST, year-end accounts and tax filing for a fixed monthly fee, with reminders before every deadline. One brand, one contact, one invoice.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="#quote">Get my instant price →</a>
-          <a class="btn btn-ghost" href="#register">Register my company</a>
+          <a class="btn btn-ghost" href="#packages">Register my company</a>
         </div>
         <div class="hero-points"><span>Company registration from S$600</span><span>One brand, one contact</span><span>No hiring a bookkeeper</span><span>Fixed fee, no surprises</span><span>Cancel with 30 days' notice</span></div>
       </div>
@@ -213,7 +214,23 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
     </div>
   </div>
 
-  <section class="alt" id="register">
+  <section id="what-we-do">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">What we do</div>
+        <h2>Register, comply and account — under one name.</h2>
+        <p>Choose a package, pay online, then log in to your own page. We handle the filings and deadlines; you upload documents and track progress.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>Company registration</h3><p>Name check, ACRA registration, constitution and share certificates for local and foreign founders.</p></div>
+        <div class="step"><div class="num">2</div><h3>Secretary &amp; compliance</h3><p>Company secretary, registered address, AGM, annual return, resolutions and deadline reminders.</p></div>
+        <div class="step"><div class="num">3</div><h3>Accounting &amp; tax</h3><p>Bookkeeping, GST, year-end financial statements and corporate tax filing for a fixed fee.</p></div>
+        <div class="step"><div class="num">4</div><h3>Your client page</h3><p>After payment you get your own login: company name, package, payment status, documents needed, progress and deadlines.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="packages">
     <div class="wrap">
       <div class="sec-head">
         <div class="eyebrow">Company registration</div>
@@ -474,6 +491,29 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
     </div>
   </section>
 
+  <section id="client-login">
+    <div class="wrap two-col">
+      <div>
+        <div class="eyebrow">Client login</div>
+        <h2>Already paid? Your company page is here.</h2>
+        <p>After payment, each customer gets their own login page showing their company name, package, payment status, what information still needs to be uploaded, job progress and filing deadlines.</p>
+        <ul class="tight" style="margin-top:12px">
+          <li>See your company details and package</li>
+          <li>Upload NRIC/passport, address proof and receipts</li>
+          <li>Track registration / accounting progress</li>
+          <li>See upcoming ACRA, GST and tax deadlines</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Log in to your page</h3>
+        <p>Use the access code sent to you after payment.</p>
+        <div class="field"><label for="login-code">Access code</label><input id="login-code" type="text" placeholder="e.g. CTS-XXXXXX" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--ink)"></div>
+        <button class="btn btn-primary" id="login-btn" style="width:100%;justify-content:center">Open my company page</button>
+        <p class="note" style="margin-top:12px">Demo website — live client login opens once online payment is connected. No code yet? Choose a package above first.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="alt">
     <div class="wrap two-col">
       <div>
@@ -491,233 +531,6 @@ footer{padding:36px 0 56px;border-top:1px solid var(--line);font-size:.9rem;colo
         <p>Most small trading companies land on <b style="color:var(--ink)">Growth at S$249/month</b> — monthly books, GST filing and a monthly profit report, for less than a part-time bookkeeper's week.</p>
         <p>Use the quote calculator above, copy your summary, and send it over. We'll confirm the exact price after a free look at your current books.</p>
         <a class="btn btn-dark" href="#quote">Try the calculator</a>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- ============ OWNER VIEW ============ -->
-<main id="view-owner" hidden>
-  <section style="padding-top:44px">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="eyebrow">Owner view — not for customers</div>
-        <h2>Fully automated: yes — with one honest caveat.</h2>
-        <p>Customer sees only your logo; a partner team does registration, secretary and accounting behind you; software runs quote → payment → onboarding → reminders → reports. You handle sales and exceptions only. Published prices checked 27 Dec 2026 — the real gap is confirmed only by a written wholesale quote.</p>
-      </div>
-
-      <div class="callout" style="margin-bottom:26px">
-        <p><b>The model in one line:</b> customer buys registration + accounting from <b>your</b> website and pays <b>you</b> → system onboards them automatically → partner team files and does the books for your clients → you pay the partner wholesale and keep the gap. Sleek affiliate (S$300/client) becomes only a fallback for clients you don't want — it is no longer the main model, because there the customer sees Sleek, not you.</p>
-      </div>
-
-      
-      <h3 style="margin-bottom:14px">1 · The automation blueprint — who does what</h3>
-      <div class="table-wrap" style="margin-bottom:14px">
-        <table>
-          <thead><tr><th>Step</th><th>Customer sees (your logo)</th><th>Automated by system</th><th>Partner behind the scenes</th><th>You</th></tr></thead>
-          <tbody>
-            <tr><td><b>1. Quote</b></td><td>Instant price on your website</td><td>4-question calculator, plan recommendation</td><td>—</td><td>Nothing</td></tr>
-            <tr><td><b>2. Payment</b></td><td>Card checkout + receipt from your brand</td><td>Stripe subscription, invoice, failed-payment retries &amp; reminders</td><td>—</td><td>Nothing, unless payment keeps failing</td></tr>
-            <tr><td><b>3. Onboarding</b></td><td>One online form, e-sign engagement letter</td><td>Welcome email/WhatsApp, document checklist, CRM pipeline created</td><td>KYC/ID checks, ACRA filing, secretary appointment</td><td>Nothing for standard cases</td></tr>
-            <tr><td><b>4. Monthly documents</b></td><td>Upload link + gentle reminders</td><td>Bank feed sync (Xero/QuickBooks), missing-document nudges</td><td>Bookkeeping, reconciliation, queries list</td><td>Nothing</td></tr>
-            <tr><td><b>5. Reports &amp; filings</b></td><td>Branded monthly report; “filed ✓” notifications</td><td>Deadline tracker per client, report delivery, filing confirmations</td><td>GST F5, ECI, Form C-S, financial statements, annual return</td><td>Spot-check quality monthly</td></tr>
-            <tr><td><b>6. Support</b></td><td>WhatsApp/email to your brand</td><td>FAQ answers, status updates, ticket routing to partner</td><td>Technical accounting answers (drafted for you)</td><td>Approve/send, handle unhappy clients</td></tr>
-            <tr><td><b>7. Renewal</b></td><td>Auto-renewal notice, annual summary</td><td>Subscription continues, price-review reminder</td><td>Year-end pack prepared</td><td>Decide price changes</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="two-col" style="margin-bottom:18px">
-        <div class="card">
-          <h3>Automated by default ✓</h3>
-          <ul class="tight" style="margin-top:10px">
-            <li>Quote, checkout, subscription billing and receipts</li>
-            <li>Onboarding form, e-signature, document collection</li>
-            <li>Bank feeds, monthly reminders, deadline tracking</li>
-            <li>Report delivery and “filed” notifications — all under your logo</li>
-            <li>Partner task creation and status updates (portal / API / Zapier)</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h3>You only step in when…</h3>
-          <ul class="tight" style="margin-top:10px">
-            <li>KYC fails or documents are missing after reminders</li>
-            <li>Payment fails repeatedly, or a client wants to cancel</li>
-            <li>A complex tax question or complaint needs a human</li>
-            <li>Monthly quality spot-check of partner work</li>
-            <li><b style="color:var(--ink)">Target: ~0–15 minutes per normal client per month</b> — a planning target to prove with a pilot client, not a guarantee.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="deadlines" style="margin-bottom:18px">
-        <div class="deadline"><b>Sell</b><span>Website + instant quote + Stripe checkout under your brand.</span></div>
-        <div class="deadline"><b>Onboard</b><span>Form + e-sign (Tally/Typeform + Dropbox Sign or similar), auto welcome sequence.</span></div>
-        <div class="deadline"><b>Deliver</b><span>Partner portal, Xero/QuickBooks bank feeds, shared deadline tracker.</span></div>
-        <div class="deadline"><b>Retain</b><span>WhatsApp/email reminders, branded reports, auto-renewal billing.</span></div>
-      </div>
-      <div class="callout" style="margin-bottom:40px">
-        <p><b>What “fully automated” cannot mean:</b> no system removes KYC/AML checks, missing-document chasing, complex tax judgement, or your responsibility to the client if a filing is late — the contract is with you. And partner support is not 100% invisible: your terms/privacy policy must disclose that trusted partners process data, and the registered corporate service provider / company secretary names appear in official ACRA records. Everything else — logo, invoice, reports, contact — is yours. That honesty is what makes the model safe.</p>
-      </div>
-
-<h3 style="margin-bottom:14px">2 · What partners publicly charge</h3>
-      <div class="table-wrap" style="margin-bottom:14px">
-        <table>
-          <thead><tr><th>Partner / benchmark</th><th>Published price</th><th>What it covers</th><th>Fit for you</th></tr></thead>
-          <tbody>
-            <tr>
-              <td><b>Ozobooks</b> — partner support for SG firms<br><a href="https://www.ozobooks.com/for-accounting-firms/singapore/" target="_blank" rel="noopener">ozobooks.com</a></td>
-              <td><span class="mono">S$149</span>/file/mo up to 100 tx<br><span class="mono">S$249</span>/file/mo up to 300 tx</td>
-              <td>Monthly bookkeeping, bank/card rec, month-end close in Xero/QuickBooks, CA review, NDA + partner-supported by default</td>
-              <td><span class="gap-pos">Best starting point.</span> Per-client pricing matches your packages directly.</td>
-            </tr>
-            <tr>
-              <td><b>Prosper Craft</b> — outsourced, partner option<br><a href="https://www.prospercraftaccounting.com/sg/" target="_blank" rel="noopener">prospercraftaccounting.com</a></td>
-              <td>From <span class="mono">S$14</span>/hour<br>Per-client <span class="mono">S$200–650</span>/mo<br>Dedicated accountant from <span class="mono">S$2,000</span>/mo</td>
-              <td>Bookkeeping &amp; accounting team, reviewed work, no long contract; dedicated seat is partner support for firms</td>
-              <td>Good for overflow / catch-up work by the hour; dedicated seat only once you have ~15+ clients.</td>
-            </tr>
-            <tr>
-              <td><b>Leftright Corporate</b> — SG retail benchmark<br><a href="https://leftrightcorp.com/accounting-bookkeeping-singapore/" target="_blank" rel="noopener">leftrightcorp.com</a></td>
-              <td>Bookkeeping <span class="mono">S$110</span> (&lt;25 tx) · <span class="mono">S$170</span> (&lt;50) · <span class="mono">S$280</span> (&lt;100) · <span class="mono">S$370+</span> (&gt;100)<br>FS <span class="mono">S$350</span>/yr · Tax <span class="mono">S$500</span>/yr · GST <span class="mono">S$300</span>/qtr</td>
-              <td>Retail prices to end customers; filings charged separately</td>
-              <td>Shows what a local firm charges retail — your partner quote must come in well under this.</td>
-            </tr>
-            <tr>
-              <td><b>Retail market</b> — what customers already pay<br><a href="https://synergyaccounting.sg/resources/accounting-services-cost-singapore" target="_blank" rel="noopener">synergyaccounting.sg guide</a> · <a href="https://www.whitesleeves.net/accounting-services-singapore" target="_blank" rel="noopener">whitesleeves.net</a></td>
-              <td>Sleek from <span class="mono">S$68</span>/mo · Osome <span class="mono">S$75/99/227</span>/mo (revenue-based)<br>Whitesleeves <span class="mono">S$380/600/900</span>/mo</td>
-              <td>Platform plans are cheap at entry; full monthly service with GST/reporting runs S$250–600/mo</td>
-              <td>Don't fight Sleek/Osome on price. Sell simple fixed packages + human service to local SMEs.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note" style="margin-bottom:40px">Sources are the providers' own published pages, checked 27 Dec 2026. Confirm in writing whether tax filing, financial statements, GST and payroll are included in any partner quote — bookkeeping-only prices look cheap until filings are added.</p>
-
-      <h3 style="margin-bottom:14px">3 · The gap, per package (draft)</h3>
-      <div class="table-wrap" style="margin-bottom:40px">
-        <table>
-          <thead><tr><th>Your package</th><th>You charge</th><th>Partner cost (published)</th><th>Software + support*</th><th>Gap / client / month</th></tr></thead>
-          <tbody>
-            <tr><td><b>Starter</b> ≤30 tx, no GST</td><td class="mono">S$129</td><td>Yearly/quarterly bookkeeping model — negotiate ≈ S$60–80</td><td class="mono">S$20</td><td class="gap-pos">≈ S$29–49</td></tr>
-            <tr><td><b>Growth</b> ≤100 tx, GST incl.</td><td class="mono">S$249</td><td>Ozobooks starter file <span class="mono">S$149</span></td><td class="mono">S$25</td><td class="gap-pos">S$75</td></tr>
-            <tr><td><b>Pro</b> ≤300 tx + payroll</td><td class="mono">S$449</td><td>Ozobooks standard file <span class="mono">S$249</span> + payroll cost</td><td class="mono">S$30</td><td class="gap-pos">≈ S$140–170</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note" style="margin-top:-28px;margin-bottom:40px">*Estimate for Xero/QuickBooks subscription share, payment fees and your support time. Starter only works if the partner does quarterly/yearly books — monthly bookkeeping at S$149 would erase the gap. Price Starter up or scope it down after partner quotes.</p>
-
-      <h3 style="margin-bottom:14px">4 · Registration: the front door</h3>
-      <p style="max-width:46rem;margin-top:0">New founders need registration first and accounting every year after — so registration is your cheapest way to win accounting clients. You cannot file registrations or act as company secretary yourself unless you are an ACRA-registered Corporate Service Provider (required since 9 Jun 2025), so a partner files and you earn commission or margin.</p>
-      <div class="table-wrap" style="margin-bottom:14px">
-        <table>
-          <thead><tr><th>Route</th><th>Client pays (published)</th><th>You earn</th><th>Watch out</th></tr></thead>
-          <tbody>
-            <tr>
-              <td><b>Sleek referral</b> — registration only</td>
-              <td class="mono">S$600</td>
-              <td class="gap-pos">S$300 / client</td>
-              <td>+S$1,000 bonus per 10 clients (10 clients = S$4,000). Payout only once balance reaches S$1,500.</td>
-            </tr>
-            <tr>
-              <td><b>Sleek referral</b> — registration + accounting bundle</td>
-              <td>From <span class="mono">S$1,250</span></td>
-              <td class="gap-pos">S$300 / client</td>
-              <td>Same flat commission — but the client's accounting now sits with Sleek, not you.</td>
-            </tr>
-            <tr>
-              <td><b>Osome referral</b> — 20% of first invoice</td>
-              <td><span class="mono">S$600</span> / bundle from <span class="mono">S$1,262</span> / foreign from <span class="mono">S$3,562</span></td>
-              <td class="gap-pos">S$120 / ≈S$252 / ≈S$712</td>
-              <td>Beats Sleek only on big first invoices (foreign founders). Paid monthly, held 30 days for refunds.</td>
-            </tr>
-            <tr>
-              <td><b>Own brand via CSP partner</b> — partner-supported</td>
-              <td>You set the price, e.g. <span class="mono">S$600–750</span></td>
-              <td class="gap-pos">Price − partner wholesale</td>
-              <td>Wholesale not published — must quote. Partner must be the registered CSP that files; contract must say so.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="callout" style="margin-bottom:40px">
-        <p><b>Best play (partner-supported):</b> sell <b>registration + accounting under your own brand</b> — client pays you, partner files behind you, accounting gap (≈S$75/month on Growth) recurs every month and the client is yours. Use Sleek's S$300 referral only as overflow/fallback for clients outside your packages. Prices checked 27 Dec 2026:
-        <a href="https://sleek.com/sg/all-services/?service=company-incorp" target="_blank" rel="noopener">Sleek pricing</a> ·
-        <a href="https://osome.com/sg/incorporation/" target="_blank" rel="noopener">Osome pricing</a>. Confirm commission terms in writing before advertising.</p>
-      </div>
-
-      <h3 style="margin-bottom:14px">5 · Margin calculator</h3>
-      <div class="margin-grid" style="margin-bottom:44px">
-        <div class="card">
-          <div class="preset-row" id="m-presets">
-            <button data-sell="129" data-cost="70" data-over="20" aria-pressed="false">Starter</button>
-            <button data-sell="249" data-cost="149" data-over="25" aria-pressed="true">Growth</button>
-            <button data-sell="449" data-cost="249" data-over="30" aria-pressed="false">Pro</button>
-          </div>
-          <div class="field">
-            <label for="m-clients">Clients on this plan</label>
-            <input type="range" id="m-clients" min="1" max="100" step="1" value="20">
-            <div><span class="range-val" id="m-clients-val">20</span> clients</div>
-          </div>
-          <div class="field"><label for="m-sell">You charge (S$/client/month)</label><input type="number" id="m-sell" value="249" min="0"></div>
-          <div class="field"><label for="m-cost">Partner cost (S$/client/month)</label><input type="number" id="m-cost" value="149" min="0"></div>
-          <div class="field" style="margin-bottom:0"><label for="m-over">Software + support (S$/client/month)</label><input type="number" id="m-over" value="25" min="0"></div>
-        </div>
-        <div class="card" aria-live="polite">
-          <h3>Your gap</h3>
-          <div class="big-stats">
-            <div class="big-stat"><small>Gap per client / month</small><b class="mono" id="m-gap">S$75</b></div>
-            <div class="big-stat"><small>Margin</small><b class="mono" id="m-margin">30%</b></div>
-            <div class="big-stat"><small>Monthly gap (all clients)</small><b class="mono" id="m-monthly">S$1,500</b></div>
-            <div class="big-stat"><small>Yearly gap</small><b class="mono" id="m-yearly">S$18,000</b></div>
-          </div>
-          <p id="m-note">Before ads, your time, tax and company costs. Recurring every month the client stays.</p>
-          <p class="note">Rule of thumb: if margin drops under ~25%, raise the package price or renegotiate the partner rate — don't chase volume to fix a thin gap.</p>
-        </div>
-      </div>
-
-      <div class="two-col" style="margin-bottom:44px">
-        <div>
-          <h3 style="margin-bottom:14px">6 · Message to send partners</h3>
-          <div class="script" id="partner-script">Hi, I'm launching a Singapore accounting service for small businesses under my own brand, and I'm looking for a partner team to handle the bookkeeping and filings behind the scenes.
-
-Expected volume: starting with 5–10 clients, growing monthly. Typical client: Pte Ltd, 30–300 transactions/month, some GST-registered, some with payroll.
-
-Could you quote me per client per month for:
-1. Monthly bookkeeping + bank reconciliation (Xero/QuickBooks)
-2. GST F5 filing
-3. Year-end financial statements
-4. ECI + Form C-S tax filing
-5. Payroll + CPF per employee
-
-Also, for new-company clients, could you quote per company for:
-6. Incorporation (name check, ACRA filing, constitution, share certificates)
-7. Company secretary + annual return, year 1 and renewal
-8. Registered office address, and nominee director if the founder is foreign
-Please confirm you are an ACRA-registered Corporate Service Provider and will be the filing agent of record.
-
-Also please confirm the partner + automation setup:
-- Clients see only my brand: your portal, emails, reports and invoices carry my logo, and you never contact or solicit my clients directly
-- How new clients reach you automatically: API, webhooks, Zapier/Make, or a partner portal I can trigger from my onboarding form and payment system
-- Automatic status updates back to me (KYC done, company registered, books closed, filing submitted) so my system can notify the client
-- Turnaround times / SLA for registration, monthly close and each filing, and who reviews/signs off
-- NDA & PDPA data protection, and full export of client files if we stop working together
-
-Happy to start with one trial client. Thank you.</div>
-          <button class="btn btn-dark" id="copy-script" style="margin-top:14px">Copy partner message</button>
-        </div>
-        <div>
-          <h3 style="margin-bottom:14px">7 · Before you take the first client</h3>
-          <ul class="tight">
-            <li><b style="color:var(--ink)">Partner agreement in writing</b> — scope, price, turnaround, partner terms, liability for late/wrong filings, exit terms.</li>
-            <li><b style="color:var(--ink)">Audit boundary</b> — audit only via a registered public accountant; never sell it as your own service.</li>
-            <li><b style="color:var(--ink)">Registration boundary</b> — incorporation, company secretary and nominee director only through an ACRA-registered Corporate Service Provider partner (or your own CSP registration); never file for clients yourself without it.</li>
-            <li><b style="color:var(--ink)">Client contract + PDPA</b> — consent to share financial data with your processing partner, confidentiality, data retention (records kept ≥5 years).</li>
-            <li><b style="color:var(--ink)">Payments</b> — monthly subscription (e.g. Stripe) with failed-payment retry; never start work before first payment clears.</li>
-            <li><b style="color:var(--ink)">Automation stack</b> — quote calculator → Stripe subscription → onboarding form + e-sign → partner portal/API handoff → Xero/QuickBooks bank feeds → reminder emails/WhatsApp → deadline tracker → branded report delivery. Test the full chain end-to-end before launch.</li>
-            <li><b style="color:var(--ink)">Partner check</b> — partner confirms in writing: your logo on portal/reports/emails, no direct client contact or solicitation, status updates you can automate from, and what the client will see in ACRA records.</li>
-            <li><b style="color:var(--ink)">One trial client first</b> — run a real file through the partner before advertising.</li>
-          </ul>
-          <div class="callout" style="margin-top:18px"><p><b>Honest risk:</b> the gap is real but thin at Starter level, and customer trust + traffic are the hard parts — not the accounting. Win clients through your existing network and referrals first; ads come after the model is proven.</p></div>
-        </div>
       </div>
     </div>
   </section>
@@ -743,17 +556,6 @@ Happy to start with one trial client. Thank you.</div>
     }else{toast("Copy not available in this browser")}
   }
 
-  /* view toggle */
-  var tabC=$("tab-customer"),tabO=$("tab-owner");
-  function setView(owner){
-    $("view-customer").hidden=owner;
-    $("view-owner").hidden=!owner;
-    tabC.setAttribute("aria-pressed",String(!owner));
-    tabO.setAttribute("aria-pressed",String(owner));
-    window.scrollTo({top:0});
-  }
-  tabC.addEventListener("click",function(){setView(false)});
-  tabO.addEventListener("click",function(){setView(true)});
 
   /* segmented controls */
   function seg(id){
@@ -822,34 +624,8 @@ Happy to start with one trial client. Thank you.</div>
     });
   });
 
-  /* margin calculator */
-  function updateMargin(){
-    var clients=+$("m-clients").value;
-    var sell=+$("m-sell").value||0, cost=+$("m-cost").value||0, over=+$("m-over").value||0;
-    $("m-clients-val").textContent=clients;
-    var gap=sell-cost-over;
-    $("m-gap").textContent=money(gap);
-    $("m-gap").style.color=gap<0?"var(--red)":"";
-    $("m-margin").textContent=sell>0?Math.round(gap/sell*100)+"%":"—";
-    $("m-monthly").textContent=money(gap*clients);
-    $("m-yearly").textContent=money(gap*clients*12);
-    $("m-note").textContent=gap<0
-      ?"Negative gap — at these numbers you lose money on every client. Raise the price or lower partner cost before launching."
-      :"With "+clients+" clients at "+money(sell)+"/month, that's "+money(sell*clients)+"/month revenue and "+money(gap*clients)+"/month kept — before ads, your time, tax and company costs.";
-  }
-  ["m-clients","m-sell","m-cost","m-over"].forEach(function(id){$(id).addEventListener("input",updateMargin)});
-  $("m-presets").addEventListener("click",function(e){
-    var b=e.target.closest("button");if(!b)return;
-    $("m-presets").querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed","false")});
-    b.setAttribute("aria-pressed","true");
-    $("m-sell").value=b.dataset.sell;$("m-cost").value=b.dataset.cost;$("m-over").value=b.dataset.over;
-    updateMargin();
-  });
-  updateMargin();
-
-  $("copy-script").addEventListener("click",function(){
-    copyText($("partner-script").textContent.trim(),"Partner message copied");
-  });
+  var loginBtn=$("login-btn");
+  if(loginBtn){loginBtn.addEventListener("click",function(){toast("Demo only — your login code is sent after payment when online payment goes live")})}
 })();
 </script>
 </body>
