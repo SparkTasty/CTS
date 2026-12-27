@@ -160,7 +160,13 @@ $('contactPeople').innerHTML=block('Director',dirs)+block('Shareholder',shrs);}
 function savePeople(){const people=collectPeople();
 const missing=[];people.directors.concat(people.shareholders).forEach((p,i)=>{if(!p.name||!p.phone||!p.email)missing.push(i+1)});
 store.people=people;store.cname=people.directors[0]?.name||'';store.cemail=people.directors[0]?.email||'';store.cphone=people.directors[0]?.phone||'';
-localStorage.setItem('ctsDashboard',JSON.stringify(store));loadPeople();alert(missing.length?'Saved, but some people still missing name / contact / email. Please fill everyone up.':'Saved ✓ Everyone filled in.');}
+localStorage.setItem('ctsDashboard',JSON.stringify(store));loadPeople();
+// All currencies dropdown, SGD first
+(function(){const codes=Intl.supportedValuesOf('currency');const names=new Intl.DisplayNames(['en'],{type:'currency'});
+const ordered=['SGD',...codes.filter(c=>c!='SGD')];
+$('currency').innerHTML=ordered.map(c=>`<option value="${c}">${c} — ${names.of(c)}</option>`).join('');
+$('currency').value=store.currency||'SGD';})();
+alert(missing.length?'Saved, but some people still missing name / contact / email. Please fill everyone up.':'Saved ✓ Everyone filled in.');}
 function loadPeople(){const cur=store.people||{directors:[{}],shareholders:[{}]};countOptions($('dirCount'),cur.directors.length||1);countOptions($('shrCount'),cur.shareholders.length||1);renderPeople();}
 loadPeople();
 // Multiple companies
