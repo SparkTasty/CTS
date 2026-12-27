@@ -39,7 +39,7 @@ a{color:#2563eb} input,select{border-color:#bfdbfe!important;background:#fff!imp
 <main>
 <div style="display:flex;gap:10px;margin-bottom:16px"><select id="companySwitch" style="flex:1;margin:0" onchange="switchCompany(this.value)"></select>
 <button class="btn" onclick="addCompany()">＋ Add company</button></div>
-<div class="hero"><div class="avatar">🏠</div><h1 id="companyTitle">Your Company Pte. Ltd.</h1></div>
+<div id="changeRequests"></div><div class="hero"><div class="avatar">🏠</div><h1 id="companyTitle">Your Company Pte. Ltd.</h1></div>
 <button class="bigbtn" onclick="go('members')">👥 View Members</button>
 <button class="bigbtn" onclick="go('contact')">👤 Update Contact</button>
 <button class="bigbtn" onclick="go('documents')">📄 View Documents</button>
@@ -163,6 +163,8 @@ function savePeople(){const people=collectPeople();
 const missing=[];people.directors.concat(people.shareholders).forEach((p,i)=>{if(!p.name||!p.phone||!p.email)missing.push(i+1)});
 store.people=people;store.cname=people.directors[0]?.name||'';store.cemail=people.directors[0]?.email||'';store.cphone=people.directors[0]?.phone||'';
 localStorage.setItem('ctsDashboard',JSON.stringify(store));loadPeople();
+(function(){const reqs=JSON.parse(localStorage.getItem('ctsChangeRequests')||'[]').filter(r=>r.status=='Waiting payment');
+if(reqs.length)$('changeRequests').innerHTML=reqs.map(r=>`<section class="card" style="border:2px solid #f59e0b"><div style="padding:18px 22px"><b>💳 Payment needed</b><p>${r.what}</p><p><b>S$${r.fee}</b> — please pay before we proceed.</p><button class="btn" onclick="window.open('https://wa.me/6591263923?text='+encodeURIComponent('Hello CTS, I will pay S$${r.fee} for: ${r.what}. Please send payment link.'),'_blank')">Pay S$${r.fee}</button></div></section>`).join('');})();
 // All currencies dropdown, SGD first
 (function(){const codes=Intl.supportedValuesOf('currency');const names=new Intl.DisplayNames(['en'],{type:'currency'});
 const ordered=['SGD',...codes.filter(c=>c!='SGD')];

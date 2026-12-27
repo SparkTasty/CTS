@@ -17,7 +17,9 @@ input,select{width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px
 .note{color:#64748b;font-size:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:560px){.grid2{grid-template-columns:1fr}}
 </style></head><body>
-<header><div class="logo">CTS</div><div><b>Admin</b><div class="note">Owner side only</div></div></header>
+<header><div class="logo">CTS</div><div><b>Admin</b><div class="note">Owner side only</div></div>
+<select id="role" style="margin-left:auto;width:auto" onchange="setRole(this.value)"><option>Master</option><option>Staff</option><option>Partner</option></select></header>
+<div style="max-width:900px;margin:auto;padding:14px 16px 0"><p class="note" id="roleNote"></p></div>
 <main>
 <div class="stats" id="stats"></div>
 <section class="card"><h2>➕ Add client</h2><div class="pad">
@@ -73,6 +75,12 @@ function renderDetail(){const c=db.clients[current];$('detailCard').style.displa
  <label>Directors (one per line: Name, NRIC, Phone, Email)</label><textarea rows="4" style="width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px;font-size:15px" onchange="upd('directors',this.value)">${c.directors||''}</textarea>
  <label>Shareholders (one per line: Name, NRIC, Phone, Email, Share %)</label><textarea rows="4" style="width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px;font-size:15px" onchange="upd('shareholders',this.value)">${c.shareholders||''}</textarea>
  <label>Notes</label><textarea rows="3" style="width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px;font-size:15px" onchange="upd('notes',this.value)">${c.notes||''}</textarea>
+ <h3>Paid change — client pays first</h3>
+ <p class="note">Any edit that needs payment: send to client portal, client pays, then we proceed. No pay, no change.</p>
+ <label>What change?</label><input id="chgWhat" placeholder="e.g. Change company name / Add director / Change address">
+ <label>Fee S$</label><input id="chgFee" type="number" placeholder="80">
+ <p><button class="btn" onclick="sendPaidChange()">Send to client for payment</button></p>
+ ${(c.changes||[]).map((x,i)=>`<div class="row"><span>${x.what}<br><span class="note">S$${x.fee} · ${x.date}</span></span><span><span class="badge ${x.status.startsWith('Paid')?'paid':'pending'}">${x.status}</span> ${x.status.startsWith('Paid')?'':`<button class="btn light" onclick="markChangePaid(${i})">Mark paid</button>`}</span></div>`).join('')}
  <h3>Client must upload</h3>${clientDocs.map(d=>`<div class="row"><span>${d}</span><button class="badge ${(c.docs||{})[d]?'paid':'unpaid'}" style="border:0;cursor:pointer" onclick="toggleDoc('${d}')">${(c.docs||{})[d]?'Received ✓':'Missing'} · tap to change</button></div>`).join('')}
  <h3>We upload for client</h3>${ourDocs.map(d=>`<div class="row"><span>${d}<br><span class="note">${(c.ourDocs||{})[d]||'Not uploaded yet'}</span></span>
  <label class="btn light" style="margin:0;cursor:pointer">Upload<input type="file" hidden onchange="uploadOur('${d}',this)"></label></div>`).join('')}
@@ -86,4 +94,23 @@ function uploadOur(d,input){if(!input.files[0])return;const c=db.clients[current
 function uploadReport(input){if(!input.files[0])return;const m=$('repMonth').value;if(!m)return alert('Pick month first');
  const c=db.clients[current];c.reports=c.reports||{};c.reports[m]=input.files[0].name;save();alert('Monthly report done ✓');}
 render();
+let role=localStorage.getItem('ctsRole')||'Master';
+function setRole(r){if(r=='Master'&&role!='Master'){const pin=prompt('Master PIN (demo: 8888)');if(pin!='8888'){alert('Wrong PIN');$('role').value=role;return;}}
+role=r;localStorage.setItem('ctsRole',r);applyRole();}
+function applyRole(){$('role').value=role;
+$('roleNote').innerHTML=role=='Master'?'👑 <b>Master</b> — can edit everything, payment, delete.'
+:role=='Staff'?'🧑‍💼 <b>Staff</b> — view clients, upload our documents & reports. Cannot edit company/payment, cannot delete.'
+:'🤝 <b>Partner</b> — view assigned work only, upload documents. Cannot edit anything else.';
+document.querySelectorAll('input,select,textarea').forEach(el=>{if(el.id=='role')return;
+const lock=role!='Master'&&el.type!='file';el.disabled=lock;});}
+const _upd=upd;upd=function(k,v){if(role!='Master')return alert('Only Master can edit this.');_upd(k,v);applyRole();};
+const _del=deleteClient;deleteClient=function(){if(role!='Master')return alert('Only Master can delete.');_del();};
+const _add=addClient;addClient=function(){if(role=='Partner')return alert('Partner cannot add clients.');_add();applyRole();};
+function sendPaidChange(){if(role!='Master')return alert('Only Master can send paid change.');
+const what=$('chgWhat').value.trim(),fee=$('chgFee').value;if(!what||!fee)return alert('Fill change + fee');
+const c=db.clients[current];c.changes=c.changes||[];c.changes.push({what,fee,status:'Waiting payment',date:new Date().toLocaleDateString('en-GB')});
+const all=JSON.parse(localStorage.getItem('ctsChangeRequests')||'[]');all.push({company:c.company,what,fee,status:'Waiting payment'});localStorage.setItem('ctsChangeRequests',JSON.stringify(all));
+save();applyRole();alert('Sent to client portal. Client must pay S$'+fee+' before we proceed.');}
+function markChangePaid(i){if(role!='Master')return alert('Only Master.');db.clients[current].changes[i].status='Paid - proceed';save();applyRole();}
+applyRole();
 </script></body></html>
