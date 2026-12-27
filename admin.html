@@ -56,7 +56,7 @@ main{margin-left:190px;max-width:1100px}
 </main><script>
 const $=id=>document.getElementById(id);
 let db=JSON.parse(localStorage.getItem('ctsAdmin')||'{"clients":[]}');
-let current=null;
+let current=null;let clientFilter='all';function setFilter(f){clientFilter=f;showSec('clientsSec',document.querySelectorAll('#sidebar button')[1]);render();}
 const clientDocs=['Director NRIC / Passport','Proof of Address','Bank Statement','Receipts & Invoices','Contracts & Agreements'];
 const ourDocs=['Company Constitution','Business Profile','ACRA Filing Receipt','Notice of RORC','Annual Return','Financial Statements & Tax'];
 function save(){localStorage.setItem('ctsAdmin',JSON.stringify(db));render();}
@@ -64,10 +64,11 @@ function missing(c){return clientDocs.filter(d=>!(c.docs||{})[d]);}
 function render(){
  const paid=db.clients.filter(c=>c.paid=='Paid').length,unpaid=db.clients.length-paid;
  const miss=db.clients.reduce((n,c)=>n+missing(c).length,0);
- $('stats').innerHTML=`<div class="stat"><b>${db.clients.length}</b><div>Clients</div></div><div class="stat"><b>${paid}</b><div>Paid</div></div><div class="stat"><b>${unpaid}</b><div>Not paid / pending</div></div><div class="stat"><b>${miss}</b><div>Missing uploads</div></div>`;
- $('clients').innerHTML=db.clients.length?db.clients.map((c,i)=>`<div class="row"><div><b>${c.company}</b><br><span class="note">${c.name||''} · ${c.package}</span><br><span class="note">${missing(c).length?('Missing: '+missing(c).join(', ')):'All client docs in ✓'}</span></div>
- <div style="text-align:right"><span class="badge ${c.paid=='Paid'?'paid':c.paid=='Pending'?'pending':'unpaid'}">${c.paid}</span><br><br><button class="btn light" onclick="openClient(${i})">Open</button></div></div>`).join('')
- :'<p class="note">No clients yet. Add first client above.</p>';
+ $('stats').innerHTML=[['all',db.clients.length,'Clients — show all'],['paid',paid,'Paid'],['unpaid',unpaid,'Not paid / pending'],['missing',miss,'Missing uploads']].map(([f,n,l])=>`<div class="stat" style="cursor:pointer;${clientFilter==f?'border:2px solid #2563eb':''}" onclick="setFilter('${f}')"><b>${n}</b><div>${l}</div></div>`).join('');
+ const shown=db.clients.map((c,i)=>[c,i]).filter(([c])=>clientFilter=='all'||(clientFilter=='paid'&&c.paid=='Paid')||(clientFilter=='unpaid'&&c.paid!='Paid')||(clientFilter=='missing'&&missing(c).length));
+$('clients').innerHTML='<p class="note">Showing: <b>'+({all:'All clients',paid:'Paid only',unpaid:'Unpaid only',missing:'Missing uploads only'})[clientFilter]+'</b> ('+shown.length+')</p>'+(shown.length?shown.map(([c,i])=>`<div class="row"><div><b>${c.company}</b><br><span class="note">${c.name||''} · ${c.package}</span><br><span class="note">${missing(c).length?('Missing: '+missing(c).join(', ')):'All client docs in ✓'}</span></div>
+ <div style="text-align:right"><span class="badge ${c.paid=='Paid'?'paid':c.paid=='Pending'?'pending':'unpaid'}">${c.paid}</span><br><br>${missing(c).length?`<a class="btn" style="text-decoration:none;display:inline-block;margin-bottom:8px" href="mailto:${c.email||''}?subject=${encodeURIComponent('CTS reminder: please upload your documents')}&body=${encodeURIComponent('Hello '+c.company+',\n\nFriendly reminder from CTS. Please upload:\n- '+missing(c).join('\n- ')+'\n\nLog in to your client portal to upload. Thank you!')}">✉️ Remind by email</a><br>`:''}<button class="btn light" onclick="openClient(${i})">Open</button></div></div>`).join('')
+ :'<p class="note">No clients in this list.</p>');
  if(current!==null&&db.clients[current])renderDetail();
 }
 function addClient(){if(!$('newCompany').value.trim())return alert('Company name please');
