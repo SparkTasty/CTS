@@ -186,7 +186,7 @@ header{background:rgba(255,255,255,.96)!important}
 .logo,.avatar{background:linear-gradient(135deg,#38bdf8,#2563eb)!important;color:#fff!important}
 .make{background:linear-gradient(135deg,#38bdf8,#2563eb)!important;color:#fff!important}
 a{color:#2563eb} input,select{border-color:#bfdbfe!important;background:#fff!important} label{color:#2563eb!important}
-</style><style id="admin-blue">body{background:#eef1f6!important;color:#17233b!important}header,.topbar,nav{background:#0f2a4a!important;color:#fff!important}header a,nav a{color:#fff!important}h1,h2,h3{color:#0f2a4a!important}.btn,button{background:#1457b8!important;color:#fff!important;border-color:#1457b8!important}.btn-line{background:#fff!important;color:#1457b8!important}section{background:transparent}.plan,.card{background:#fff!important;border:1px solid #d7dee9!important}a{color:#1457b8}</style><style id="icon-fix">.icon{width:44px!important;height:44px!important;min-width:44px;display:flex!important;align-items:center;justify-content:center;border-radius:10px!important;background:#eaf2fb!important;box-shadow:none!important;font-size:22px!important}</style></head>
+</style><style id="admin-blue">body{background:#eef1f6!important;color:#17233b!important}header,.topbar,nav{background:#0f2a4a!important;color:#fff!important}header a,nav a{color:#fff!important}h1,h2,h3{color:#0f2a4a!important}.btn,button{background:#1457b8!important;color:#fff!important;border-color:#1457b8!important}.btn-line{background:#fff!important;color:#1457b8!important}section{background:transparent}.plan,.card{background:#fff!important;border:1px solid #d7dee9!important}a{color:#1457b8}</style><style id="icon-fix">.icon{width:44px!important;height:44px!important;min-width:44px;display:flex!important;align-items:center;justify-content:center;border-radius:10px!important;background:#eaf2fb!important;box-shadow:none!important;font-size:22px!important}</style><style id="faq-compact">.faq{display:grid;grid-template-columns:1fr 1fr;gap:10px}.faq details{background:#fff;border:1px solid #d7dee9;border-radius:8px;padding:12px 14px}.faq summary{cursor:pointer;font-weight:700;color:#0f2a4a}@media(max-width:700px){.faq{grid-template-columns:1fr}}</style></head>
 <body>
 <header><div class="wrap nav">
   <a class="brand" href="#"><span class="mark">§</span><span>ClearLedger SG<small>Registration · Compliance · Accounting</small></span></a>
@@ -283,7 +283,7 @@ a{color:#2563eb} input,select{border-color:#bfdbfe!important;background:#fff!imp
   </div>
 </div></section><section id="faq"><div class="wrap">
   <div class="head"><div class="eyebrow">FAQ</div><h2>Questions</h2></div>
-  <div class="faq">
+  <input id="faqSearch" placeholder="Search questions..." oninput="document.querySelectorAll('.faq details').forEach(d=>d.style.display=d.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none')" style="width:100%;padding:12px;border:1px solid #b9c6d8;border-radius:8px;margin-bottom:12px"><div class="faq">
     <details><summary>Sole prop or Pte Ltd?</summary><p>Side hustle, small: sole prop. Want protection + grow: Pte Ltd.</p></details>
     <details><summary>I’m still working full-time. Can I start?</summary><p>Usually yes. Check your employment contract first.</p></details>
     <details><summary>How fast can I register?</summary><p>Fast, once name + documents are ready.</p></details>
@@ -371,5 +371,5 @@ a{color:#2563eb} input,select{border-color:#bfdbfe!important;background:#fff!imp
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()});
 })();
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="backend/cts-api.js"></script><script src="backend/products-ui.js"></script><p style="text-align:center;padding:18px"><a href="privacy-terms.html">Privacy · Terms · PDPA</a></p></body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="backend/cts-api.js"></script><script src="backend/products-ui.js"></script><p style="text-align:center;padding:18px"><a href="privacy-terms.html">Privacy · Terms · PDPA</a></p><script>document.querySelectorAll(".faq details").forEach((d,i)=>{if(i>=8)d.style.display="none"});const b=document.createElement("button");b.textContent="Show all questions";b.className="btn btn-line";b.style.marginTop="14px";b.onclick=()=>{document.querySelectorAll(".faq details").forEach(d=>d.style.display="");b.remove()};document.querySelector(".faq").after(b);</script></body>
 </html>
