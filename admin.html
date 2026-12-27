@@ -58,12 +58,29 @@ function renderDetail(){const c=db.clients[current];$('detailCard').style.displa
  <div><label>AGM date</label><input type="date" value="${c.agm||''}" onchange="upd('agm',this.value)"></div></div>
  <label>Annual Return due</label><input type="date" value="${c.ar||''}" onchange="upd('ar',this.value)">
  <label>Registered address</label><input value="${c.address||''}" placeholder="Address we provide / client address" onchange="upd('address',this.value)">
- <h3>Client must upload</h3>${clientDocs.map(d=>`<div class="row"><span>${d}</span><span class="badge ${(c.docs||{})[d]?'paid':'unpaid'}">${(c.docs||{})[d]?'Received ✓':'Missing'}</span></div>`).join('')}
+
+ <h3>Edit everything</h3>
+ <label>Company name</label><input value="${c.company||''}" onchange="upd('company',this.value)">
+ <label>Client name</label><input value="${c.name||''}" onchange="upd('name',this.value)">
+ <div class="grid2"><div><label>Email</label><input value="${c.email||''}" onchange="upd('email',this.value)"></div>
+ <div><label>Phone</label><input value="${c.phone||''}" onchange="upd('phone',this.value)"></div></div>
+ <label>Package</label><select onchange="upd('package',this.value)">${['Registration S$600','Incorporation Essentials S$990','Compliance Plus S$1,990/year','Global Founder S$2,990','Accounting Starter S$129/mo','Accounting Growth S$249/mo','Accounting Pro S$449/mo'].map(x=>`<option ${c.package==x?'selected':''}>${x}</option>`).join('')}</select>
+ <label>Primary SSIC</label><input value="${c.ssic1||''}" onchange="upd('ssic1',this.value)">
+ <label>Secondary SSIC</label><input value="${c.ssic2||''}" onchange="upd('ssic2',this.value)">
+ <div class="grid2"><div><label>Share currency</label><input value="${c.currency||'SGD'}" onchange="upd('currency',this.value)"></div>
+ <div><label>Share capital</label><input value="${c.capital||''}" onchange="upd('capital',this.value)"></div></div>
+ <label>Number of shares</label><input value="${c.shares||''}" onchange="upd('shares',this.value)">
+ <label>Directors (one per line: Name, NRIC, Phone, Email)</label><textarea rows="4" style="width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px;font-size:15px" onchange="upd('directors',this.value)">${c.directors||''}</textarea>
+ <label>Shareholders (one per line: Name, NRIC, Phone, Email, Share %)</label><textarea rows="4" style="width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px;font-size:15px" onchange="upd('shareholders',this.value)">${c.shareholders||''}</textarea>
+ <label>Notes</label><textarea rows="3" style="width:100%;padding:14px;border:1px solid #bfdbfe;border-radius:12px;font-size:15px" onchange="upd('notes',this.value)">${c.notes||''}</textarea>
+ <h3>Client must upload</h3>${clientDocs.map(d=>`<div class="row"><span>${d}</span><button class="badge ${(c.docs||{})[d]?'paid':'unpaid'}" style="border:0;cursor:pointer" onclick="toggleDoc('${d}')">${(c.docs||{})[d]?'Received ✓':'Missing'} · tap to change</button></div>`).join('')}
  <h3>We upload for client</h3>${ourDocs.map(d=>`<div class="row"><span>${d}<br><span class="note">${(c.ourDocs||{})[d]||'Not uploaded yet'}</span></span>
  <label class="btn light" style="margin:0;cursor:pointer">Upload<input type="file" hidden onchange="uploadOur('${d}',this)"></label></div>`).join('')}
  <h3>Accounting monthly report</h3><div class="grid2"><input type="month" id="repMonth"><label class="btn" style="margin:0;text-align:center;cursor:pointer">Upload report<input type="file" hidden onchange="uploadReport(this)"></label></div>
  <p class="note">${Object.keys(c.reports||{}).length?('Reports done: '+Object.keys(c.reports).join(', ')):'No monthly report yet'}</p>
- <p><a class="btn light" style="text-decoration:none;display:inline-block" target="_blank" href="https://wa.me/6591263923?text=${encodeURIComponent('Hello '+c.company+', reminder from CTS: please upload '+missing(c).join(', '))}">WhatsApp reminder</a></p>`;}
+ <p><button class="btn" style="background:#fee2e2;color:#b91c1c;box-shadow:none" onclick="deleteClient()">Delete client</button></p><p><a class="btn light" style="text-decoration:none;display:inline-block" target="_blank" href="https://wa.me/6591263923?text=${encodeURIComponent('Hello '+c.company+', reminder from CTS: please upload '+missing(c).join(', '))}">WhatsApp reminder</a></p>`;}
+function toggleDoc(d){const c=db.clients[current];c.docs=c.docs||{};c.docs[d]=!c.docs[d];save();}
+function deleteClient(){if(confirm('Delete this client?')){db.clients.splice(current,1);current=null;$('detailCard').style.display='none';save();}}
 function upd(k,v){db.clients[current][k]=v;save();}
 function uploadOur(d,input){if(!input.files[0])return;const c=db.clients[current];c.ourDocs=c.ourDocs||{};c.ourDocs[d]=input.files[0].name;save();alert(d+' uploaded ✓ Client can download.');}
 function uploadReport(input){if(!input.files[0])return;const m=$('repMonth').value;if(!m)return alert('Pick month first');
