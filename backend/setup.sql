@@ -34,3 +34,6 @@ insert into products(name,description,price,billing,category,sort) select * from
 ('Accounting Growth','Monthly accounting',249,'monthly','Accounting',6),
 ('Accounting Pro','Monthly accounting',449,'monthly','Accounting',7),
 ('Registered Address','Use our address',80,'add-on','Compliance',8)) v where not exists(select 1 from products);
+create table if not exists product_offers(id uuid primary key default gen_random_uuid(),product_id uuid references products(id) on delete cascade,email text not null,custom_price numeric,message text,status text default 'sent',created_at timestamptz default now());
+alter table product_offers enable row level security;
+drop policy if exists p_offers on product_offers;create policy p_offers on product_offers for all using(is_staff() or email=(auth.jwt()->>'email')) with check(is_master());
