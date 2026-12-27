@@ -47,7 +47,7 @@ table{width:100%;border-collapse:collapse}th{background:#0f2a4a;color:#fff;text-
 #clientSidebar b{font-size:18px}#clientSidebar a{display:block;color:#dbeafe;text-decoration:none;padding:11px 10px;border-radius:6px;margin:3px 0}#clientSidebar a:hover{background:#1d4e89;color:#fff}
 #clientSidebar .grp{color:#93b8dd;font-size:11px;text-transform:uppercase;margin:16px 8px 4px}
 @media(max-width:760px){main,.wrap,.container{padding:16px 14px 110px!important}#clientSidebar{top:auto;right:0;width:auto;height:64px;display:flex;overflow-x:auto;padding:8px}#clientSidebar b,#clientSidebar .grp{display:none}#clientSidebar a{white-space:nowrap}}
-</style></head><body>
+</style><style id="icon-fix">.icon{width:44px!important;height:44px!important;min-width:44px;display:flex!important;align-items:center;justify-content:center;border-radius:10px!important;background:#eaf2fb!important;box-shadow:none!important;font-size:22px!important}</style></head><body>
 <header><div class="logo">CTS</div><div><b>User Dashboard</b><small id="emailLabel">client@email.com</small></div><div class="sp"></div><button class="icon">🔔</button><button class="icon">☰</button></header>
 <main>
 <div style="display:flex;gap:10px;margin-bottom:16px"><select id="companySwitch" style="flex:1;margin:0" onchange="switchCompany(this.value)"></select>
@@ -200,4 +200,4 @@ const keep={_companies:store._companies,_current:id,_data:store._data};store=Obj
 localStorage.setItem('ctsDashboard',JSON.stringify(store));location.reload();}
 companies();renderCompanySwitch();
 const _origSet=localStorage.setItem.bind(localStorage);
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="backend/cts-api.js"></script><script src="backend/cloud-ui.js"></script><script src="backend/products-ui.js"></script><p style="text-align:center;padding:18px"><a href="privacy-terms.html">Privacy · Terms · PDPA</a></p></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="backend/cts-api.js"></script><script src="backend/cloud-ui.js"></script><script src="backend/products-ui.js"></script><p style="text-align:center;padding:18px"><a href="privacy-terms.html">Privacy · Terms · PDPA</a></p><script>setTimeout(async()=>{try{const cs=await CTS_API.claimMyCompanies();if(cs&&cs.length){localStorage.ctsCompanyId=cs[0].id;const el=document.getElementById('companyTitle');if(el)el.textContent=cs[0].legal_name;}}catch(e){}},1200)</script></body></html>

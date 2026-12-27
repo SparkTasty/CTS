@@ -38,3 +38,5 @@ w.document.write(`<html><head><title>Invoice</title><style>body{font-family:Aria
 <table><tr><th>Description</th><th class="r">Amount (S$)</th></tr><tr><td>${o.description||o.product_name||'CTS service'}</td><td class="r">${amt.toFixed(2)}</td></tr>
 <tr><th>Total</th><th class="r">S$${total.toFixed(2)}</th></tr></table>
 <p>Thank you for your payment.</p><script>window.print()<\/script></body></html>`);w.document.close();};
+CTS_API.createCompany=async function(c){const s=await CTS_API.client();const {data,error}=await s.from('companies').insert(c).select().single();if(error)throw error;await CTS_API.notify('order','New client assigned',c.legal_name+' · '+c.email);return data};
+CTS_API.claimMyCompanies=async function(){const s=await CTS_API.client();const {data,error}=await s.rpc('claim_my_companies');if(error)throw error;return data};
