@@ -1,28 +1,28 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Client Dashboard | CTS</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#fff7fa;color:#1c1c22}
-header{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #f3dbe6;z-index:5}
-.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ffb3c9,#ff4d8d);display:grid;place-items:center;color:#fff;font-weight:800}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f0f9ff;color:#1e4a63}
+header{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #d6ecfa;z-index:5}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7dd3fc,#0ea5e9);display:grid;place-items:center;color:#fff;font-weight:800}
 header b{display:block}header small{color:#777}.sp{flex:1}.icon{font-size:22px;background:none;border:0}
 main{max-width:760px;margin:auto;padding:24px 18px 110px}
 .hero{display:flex;align-items:center;gap:16px;margin:10px 0 24px}
-.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#ffc46b,#ff4d8d);display:grid;place-items:center;font-size:34px;color:#fff;flex:none}
+.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#bae6fd,#0ea5e9);display:grid;place-items:center;font-size:34px;color:#fff;flex:none}
 h1{font-size:30px;margin:0}h2{font-size:22px;margin:0}
-.bigbtn{display:flex;justify-content:center;gap:12px;width:100%;padding:24px;margin:14px 0;background:#fff;border:1px solid #ecd6e0;border-radius:16px;font-size:19px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(255,77,141,.08)}
-.card{background:#fff;border:1px solid #ecd6e0;border-radius:16px;margin:22px 0;overflow:hidden}
-.card>h2,.card>.head{padding:20px 22px;border-bottom:1px solid #f0e2e9}
-.row{display:flex;justify-content:space-between;gap:18px;padding:20px 22px;border-bottom:1px solid #f0e2e9;align-items:center}
+.bigbtn{display:flex;justify-content:center;gap:12px;width:100%;padding:24px;margin:14px 0;background:#fff;border:1px solid #cfe8f7;border-radius:16px;font-size:19px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(14,165,233,.08)}
+.card{background:#fff;border:1px solid #cfe8f7;border-radius:16px;margin:22px 0;overflow:hidden}
+.card>h2,.card>.head{padding:20px 22px;border-bottom:1px solid #dceef9}
+.row{display:flex;justify-content:space-between;gap:18px;padding:20px 22px;border-bottom:1px solid #dceef9;align-items:center}
 .row:last-child{border-bottom:0}.row span{color:#888;text-align:right}
-input,select{width:100%;padding:16px;border:1px solid #e5ccd8;border-radius:12px;font-size:16px;margin:6px 0 14px;background:#fff}
-label{color:#e91e7a;font-size:13px;font-weight:600}
-.btn{background:linear-gradient(135deg,#ff7aa8,#ff2e7e);color:#fff;border:0;border-radius:12px;padding:16px 22px;font-size:16px;font-weight:700;cursor:pointer}
-.btn.light{background:#ffeef5;color:#e91e7a}.btn.ghost{background:#fff;color:#7c3aed;border:1px solid #e5d4f5}
+input,select{width:100%;padding:16px;border:1px solid #cfe8f7;border-radius:12px;font-size:16px;margin:6px 0 14px;background:#fff}
+label{color:#0284c7;font-size:13px;font-weight:600}
+.btn{background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#fff;border:0;border-radius:12px;padding:16px 22px;font-size:16px;font-weight:700;cursor:pointer}
+.btn.light{background:#e0f2fe;color:#0284c7}.btn.ghost{background:#fff;color:#0284c7;border:1px solid #bae6fd}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.doc{padding:20px 22px;border-bottom:1px solid #f0e2e9}.doc b{display:block;font-size:18px}.doc small{color:#888}
+.doc{padding:20px 22px;border-bottom:1px solid #dceef9}.doc b{display:block;font-size:18px}.doc small{color:#888}
 .doc .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.missing{color:#e91e7a;font-weight:700}.ok{color:#159947;font-weight:700}
-.make{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(135deg,#8b2ff7,#6d28d9);color:#fff;text-align:center;padding:20px;font-size:20px;font-weight:700;text-decoration:none}
+.missing{color:#0284c7;font-weight:700}.ok{color:#159947;font-weight:700}
+.make{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#fff;text-align:center;padding:20px;font-size:20px;font-weight:700;text-decoration:none}
 .note{color:#777;font-size:13px}
 </style></head><body>
 <header><div class="logo">CTS</div><div><b>User Dashboard</b><small id="emailLabel">client@email.com</small></div><div class="sp"></div><button class="icon">🔔</button><button class="icon">☰</button></header>
@@ -75,7 +75,7 @@ label{color:#e91e7a;font-size:13px;font-weight:600}
 <script>
 const $=id=>document.getElementById(id);
 const fields=[['company','Company Name'],['uen','UEN'],['ssic1','Primary SSIC'],['ssic2','Secondary SSIC'],['address','Registered Office Address'],['currency','Share Currency'],['capital','Share Capital'],['shares','Number of Shares']];
-$('companyFields').innerHTML=fields.map(([k,l])=>`<div style="padding:14px 22px;border-bottom:1px solid #f0e2e9"><label>${l}</label><input id="f_${k}" placeholder="Not added yet — tap to fill in"></div>`).join('');
+$('companyFields').innerHTML=fields.map(([k,l])=>`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>${l}</label><input id="f_${k}" placeholder="Not added yet — tap to fill in"></div>`).join('');
 const docTypes=[['Company Constitution','us'],['Business Profile','us'],['ACRA Filing Receipt','us'],['Notice of RORC','us'],['Annual Return','us'],['Financial Statements & Tax','us'],['Director NRIC / Passport','client'],['Proof of Address','client'],['Bank Statement','client'],['Receipts & Invoices','client'],['Contracts & Agreements','client'],['Payroll / CPF Records','client']];
 let store=JSON.parse(localStorage.getItem('ctsDashboard')||'{}');
 function load(){fields.forEach(([k])=>$('f_'+k).value=store[k]||'');['fye','agm','ar','director','shareholder','cname','cemail','cphone'].forEach(k=>$(k).value=store[k]||'');
@@ -84,7 +84,7 @@ $('updated').textContent=store.updated?'Last updated: '+store.updated:'';renderD
 function saveAll(){fields.forEach(([k])=>store[k]=$('f_'+k).value);['fye','agm','ar','director','shareholder','cname','cemail','cphone'].forEach(k=>store[k]=$(k).value);
 store.updated=new Date().toLocaleDateString('en-GB');localStorage.setItem('ctsDashboard',JSON.stringify(store));load();alert('Saved ✓');}
 function renderDocs(){const q=($('search').value||'').toLowerCase();store.docs=store.docs||{};
-$('docList').innerHTML=docTypes.filter(([d])=>d.toLowerCase().includes(q)).map(([d,who])=>{const f=store.docs[d];return `<div class="doc"><b>📄 ${d}</b><small style="color:${who=='us'?'#7c3aed':'#e91e7a'};font-weight:700">${who=='us'?'Updated by us':'Please upload'}</small><br><small>${f?('<span class="ok">Uploaded ✓</span> '+f.name+' · '+f.date):'<span class="missing">Not uploaded yet</span>'}</small>
+$('docList').innerHTML=docTypes.filter(([d])=>d.toLowerCase().includes(q)).map(([d,who])=>{const f=store.docs[d];return `<div class="doc"><b>📄 ${d}</b><small style="color:${who=='us'?'#0284c7':'#0284c7'};font-weight:700">${who=='us'?'Updated by us':'Please upload'}</small><br><small>${f?('<span class="ok">Uploaded ✓</span> '+f.name+' · '+f.date):'<span class="missing">Not uploaded yet</span>'}</small>
 <div class="actions">${f?`<button class="btn ghost" onclick="previewDoc('${d}')">Preview</button><button class="btn ghost" onclick="downloadDoc('${d}')">Download</button>`:''}
 <label class="btn ${f?'light':''}" style="text-align:center;cursor:pointer">${f?'Replace file':(who=='us'?'⬆ Upload (our side)':'⬆ Upload file')}<input type="file" hidden onchange="uploadDoc('${d}',this)"></label></div></div>`}).join('')||'<p class="note">No documents found.</p>';}
 function uploadDoc(d,input){const file=input.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{store.docs=store.docs||{};store.docs[d]={name:file.name,date:new Date().toLocaleDateString('en-GB'),data:r.result};try{localStorage.setItem('ctsDashboard',JSON.stringify(store))}catch(e){alert('File too big for demo storage. Live storage will handle big files.')}renderDocs();};r.readAsDataURL(file);}
