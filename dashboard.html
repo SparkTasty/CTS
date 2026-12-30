@@ -1,53 +1,53 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Client Dashboard | CTS</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#f0f9ff;color:#1e4a63}
-header{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #d6ecfa;z-index:5}
-.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7dd3fc,#0ea5e9);display:grid;place-items:center;color:#fff;font-weight:800}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#F6F5F0;color:#263746}
+header{position:sticky;top:0;background:#fff;display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid #E8E5DC;z-index:5}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#C9AE7E,#B99A62);display:grid;place-items:center;color:#fff;font-weight:800}
 header b{display:block}header small{color:#777}.sp{flex:1}.icon{font-size:22px;background:none;border:0}
 main{max-width:760px;margin:auto;padding:24px 18px 110px}
 .hero{display:flex;align-items:center;gap:16px;margin:10px 0 24px}
-.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#bae6fd,#0ea5e9);display:grid;place-items:center;font-size:34px;color:#fff;flex:none}
+.avatar{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,#E8E5DC,#B99A62);display:grid;place-items:center;font-size:34px;color:#fff;flex:none}
 h1{font-size:30px;margin:0}h2{font-size:22px;margin:0}
-.bigbtn{display:flex;justify-content:center;gap:12px;width:100%;padding:24px;margin:14px 0;background:#fff;border:1px solid #cfe8f7;border-radius:16px;font-size:19px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(14,165,233,.08)}
-.card{background:#fff;border:1px solid #cfe8f7;border-radius:16px;margin:22px 0;overflow:hidden}
-.card>h2,.card>.head{padding:20px 22px;border-bottom:1px solid #dceef9}
-.row{display:flex;justify-content:space-between;gap:18px;padding:20px 22px;border-bottom:1px solid #dceef9;align-items:center}
+.bigbtn{display:flex;justify-content:center;gap:12px;width:100%;padding:24px;margin:14px 0;background:#fff;border:1px solid #E8E5DC;border-radius:16px;font-size:19px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(185,154,98,.08)}
+.card{background:#fff;border:1px solid #E8E5DC;border-radius:16px;margin:22px 0;overflow:hidden}
+.card>h2,.card>.head{padding:20px 22px;border-bottom:1px solid #E8E5DC}
+.row{display:flex;justify-content:space-between;gap:18px;padding:20px 22px;border-bottom:1px solid #E8E5DC;align-items:center}
 .row:last-child{border-bottom:0}.row span{color:#888;text-align:right}
-input,select{width:100%;padding:16px;border:1px solid #cfe8f7;border-radius:12px;font-size:16px;margin:6px 0 14px;background:#fff}
-label{color:#0284c7;font-size:13px;font-weight:600}
-.btn{background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#fff;border:0;border-radius:12px;padding:16px 22px;font-size:16px;font-weight:700;cursor:pointer}
-.btn.light{background:#e0f2fe;color:#0284c7}.btn.ghost{background:#fff;color:#0284c7;border:1px solid #bae6fd}
+input,select{width:100%;padding:16px;border:1px solid #E8E5DC;border-radius:12px;font-size:16px;margin:6px 0 14px;background:#fff}
+label{color:#263746;font-size:13px;font-weight:600}
+.btn{background:linear-gradient(135deg,#B99A62,#B99A62);color:#fff;border:0;border-radius:12px;padding:16px 22px;font-size:16px;font-weight:700;cursor:pointer}
+.btn.light{background:#E8E5DC;color:#263746}.btn.ghost{background:#fff;color:#263746;border:1px solid #E8E5DC}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.doc{padding:20px 22px;border-bottom:1px solid #dceef9}.doc b{display:block;font-size:18px}.doc small{color:#888}
+.doc{padding:20px 22px;border-bottom:1px solid #E8E5DC}.doc b{display:block;font-size:18px}.doc small{color:#888}
 .doc .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.missing{color:#0284c7;font-weight:700}.ok{color:#159947;font-weight:700}
-.make{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(135deg,#38bdf8,#0ea5e9);color:#fff;text-align:center;padding:20px;font-size:20px;font-weight:700;text-decoration:none}
+.missing{color:#263746;font-weight:700}.ok{color:#159947;font-weight:700}
+.make{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(135deg,#B99A62,#B99A62);color:#fff;text-align:center;padding:20px;font-size:20px;font-weight:700;text-decoration:none}
 .note{color:#777;font-size:13px}
 </style><style id="nice-blue">
-body{background:linear-gradient(180deg,#eef6ff,#ffffff)!important;color:#1e3a5f!important}
-button,.btn,a.btn,.cta,[class*="btn"]{background:linear-gradient(135deg,#38bdf8,#2563eb)!important;color:#fff!important;border-color:#2563eb!important;box-shadow:0 8px 20px rgba(37,99,235,.28)!important}
-.bigbtn{background:#dbeafe!important;color:#1d4ed8!important;border:1px solid #bfdbfe!important;box-shadow:0 10px 24px rgba(37,99,235,.10)!important}
-.btn.light,.btn.ghost{background:#dbeafe!important;color:#1d4ed8!important;border:1px solid #bfdbfe!important;box-shadow:none!important}
+body{background:linear-gradient(180deg,#F6F5F0,#ffffff)!important;color:#142B49!important}
+button,.btn,a.btn,.cta,[class*="btn"]{background:linear-gradient(135deg,#B99A62,#142B49)!important;color:#fff!important;border-color:#142B49!important;box-shadow:0 8px 20px rgba(20,43,73,.28)!important}
+.bigbtn{background:#E8E5DC!important;color:#263746!important;border:1px solid #D8D2C4!important;box-shadow:0 10px 24px rgba(20,43,73,.10)!important}
+.btn.light,.btn.ghost{background:#E8E5DC!important;color:#263746!important;border:1px solid #D8D2C4!important;box-shadow:none!important}
 .card,section{background:#fff}
 header{background:rgba(255,255,255,.96)!important}
-.logo,.avatar{background:linear-gradient(135deg,#38bdf8,#2563eb)!important;color:#fff!important}
-.make{background:linear-gradient(135deg,#38bdf8,#2563eb)!important;color:#fff!important}
-a{color:#2563eb} input,select{border-color:#bfdbfe!important;background:#fff!important} label{color:#2563eb!important}
+.logo,.avatar{background:linear-gradient(135deg,#B99A62,#142B49)!important;color:#fff!important}
+.make{background:linear-gradient(135deg,#B99A62,#142B49)!important;color:#fff!important}
+a{color:#142B49} input,select{border-color:#D8D2C4!important;background:#fff!important} label{color:#142B49!important}
 </style><style id="formal-client">
-body{background:#eef1f6!important;color:#17233b!important;font-family:Arial,system-ui,sans-serif!important}
-header,.topbar{background:#0f2a4a!important;color:#fff!important}
+body{background:#F6F5F0!important;color:#142B49!important;font-family:Arial,system-ui,sans-serif!important}
+header,.topbar{background:#142B49!important;color:#fff!important}
 main,.wrap,.container{max-width:1180px!important;margin:auto!important;padding:20px 20px 90px 240px!important}
-section,.card{background:#fff!important;border:1px solid #d7dee9!important;border-radius:8px!important;box-shadow:0 1px 3px rgba(15,42,74,.08)!important;padding:20px!important;margin:16px 0!important}
-h1{font-size:26px!important;color:#0f2a4a!important}h2{font-size:20px!important;color:#0f2a4a!important;border-bottom:2px solid #e5ebf3;padding-bottom:10px}
-input,select,textarea{border:1px solid #b9c6d8!important;border-radius:6px!important;padding:10px!important;background:#fff!important;color:#17233b!important;width:100%;box-sizing:border-box}
-button,.btn{background:#1457b8!important;color:#fff!important;border:0!important;border-radius:6px!important;padding:10px 16px!important;font-weight:700}
-table{width:100%;border-collapse:collapse}th{background:#0f2a4a;color:#fff;text-align:left;padding:10px}td{border-bottom:1px solid #e5ebf3;padding:10px}
-#clientSidebar{position:fixed;left:0;top:0;bottom:0;width:220px;background:#0f2a4a;color:#fff;padding:18px 12px;z-index:900;overflow:auto}
-#clientSidebar b{font-size:18px}#clientSidebar a{display:block;color:#dbeafe;text-decoration:none;padding:11px 10px;border-radius:6px;margin:3px 0}#clientSidebar a:hover{background:#1d4e89;color:#fff}
+section,.card{background:#fff!important;border:1px solid #D8D2C4!important;border-radius:8px!important;box-shadow:0 1px 3px rgba(15,42,74,.08)!important;padding:20px!important;margin:16px 0!important}
+h1{font-size:26px!important;color:#142B49!important}h2{font-size:20px!important;color:#142B49!important;border-bottom:2px solid #E8E5DC;padding-bottom:10px}
+input,select,textarea{border:1px solid #C9BFA8!important;border-radius:6px!important;padding:10px!important;background:#fff!important;color:#142B49!important;width:100%;box-sizing:border-box}
+button,.btn{background:#142B49!important;color:#fff!important;border:0!important;border-radius:6px!important;padding:10px 16px!important;font-weight:700}
+table{width:100%;border-collapse:collapse}th{background:#142B49;color:#fff;text-align:left;padding:10px}td{border-bottom:1px solid #E8E5DC;padding:10px}
+#clientSidebar{position:fixed;left:0;top:0;bottom:0;width:220px;background:#142B49;color:#fff;padding:18px 12px;z-index:900;overflow:auto}
+#clientSidebar b{font-size:18px}#clientSidebar a{display:block;color:#E8E5DC;text-decoration:none;padding:11px 10px;border-radius:6px;margin:3px 0}#clientSidebar a:hover{background:#1d4e89;color:#fff}
 #clientSidebar .grp{color:#93b8dd;font-size:11px;text-transform:uppercase;margin:16px 8px 4px}
 @media(max-width:760px){main,.wrap,.container{padding:16px 14px 110px!important}#clientSidebar{top:auto;right:0;width:auto;height:64px;display:flex;overflow-x:auto;padding:8px}#clientSidebar b,#clientSidebar .grp{display:none}#clientSidebar a{white-space:nowrap}}
-</style><style id="icon-fix">.icon{width:44px!important;height:44px!important;min-width:44px;display:flex!important;align-items:center;justify-content:center;border-radius:10px!important;background:#eaf2fb!important;box-shadow:none!important;font-size:22px!important}</style></head><body>
+</style><style id="icon-fix">.icon{width:44px!important;height:44px!important;min-width:44px;display:flex!important;align-items:center;justify-content:center;border-radius:10px!important;background:#F6F5F0!important;box-shadow:none!important;font-size:22px!important}</style></head><body>
 <header><div class="logo">CTS</div><div><b>User Dashboard</b><small id="emailLabel">client@email.com</small></div><div class="sp"></div><button class="icon">🔔</button><button class="icon">☰</button></header>
 <main>
 <div style="display:flex;gap:10px;margin-bottom:16px"><select id="companySwitch" style="flex:1;margin:0" onchange="switchCompany(this.value)"></select>
@@ -58,7 +58,7 @@ table{width:100%;border-collapse:collapse}th{background:#0f2a4a;color:#fff;text-
 <button class="bigbtn" onclick="go('documents')">📄 View Documents</button>
 <button class="bigbtn" onclick="go('accounting')">🧾 Accounting</button>
 
-<section class="card"><h2>🔔 Reminder for AGM &amp; FYE</h2><div style="padding:0 22px 6px"><small style="color:#0284c7;font-weight:700">Updated by us — we track these dates for you</small></div>
+<section class="card"><h2>🔔 Reminder for AGM &amp; FYE</h2><div style="padding:0 22px 6px"><small style="color:#263746;font-weight:700">Updated by us — we track these dates for you</small></div>
 <div class="row">Financial Year End <span id="fyeLabel">To be confirmed</span><input type="date" id="fye" hidden></div>
 <div class="row">AGM <span id="agmLabel">To be confirmed</span><input type="date" id="agm" hidden></div>
 <div class="row">Annual Return Due <span id="arLabel">To be confirmed</span><input type="date" id="ar" hidden></div>
@@ -100,17 +100,17 @@ table{width:100%;border-collapse:collapse}th{background:#0f2a4a;color:#fff;text-
 const $=id=>document.getElementById(id);
 const fields=[['company','Company Name'],['uen','UEN'],['ssic1','Primary SSIC'],['ssic2','Secondary SSIC'],['address','Registered Office Address'],['currency','Share Currency'],['capital','Share Capital'],['shares','Number of Shares']];
 $('companyFields').innerHTML=fields.map(([k,l])=>k=='address'
-?`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>${l}</label>
+?`<div style="padding:14px 22px;border-bottom:1px solid #E8E5DC"><label>${l}</label>
 <select id="addrChoice" onchange="addrToggle()"><option value="own">I have my own address</option><option value="need">I need an address — S$80</option></select>
 <input id="f_address" placeholder="Enter your registered office address">
-<div id="addrNote" style="display:none;background:#e0f2fe;border-radius:12px;padding:14px;color:#1e4a63">📍 No address? No problem. Use our registered address service.<br><b>S$80</b> — cheaper than renting an office.<br><button class="btn" style="margin-top:12px;width:100%" onclick="confirmAddress()">Confirm — S$80</button>
-<div id="addrPay" style="display:none;margin-top:14px;background:#fff;border:1px solid #bae6fd;border-radius:12px;padding:16px">
+<div id="addrNote" style="display:none;background:#E8E5DC;border-radius:12px;padding:14px;color:#263746">📍 No address? No problem. Use our registered address service.<br><b>S$80</b> — cheaper than renting an office.<br><button class="btn" style="margin-top:12px;width:100%" onclick="confirmAddress()">Confirm — S$80</button>
+<div id="addrPay" style="display:none;margin-top:14px;background:#fff;border:1px solid #E8E5DC;border-radius:12px;padding:16px">
 <b>Payment</b><div class="row" style="padding:12px 0">Registered address service <span><b>S$80.00</b></span></div>
 <button class="btn" style="width:100%" onclick="payAddress()">Pay S$80</button>
 <p class="note" id="payStatus">After payment, we will set up your registered address and update it here.</p></div></div></div>`
-`:k=='uen'?`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>UEN <span style="color:#64748b;font-weight:400">· Updated by us</span></label><input id="f_uen" readonly placeholder="To be confirmed - we update after ACRA registration" style="background:#f1f5f9;color:#64748b"></div>`
-:k=='currency'?`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>Share Currency</label><select id="f_currency"></select></div>`
-:`<div style="padding:14px 22px;border-bottom:1px solid #dceef9"><label>${l}</label><input id="f_${k}" ${k.startsWith('ssic')?'list="ssicList" placeholder="Type keyword or code, then pick from dropdown"':'placeholder="Not added yet - tap to fill in"'}></div>`).join('');
+`:k=='uen'?`<div style="padding:14px 22px;border-bottom:1px solid #E8E5DC"><label>UEN <span style="color:#5C646B;font-weight:400">· Updated by us</span></label><input id="f_uen" readonly placeholder="To be confirmed - we update after ACRA registration" style="background:#F6F5F0;color:#5C646B"></div>`
+:k=='currency'?`<div style="padding:14px 22px;border-bottom:1px solid #E8E5DC"><label>Share Currency</label><select id="f_currency"></select></div>`
+:`<div style="padding:14px 22px;border-bottom:1px solid #E8E5DC"><label>${l}</label><input id="f_${k}" ${k.startsWith('ssic')?'list="ssicList" placeholder="Type keyword or code, then pick from dropdown"':'placeholder="Not added yet - tap to fill in"'}></div>`).join('');
 function confirmAddress(){$('addrPay').style.display='block';$('addrPay').scrollIntoView({behavior:'smooth'});}
 function payAddress(){store.address='Need an address — S$80, payment pending';localStorage.setItem('ctsDashboard',JSON.stringify(store));$('payStatus').innerHTML='<b style="color:#d97706">Payment pending.</b> We will send you the payment link on WhatsApp. Once paid, your address will be updated here.';window.open('https://wa.me/6591263923?text='+encodeURIComponent('Hello CTS, I confirm I need a registered address (S$80). Please send me the payment link.'),'_blank');}
 function addrToggle(){const need=$('addrChoice').value=='need';$('f_address').style.display=need?'none':'block';$('addrNote').style.display=need?'block':'none';if(need)$('f_address').value='Need an address — CTS to provide';}
@@ -122,7 +122,7 @@ $('companyTitle').textContent=store.company||'Your Company Pte. Ltd.';$('emailLa
 function saveAll(){fields.forEach(([k])=>store[k]=$('f_'+k).value);
 saveSnapshot();renderCompanySwitch();store.updated=new Date().toLocaleDateString('en-GB');localStorage.setItem('ctsDashboard',JSON.stringify(store));load();if((store.address||'').startsWith('Need an address')){$('addrChoice').value='need';addrToggle();}alert('Saved ✓');}
 function renderDocs(){const q=($('search').value||'').toLowerCase();store.docs=store.docs||{};
-$('docList').innerHTML=docTypes.filter(([d])=>d.toLowerCase().includes(q)).map(([d,who])=>{const f=store.docs[d];return `<div class="doc"><b>📄 ${d}</b><small style="color:${who=='us'?'#0284c7':'#0284c7'};font-weight:700">${who=='us'?'Updated by us':'Please upload'}</small><br><small>${f?('<span class="ok">Uploaded ✓</span> '+f.name+' · '+f.date):'<span class="missing">Not uploaded yet</span>'}</small>
+$('docList').innerHTML=docTypes.filter(([d])=>d.toLowerCase().includes(q)).map(([d,who])=>{const f=store.docs[d];return `<div class="doc"><b>📄 ${d}</b><small style="color:${who=='us'?'#263746':'#263746'};font-weight:700">${who=='us'?'Updated by us':'Please upload'}</small><br><small>${f?('<span class="ok">Uploaded ✓</span> '+f.name+' · '+f.date):'<span class="missing">Not uploaded yet</span>'}</small>
 <div class="actions">${f?`<button class="btn ghost" onclick="previewDoc('${d}')">Preview</button><button class="btn ghost" onclick="downloadDoc('${d}')">Download</button>`:''}
 <label class="btn ${f?'light':''}" style="text-align:center;cursor:pointer">${f?'Replace file':(who=='us'?'⬆ Upload (our side)':'⬆ Upload file')}<input type="file" hidden onchange="uploadDoc('${d}',this)"></label></div></div>`}).join('')||'<p class="note">No documents found.</p>';}
 function uploadDoc(d,input){const file=input.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{store.docs=store.docs||{};store.docs[d]={name:file.name,date:new Date().toLocaleDateString('en-GB'),data:r.result};try{localStorage.setItem('ctsDashboard',JSON.stringify(store))}catch(e){alert('File too big for demo storage. Live storage will handle big files.')}renderDocs();};r.readAsDataURL(file);}
@@ -155,7 +155,7 @@ function downloadAcct(k){const f=store.acct[k].report;const a=document.createEle
 renderAcct();
 // Directors & shareholders 1-100
 function countOptions(sel,val){sel.innerHTML=Array.from({length:100},(_,i)=>`<option ${i+1==val?'selected':''}>${i+1}</option>`).join('');}
-function personFields(kind,i,p){return `<div style="background:#f0f9ff;border-radius:12px;padding:14px;margin:10px 0"><b>${kind} ${i+1}</b>
+function personFields(kind,i,p){return `<div style="background:#F6F5F0;border-radius:12px;padding:14px;margin:10px 0"><b>${kind} ${i+1}</b>
 <label>Full name</label><input id="${kind}${i}_name" value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="As in NRIC / passport" oninput="renderContacts()">
 <label>NRIC / Passport No.</label><input id="${kind}${i}_id" value="${(p.id||'').replace(/"/g,'&quot;')}">
 <label>Share % (shareholders only)</label><input id="${kind}${i}_share" value="${p.share||''}" ${kind=='Director'?'disabled placeholder="—"':''}></div>`;}
@@ -168,7 +168,7 @@ $('shareholders').innerHTML=Array.from({length:+$('shrCount').value},(_,i)=>pers
 renderContacts(dirs,shrs);}
 function collectPeopleSafe(){try{if(!$('Director0_name'))return null;return collectPeople();}catch(e){return null}}
 function renderContacts(dirs,shrs){const cur=collectPeopleSafe();dirs=dirs||(cur?cur.directors:(store.people||{}).directors||[{}]);shrs=shrs||(cur?cur.shareholders:(store.people||{}).shareholders||[{}]);
-const block=(kind,list)=>list.map((p,i)=>`<div style="background:#f0f9ff;border-radius:12px;padding:14px;margin:10px 0"><b>${kind} ${i+1}${p.name?' — '+p.name:''}</b>
+const block=(kind,list)=>list.map((p,i)=>`<div style="background:#F6F5F0;border-radius:12px;padding:14px;margin:10px 0"><b>${kind} ${i+1}${p.name?' — '+p.name:''}</b>
 <label>Contact No. (+65)</label><input id="${kind}${i}_phone" value="${p.phone||''}" placeholder="9123 4567">
 <label>Email</label><input id="${kind}${i}_email" type="email" value="${p.email||''}" placeholder="name@email.com"></div>`).join('');
 $('contactPeople').innerHTML=block('Director',dirs)+block('Shareholder',shrs);}
